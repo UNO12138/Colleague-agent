@@ -1,4 +1,4 @@
-const { app, BrowserWindow, dialog, ipcMain, screen } = require('electron');
+const { app, BrowserWindow, dialog, ipcMain, screen, shell } = require('electron');
 const { spawn } = require('node:child_process');
 const fs = require('node:fs');
 const path = require('node:path');
@@ -41,6 +41,23 @@ function registerWindowControls() {
   ipcMain.handle('window:is-maximized', (event) =>
     isTrustedSender(event) ? mainWindow.isMaximized() : false,
   );
+
+  ipcMain.handle('report:action', async (event, id, action) => {
+    if (!isTrustedSender(event) || !/^[a-f0-9-]{36}$/i.test(id) || !['reveal','save'].includes(action)) return false;
+    const root = path.join(app.isPackaged ? app.getPath('userData') : __dirname, 'runtime-artifacts');
+    const dir = path.join(root, id);
+    const metadata = JSON.parse(await fs.promises.readFile(path.join(dir, 'final-result.json'), 'utf8'));
+    const name = path.basename(metadata.artifactPath);
+    if (!name.endsWith('.docx') || metadata.artifactPath !== 'runtime-artifacts/' + id + '/' + name) return false;
+    const file = await fs.promises.realpath(path.join(dir, name));
+    if (path.dirname(file) !== dir) return false;
+    if (action === 'reveal') shell.showItemInFolder(file);
+    else {
+      const target = await dialog.showSaveDialog(mainWindow, {defaultPath:name, filters:[{name:'Word',extensions:['docx']}]});
+      if (!target.canceled && target.filePath !== file) await fs.promises.copyFile(file, target.filePath);
+    }
+    return true;
+  });
 
   ipcMain.handle('project:choose-folder', async (event) => {
     if (!isTrustedSender(event)) return [];

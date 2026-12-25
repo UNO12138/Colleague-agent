@@ -67,7 +67,7 @@
     switch(button.dataset.action){
       case 'manage':openDialog(a,button);break;
       case 'use':if(window.parent!==window)window.parent.postMessage({type:'open-view',view:'new'},location.protocol==='file:'?'*':location.origin);else location.assign(new URL(location.protocol==='file:'?'../index.html?electron=1#view=new':'../new-conversation/',location.href).href);break;
-      case 'connect':if(a.id==='codex'){showToast('请先在终端执行 codex login，然后重新打开工具页');refreshCodexStatus()}else if(a.id==='deepseek')openDialog(a,button);else showToast('连接流程将在主进程 Agent 接入后开放');break;
+      case 'connect':if(a.id==='codex'){showToast('请先在终端执行 codex login，然后重新打开模型连接页');refreshCodexStatus()}else if(a.id==='deepseek')openDialog(a,button);else showToast('连接流程将在主进程 Agent 接入后开放');break;
       case 'start':a.status='ready';render();showToast('界面演示：尚未启动真实 Agent');break;
       case 'stop':a.status='stopped';render();showToast('界面演示：尚未关闭真实 Agent');break;
     }

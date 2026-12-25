@@ -83,7 +83,7 @@
     visual.append(head);
     if (flow.childElementCount) visual.append(flow);
     if (lead) visual.append(make('p', 'workflow-lead', lead));
-    visual.append(make('p', 'semantic-source-note', data.offlineArchive ? '预设情境的离线阶段界面存档' : '协作 Agent 从本次主进程内容中抽取并生成'));
+    if (!data.offlineArchive) visual.append(make('p', 'semantic-source-note', '协作 Agent 从本次主进程内容中抽取并生成'));
     return visual;
   }
 
@@ -119,15 +119,21 @@
       synthesis.append(make('span', '', data.offlineArchive ? '存档摘要' : '主进程摘要'), make('strong', '', lead));
       visual.append(synthesis);
     }
-    visual.append(make('p', 'semantic-source-note', data.offlineArchive ? '预设情境的离线阶段界面存档' : '协作 Agent 从本次主进程内容中抽取并生成'));
+    if (!data.offlineArchive) visual.append(make('p', 'semantic-source-note', '协作 Agent 从本次主进程内容中抽取并生成'));
     return visual;
   }
 
   function renderStepPreview(rawValue) {
     const step = normalizeStepPreview(rawValue);
     const root = make('div');
-    root.append(make('div', 'step-preview-summary', step.summary || '当前阶段暂无可预览的结果。'));
     const data = step.previewData;
+    const workflow = step.previewType === 'document' && data.template === 'workflow';
+    const linear = workflow && /^Linear\b/i.test(step.title) && data.blocks?.some(block => block.kind === 'paragraph' && block.text);
+    const miro = workflow && data.offlineArchive && /^Miro\b/i.test(step.title);
+    if (!linear) {
+      const summary = miro ? '从个人想法到团队决策，四个环节都留在同一张画布上。' : step.summary;
+      root.append(make('div', 'step-preview-summary', summary || '当前阶段暂无可预览的结果。'));
+    }
 
     switch (step.previewType) {
       case 'text':
@@ -203,7 +209,7 @@
         break;
       case 'document': {
         const blocks = Array.isArray(data.blocks) ? data.blocks.slice(0, 7) : [];
-        if (data.template === 'workflow') {
+        if (workflow && !miro) {
           root.append(renderWorkflow(step, data));
           break;
         }
@@ -283,8 +289,8 @@
         const board = make('div', 'step-visual-board');
         board.append(make('div', 'step-visual-kicker', 'ALEX · 阶段产物可视化'));
         const title = blocks.find(block => block.kind === 'heading1');
-        if (title) board.append(make('h3', 'step-visual-title', String(title.text || '').slice(0, 160)));
-        const { sections } = contentSections(blocks);
+        if (title || miro) board.append(make('h3', 'step-visual-title', title?.text || step.title));
+        const sections = miro ? miroStages : contentSections(blocks).sections.slice(0, 3);
         if (data.template === 'summary') {
           blocks.filter(block => ['paragraph', 'bullet'].includes(block.kind)).slice(0, 5).forEach(block => {
             board.append(make('p', block.kind === 'bullet' ? 'step-summary-bullet' : 'step-summary-paragraph', String(block.text || '').slice(0, 650)));
@@ -292,7 +298,7 @@
           root.append(board);
           break;
         }
-        const grid = make('div', 'step-visual-grid');
+        const grid = make('div', miro ? 'step-visual-grid miro-stages' : 'step-visual-grid');
         if (table && data.template === 'cards') {
           table.rows.slice(0, 6).forEach((values, index) => {
             const card = make('section', 'step-visual-card');
@@ -310,7 +316,7 @@
             grid.append(card);
           });
         }
-        sections.slice(0, 3).forEach((section, index) => {
+        sections.forEach((section, index) => {
           const card = make('section', 'step-visual-card');
           card.append(make('span', 'step-visual-index', String(index + 1).padStart(2, '0')));
           card.append(make('h4', '', section.title));
@@ -326,11 +332,18 @@
         root.append(make('div', 'step-preview-note', String(data.detail || '尚无真实中间产物。').slice(0, 160)));
         break;
     }
-    if (data.note && step.previewType !== 'process') root.append(make('div', 'step-preview-note', String(data.note).slice(0, 160)));
+    if (!data.offlineArchive && data.note && step.previewType !== 'process') root.append(make('div', 'step-preview-note', String(data.note).slice(0, 160)));
     return root;
   }
 
   // Explicitly labelled example task. Its image and file point to assets already present in this project.
+  const miroStages = [
+    {title:'独立发散', texts:['每人用便签写下想法，一张只写一个观点，让不同意见并排可见。']},
+    {title:'按主题聚类', texts:['把相近的便签拖到一起，为每组命名，用连线标出主题之间的关系。']},
+    {title:'投票定优先级', texts:['成员为候选方案投票。先看票数集中的选项，再讨论分歧最大的方案。']},
+    {title:'保留决策依据', texts:['把结论放在原始便签和投票结果旁，方便会后回看团队如何做出选择。']}
+  ];
+
   const demoSteps = [
     { title: '梳理页面结构', status: 'done', timestamp: '14:31', summary: '已形成原型的主要页面层级。', previewType: 'structure', previewData: { items: ['对话工作区', '项目与最近记录', '输入区与决策区'], note: '结构预览 · 样例数据' } },
     { title: '总结交互重点', status: 'done', timestamp: '14:34', summary: '当前最关键的是让任务状态和阶段结果可见。', previewType: 'text', previewData: { findings: ['对话负责提出任务与追问。', '进度卡展示每一步的状态和结果。', '需要确认的动作回到输入区。'], note: '文本摘要 · 样例数据' } },
@@ -342,5 +355,38 @@
     { title: '查看已有页面文件', status: 'waiting', timestamp: '等待', summary: '文件卡仅展示仓库中已存在的原型页面。', previewType: 'file', artifactState: 'available', previewData: { path: 'new-conversation/index.html', label: '已存在于项目' } }
   ];
 
-  window.GenUIPreview = Object.freeze({ normalizeStepPreview, renderStepPreview, demoSteps });
+  // Undated examples are fallbacks. A saved stage with a timestamp takes priority.
+  const weeklyExamples = [
+    {
+      title: 'Notion · 异步信息如何进入团队协作',
+      summary: '接手人打开同一页，就能看见决策依据、待办和负责人。',
+      template: 'cards',
+      blocks: [
+        {kind:'heading1', text:'从评审纪要到下一步行动'},
+        {kind:'heading2', text:'记录分歧'},
+        {kind:'paragraph', text:'在纪要里标出待定问题，附上两版方案和评审意见。'},
+        {kind:'heading2', text:'明确交接'},
+        {kind:'paragraph', text:'把选定方案关联到任务，写明负责人和下次评审时间。'},
+        {kind:'heading2', text:'回看结果'},
+        {kind:'paragraph', text:'交付时补上成稿链接，下一位成员可沿任务回看当初的取舍。'}
+      ]
+    },
+    {
+      title: 'Figma · 多人编辑如何形成实时同步',
+      summary: '光标提示谁正在操作，评论标明哪里需要改，版本记录保留修改前后的差异。',
+      template: 'comparison',
+      blocks: [
+        {kind:'heading1', text:'一次设计评审中的三种协作信号'},
+        {kind:'table', columns:['协作信号','团队看见什么','下一步行动'], rows:[
+          ['多人光标','同事正在调整导航区','分头编辑，避免改到同一处'],
+          ['定位评论','按钮旁标出了文案疑问','在原处回复并确认修改'],
+          ['版本记录','评审前后的界面差异','对照改动，核对遗漏']
+        ]}
+      ]
+    }
+  ].map(({title, summary, template, blocks}) => ({
+    id:'weekly-' + template, archiveKind:'offline-scenario', stepTitle:title,
+    preview:{title, summary, previewType:'document', previewData:{template, blocks}}
+  }));
+  window.GenUIPreview = Object.freeze({ normalizeStepPreview, renderStepPreview, demoSteps, weeklyExamples });
 })();

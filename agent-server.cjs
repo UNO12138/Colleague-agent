@@ -211,7 +211,7 @@ async function runDeepSeek(payload) {
 async function runCodex(payload) {
   try {
     const answer = await codexClient.run({
-      threadId: payload.threadId || null,
+      threadId: payload.threadId || null, model: payload.codexModel, effort: payload.codexEffort,
       prompt: buildPrompt(payload),
       firstActionTimeoutMs: 30000,
       timeoutMs: 30000
@@ -239,7 +239,7 @@ async function runCodexStep(payload, onProgress, onAction) {
       ? '这是联网资料任务。只使用内置网页搜索并打开相关公开页面核实，在阶段记录中写出已打开页面的可点击网址。不要运行本地命令，不要读取项目目录。'
       : '根据任务实际对象选择本地读取或内置网页搜索。公开资料必须使用网页搜索并给出来源网址；本地数据只读取相关范围。';
   const answer = await codexClient.run({
-    threadId: payload.threadId || null,
+    threadId: payload.threadId || null, model: payload.codexModel, effort: payload.codexEffort,
     onProgress,
     onAction,
     firstActionTimeoutMs: 30000,
@@ -268,7 +268,7 @@ async function runCodexStep(payload, onProgress, onAction) {
   return {
     markdown: answer.text,
     evidence: {
-      provider: 'codex', model: CODEX_MODEL, threadId: answer.threadId,
+      provider: 'codex', model: answer.model, threadId: answer.threadId,
       turnId: answer.turnId, commands, webSearches, actions, sourceMode
     }
   };
@@ -356,6 +356,14 @@ const server = http.createServer(async (request, response) => {
   if (request.method === 'OPTIONS') {
     response.writeHead(204);
     response.end();
+    return;
+  }
+  if (request.method === 'GET' && request.url === '/codex/models') {
+    if (!isTrustedOrigin(origin)) { sendJson(response, 403, { ok: false }); return; }
+    try {
+      const [models, status] = await Promise.all([codexClient.models(), codexClient.status()]);
+      sendJson(response, 200, { ok: true, models, connected: status.connected });
+    } catch { sendJson(response, 503, { ok: false }); }
     return;
   }
   if (request.method === 'GET' && (request.url === '/codex/status' || request.url === '/codex/status?refresh=1')) {
@@ -477,7 +485,7 @@ const server = http.createServer(async (request, response) => {
     sendJson(response, 200, {
       ok: true,
       provider: outcome.provider || 'deepseek',
-      model: outcome.provider === 'codex' ? CODEX_MODEL : MODEL,
+      model: outcome.provider === 'codex' ? (payload.codexModel || CODEX_MODEL) : MODEL,
       threadId: outcome.threadId || null,
       fallbackReason: outcome.fallbackReason || null,
       latencyMs: Date.now() - startedAt,

@@ -27,15 +27,16 @@
     const isComposition = points[0].unit === '%' && Math.abs(points.reduce((sum, point) => sum + point.value, 0) - 100) <= 1;
     return { labelHeader: table.columns[0], valueHeader: table.columns[1], points, isComposition };
   }
-  async function request(messages) {
-    if (!key) throw new Error('请先在工具 → 云端配置临时 API 密钥');
+  async function request(messages, selectedModel) {
+    const model = ['deepseek-flash','deepseek-v4-pro'].includes(selectedModel) ? selectedModel : 'deepseek-chat';
+    if (!key) throw new Error('请先在模型连接 → 云端配置临时 API 密钥');
     const controller = new AbortController();
     const timeout = setTimeout(() => controller.abort(), 45000);
     try {
       const response = await fetch('https://api.deepseek.com/chat/completions', {
         method: 'POST',
         headers: { Authorization: `Bearer ${key}`, 'Content-Type': 'application/json' },
-        body: JSON.stringify({ model: 'deepseek-chat', messages, response_format: { type: 'json_object' }, stream: false }),
+        body: JSON.stringify({ model, messages, response_format: { type: 'json_object' }, stream: false }),
         signal: controller.signal
       });
       const body = await response.json().catch(() => ({}));
@@ -53,11 +54,11 @@
     clear() { key = ''; },
     ready() { return Boolean(key); },
     listStages(conversationId) { return [...(stageResults.get(conversationId)?.values() || [])]; },
-    async generateStage({ conversationId, stepTitle, taskBrief }) {
+    async generateStage({ conversationId, stepTitle, taskBrief, modelId }) {
       const result = await request([
         { role: 'system', content: '你是阶段内容协助 Agent。根据本次任务说明与步骤生成阶段草稿。返回 JSON：{"summary":"简短摘要","layout":"summary或cards","sections":[{"title":"小节标题","body":"具体内容"}],"table":{"columns":["列1","列2"],"rows":[["值1","值2"]]}}。有明确数据、指标或对比项时，把具体数据直接放进 table，不要只写概括；没有适合的数据表则省略 table。叙述性内容用 summary，多个独立类别才用 cards。只使用输入中给出的数值，不要编造指标。不得声称已读取文件、访问网页或核实外部事实。' },
         { role: 'user', content: JSON.stringify({ taskBrief: String(taskBrief || '').slice(0, 4000), stepTitle: String(stepTitle || '').slice(0, 160) }) }
-      ]);
+      ], modelId);
       const sections = Array.isArray(result.sections) ? result.sections.slice(0, 4).map(item => ({
         title: String(item.title || '').slice(0, 100), body: String(item.body || '').slice(0, 1000)
       })).filter(item => item.title && item.body) : [];
@@ -77,12 +78,12 @@
       stageResults.get(conversationId).set(stepTitle, { stepTitle, markdown, preview });
       return { markdown, preview };
     },
-    async generateFinal({ conversationId, title, taskBrief }) {
+    async generateFinal({ conversationId, title, taskBrief, modelId }) {
       const stages = this.listStages(conversationId);
       const result = await request([
         { role: 'system', content: '你是文档协助 Agent。根据任务说明和已生成的阶段内容，撰写一份可交付的中文 Word 报告。只返回 JSON：{"fileName":"具体文件名.docx","summary":"一句话摘要","sections":[{"heading":"章节标题","body":"该章节的具体正文，可用换行分段"}]}。至少 2 个章节，包含任务目标、已有阶段发现和建议；使用输入里的具体信息，不写空泛占位文字。不编造数据、来源或已核实的事实；对未验证的内容明确说明。文件名不能包含路径或特殊文件名字符。' },
         { role: 'user', content: JSON.stringify({ title: String(title || '').slice(0, 80), taskBrief: String(taskBrief || '').slice(0, 4000), stages: stages.map(item => item.markdown.slice(0, 3000)) }) }
-      ]);
+      ], modelId);
       const extension = 'docx';
       const base = String(result.fileName || title || '任务成果').replace(/\.[a-z0-9]+$/i, '').trim();
       const fileName = owner.FileArtifact?.makeArtifactFileName(base, extension)
@@ -115,7 +116,7 @@
               { role: 'system', content: '你是协作助手 Alex。只返回 JSON 对象，字段为 kind、message、planSummary、changeSummary、requirementsSummary、taskCard。规划阶段根据当前规划与最近讨论连续修订。initial_plan：kind 为 plan_revision，生成完整规划和 2 到 8 条步骤。plan_revision：明确修改时生成吸收要求的完整规划及任务卡；单纯提问时直接回答，kind 为 discussion。task_message：普通问答 kind 为 discussion，直接回答本次问题，不要反复询问 currentPlan 或 currentRequirements 中已确认的条件，也不要把页面进度说成真实核验结果。若 inputIntent=task_change，用户是在执行中补充条件或要求写入主任务，kind 必须为 task_change；结合 currentPlan、currentRequirements 和 recentUserInputs，识别已经给出的天数、人数、儿童、出行时间、住宿、偏好等，不能丢失或反向猜测；message 简洁说明将弹出确认；changeSummary 简述要加入的完整条件；requirementsSummary 用一句紧凑文字列出所有已确认条件；planSummary 重写吸收这些条件的完整主任务规划；taskCard 在现有步骤上更新必要内容，返回完整的 title、statusText 和 2 到 8 条 steps。不要声称已实际应用，必须等待用户点击“应用到主任务”。不得声称已运行工具或生成文件。' },
               ...planningHistory,
               { role: 'user', content: JSON.stringify({ mode, message: String(message || '').slice(0, 12000), taskContext }) }
-      ]);
+      ], context.modelId);
         return {
           kind: context.inputIntent === 'task_change' ? 'task_change' : ['discussion', 'plan_revision', 'task_change', 'decision_request'].includes(result.kind) ? result.kind : 'discussion',
           message: String(result.message || '').slice(0, 4000),

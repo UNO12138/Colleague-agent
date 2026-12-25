@@ -54,7 +54,7 @@ $agentReady = Test-LocalEndpoint -Url $agentHealthUrl
 
 if (-not $frontendReady) {
   Start-Process -FilePath $nodeExecutable `
-    -ArgumentList @($viteScript, '--host', '127.0.0.1') `
+    -ArgumentList @(('"{0}"' -f $viteScript), '--host', '127.0.0.1') `
     -WorkingDirectory $projectDirectory `
     -WindowStyle Hidden `
     -RedirectStandardOutput (Join-Path $logDirectory 'frontend.log') `

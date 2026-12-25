@@ -85,7 +85,7 @@
     .brand-mark img { display: block; width: 20px; height: 20px; object-fit: contain; }
     .window-controls { height: 40px; display: flex; justify-content: flex-end; align-items: stretch; }
     .window-control { display: grid; width: 46px; place-items: center; border: 0; background: transparent; color: var(--ink); cursor: pointer; padding: 0; -webkit-app-region: no-drag; }
-    .window-control-icon { display: block; width: 20px; height: 20px; background-image: url('./assets/ui/figma-window-controls.svg'); background-repeat: no-repeat; background-size: 106.667px 20px; }
+    .window-control-icon { display: block; width: 20px; height: 20px; background-image: url('./assets/alex/controls.png'); background-repeat: no-repeat; background-size: 106.667px 20px; }
     .window-control-icon.minimize { background-position: 0 0; }
     .window-control-icon.maximize { background-position: -43.333px 0; }
     .window-control-icon.close { background-position: -86.667px 0; }
@@ -194,9 +194,13 @@
     .project-item.is-pinned:hover .pin-project-action { right: 40px; }
     .project-item.is-pinned .row-title { padding-right: 56px; }
     .conversation-list { display: grid; min-width: 0; gap: 2px; margin: 2px 0 8px; }
-    .project-conversations { grid-template-rows: minmax(0, 1fr); overflow: hidden; opacity: 1; transition: grid-template-rows .22s cubic-bezier(.2, .72, .2, 1), margin .22s cubic-bezier(.2, .72, .2, 1), opacity .22s cubic-bezier(.2, .72, .2, 1); }
-    .project-conversation-content { display: grid; min-height: 0; gap: 2px; }
-    .project-conversations.is-collapsed { grid-template-rows: 0fr; margin-top: 0; margin-bottom: 0; opacity: 0; pointer-events: none; }
+    .project-conversations {
+      grid-template-rows: minmax(0, 1fr);
+      overflow: hidden;
+      transition: grid-template-rows .3s var(--ease), margin .3s var(--ease), opacity .2s ease;
+    }
+    .project-conversation-content { display: grid; min-height: 0; gap: 2px; align-content: start; }
+    .project-conversations.is-collapsed { grid-template-rows: minmax(0, 0fr); margin-block: 0; opacity: 0; pointer-events: none; }
     .conversation-row { display: flex; align-items: center; width: 100%; min-width: 0; padding: 8px 12px 8px 34px; font-size: 14px; font-weight: 400; }
     .sidebar-section-heading + .conversation-list .conversation-row { padding-left: 16px; }
     .conversation-item.active .conversation-row { justify-content: space-between; gap: 9px; background: rgba(0, 0, 0, .08); }
@@ -335,11 +339,12 @@
       width: 100%;
       height: 100%;
       border: 0;
-      background: #fff;
+      background: transparent;
     }
     body.workspace-subview .workspace-view-frame { display: block; }
-    body.embedded-conversation { background: #fff; }
-    body.embedded-conversation .app-shell { display: block; width: 100%; height: 100vh; min-height: 0; margin: 0; border: 0; border-radius: 0; background: #fff; box-shadow: none; backdrop-filter: none; -webkit-backdrop-filter: none; }
+    body.workspace-subview:not(.returning-home) .workspace > :is(.workspace-header,.chat-view) { visibility: hidden; }
+    body.embedded-conversation { background: transparent; }
+    body.embedded-conversation .app-shell { display: block; width: 100%; height: 100vh; min-height: 0; margin: 0; border: 0; border-radius: 0; background: transparent; box-shadow: none; backdrop-filter: none; -webkit-backdrop-filter: none; }
     body.embedded-conversation .window-bar, body.embedded-conversation .sidebar { display: none; }
     body.embedded-conversation .workspace { width: 100%; height: 100%; margin: 0; border: 0; border-radius: 0; }
     .workspace-header {
@@ -355,21 +360,16 @@
     .presence-dot { width: 8px; height: 8px; border-radius: 50%; background: #4ca95a; box-shadow: 0 0 0 4px rgba(76, 169, 90, .12); }
 
     .chat-view { min-height: 0; position: relative; overflow: hidden; }
-    .timeline-scroll { height: 100%; overflow-y: auto; overflow-anchor: none; padding: 0 32px calc(var(--composer-safe-space, 150px) + var(--work-card-scroll-room, 0px)); scroll-behavior: auto; scrollbar-width: thin; scrollbar-color: rgba(43,43,43,.16) transparent; }
-    .timeline-scroll::-webkit-scrollbar { width: 7px; }
-    .timeline-scroll::-webkit-scrollbar-track { background: transparent; }
-    .timeline-scroll::-webkit-scrollbar-thumb { min-height: 48px; border-radius: 999px; background: rgba(43,43,43,.14); }
-    .timeline-scroll::-webkit-scrollbar-thumb:hover { background: rgba(43,43,43,.22); }
-    .timeline-scroll::-webkit-scrollbar-button { display: none; width: 0; height: 0; }
+    .timeline-scroll { height: 100%; overflow-y: auto; overflow-anchor: none; padding: 0 32px var(--composer-safe-space, 150px); scroll-behavior: auto; scrollbar-width: thin; scrollbar-color: rgba(43,43,43,.16) transparent; }
     .timeline { width: min(100%, 760px); margin: 0 auto; padding-top: 40px; position: relative; }
     .date-marker { display: flex; align-items: center; gap: 12px; margin-bottom: 26px; color: var(--muted); font-size: 11px; }
     .date-marker::before, .date-marker::after { content: ""; height: 1px; flex: 1; background: var(--line); }
 
-    .user-message { display: flex; justify-content: flex-end; margin-bottom: 26px; }
+    .user-message { display: flex; justify-content: flex-end; margin-bottom: 38px; }
     .user-bubble { max-width: 70%; padding: 12px 16px; border-radius: 16px 16px 4px 16px; background: #eef4ff; color: #27314c; line-height: 1.6; }
 
     .timeline-item { position: relative; }
-    .timeline-item + .timeline-item { margin-top: 18px; }
+    .timeline-item + .timeline-item { margin-top: 30px; }
     .completed-task-archive { padding: 15px 18px; border: 1px solid var(--line); border-radius: 13px; background: #fafbfe; color: #30384a; }
     .completed-task-archive summary { cursor: pointer; font-size: 14px; font-weight: 600; }
     .completed-task-archive p { margin: 12px 0 0; white-space: pre-wrap; line-height: 1.65; }
@@ -383,7 +383,7 @@
 
     .agent-brief {
       max-width: 680px;
-      margin: 0 4px 18px;
+      margin: 0 4px 30px;
       color: #292929;
       font-size: 15px;
       line-height: 1.72;
@@ -403,9 +403,8 @@
     .brief-revision-stream { margin-top: 20px; }
     .brief-revision-stream:empty { display: none; }
     .brief-revision-user { display: flex; justify-content: flex-end; margin: 18px 0; }
-    .brief-revision-user.is-revealing { animation: stream-in .4s cubic-bezier(.2, .72, .2, 1) both; }
+    .brief-revision-user.is-revealing { animation: stream-in .5s cubic-bezier(.2, .72, .2, 1) both; }
     .brief-revision-user .user-bubble { font-size: 14px; }
-    .aside-heading.agent-thinking-status { margin: 0 4px 12px; font-size: 16px; font-weight: 600; letter-spacing: 0; }
     .brief-revision-answer { margin: 0 4px 20px; color: #292929; font-size: 15px; line-height: 1.72; }
     .brief-change-summary { margin: 0 0 10px; color: #292929; line-height: 1.68; }
     .brief-change-summary strong { color: #202020; }
@@ -426,16 +425,15 @@
     .brief-confirmed { animation: rise .3s ease both; }
     .work-card-sentinel { height: 1px; margin-bottom: -1px; pointer-events: none; }
     .work-card {
-      position: relative;
+      position: sticky;
+      top: calc(var(--header-space) + 4px);
       z-index: 4;
       border: 1px solid var(--line);
       border-radius: 16px;
       background: #fff;
       box-shadow: 0 10px 30px rgba(17, 17, 17, .055);
       overflow: hidden;
-      will-change: transform;
     }
-    .work-card.is-stuck { position: sticky; top: 4px; }
     .work-card-head { display: flex; justify-content: space-between; gap: 18px; padding: 14px 20px 11px; transition: padding .22s ease; }
     .eyebrow { max-height: 18px; overflow: hidden; color: var(--muted); font-size: 11px; letter-spacing: .08em; text-transform: uppercase; opacity: 1; transition: max-height .22s ease, opacity .16s ease; }
     .work-card p { margin: 0; color: var(--muted); line-height: 1.55; }
@@ -446,7 +444,7 @@
     .work-card-meta { min-height: 28px; display: flex; align-items: center; padding: 7px 20px 0; }
     .task-requirements { margin: 2px 20px 0 !important; padding: 8px 10px; border-radius: 8px; background: #f4f6fa; color: #454e61 !important; font-size: 12px; }
     .task-requirements[hidden] { display: none; }
-    .step-list { max-height: min(440px, 55vh); padding: 14px 20px 10px; display: grid; align-content: start; gap: 10px; overflow-x: hidden; overflow-y: auto; overscroll-behavior-y: auto; opacity: 1; transition: max-height .34s cubic-bezier(.2, .72, .2, 1), padding .34s cubic-bezier(.2, .72, .2, 1), opacity .22s ease; }
+    .step-list { max-height: min(440px, 55vh); padding: 14px 20px 10px; display: grid; align-content: start; gap: 10px; overflow-x: hidden; overflow-y: auto; }
     .step { width: 100%; display: grid; grid-template-columns: 17px minmax(0, 1fr) auto 12px; gap: 10px; align-items: center; padding: 0; border: 0; background: transparent; color: inherit; text-align: left; cursor: pointer; }
     .step:focus-visible { outline: 2px solid #4457de; outline-offset: 3px; border-radius: 4px; }
     .step-mark { width: 16px; height: 16px; display: grid; place-items: center; border: 1px solid rgba(17, 17, 17, .1); border-radius: 50%; background: #fff; font-size: 9px; }
@@ -560,32 +558,14 @@
       align-items: center;
       justify-content: flex-end;
       gap: 8px;
-      max-height: 62px;
       padding: 14px 20px 0;
-      overflow: hidden;
-      opacity: 1;
-      transform: translateY(0);
-      transition: max-height .34s cubic-bezier(.2, .72, .2, 1), padding .34s cubic-bezier(.2, .72, .2, 1), opacity .22s ease, transform .34s cubic-bezier(.2, .72, .2, 1);
     }
     .elapsed-time { color: var(--muted); font-size: 14px; line-height: 1.4; }
-    .work-card.is-stuck .card-actions {
-      max-height: 0;
-      padding-top: 0;
-      padding-bottom: 0;
-      opacity: 0;
-      transform: translateY(-6px);
-      pointer-events: none;
-    }
-    .work-card.is-stuck .work-card-head { align-items: center; padding-top: 13px; padding-bottom: 13px; }
-    .work-card.is-stuck .eyebrow { max-height: 0; opacity: 0; }
-    .work-card.is-stuck .step-list { max-height: 0; padding-top: 0; padding-bottom: 0; opacity: 0; pointer-events: none; }
     .work-card-toggle-row { height: 28px; display: flex; align-items: center; justify-content: center; }
     .work-card-toggle { width: 30px; height: 22px; display: grid; place-items: center; padding: 0; border: 0; border-radius: 8px; background: transparent; cursor: pointer; }
     .work-card-toggle:hover { background: rgba(17,17,17,.05); }
     .work-card-toggle img { width: 16px; height: 16px; display: block; filter: invert(1); opacity: .56; transition: transform .22s cubic-bezier(.2, .72, .2, 1), opacity .22s ease; }
     .work-card-toggle:hover img { opacity: .78; }
-    .work-card.is-stuck .work-card-toggle img { transform: rotate(180deg); }
-    .work-card.is-stuck .work-card-toggle-row { height: 26px; }
     .btn {
       min-height: 34px;
       display: inline-flex;
@@ -611,7 +591,7 @@
       transition: opacity .2s ease, transform .2s ease;
     }
     .aside-conversation[hidden] { display: none; }
-    .aside-stream-item.is-revealing { animation: stream-in .4s cubic-bezier(.2, .72, .2, 1) both; }
+    .aside-stream-item.is-revealing { animation: stream-in .5s cubic-bezier(.2, .72, .2, 1) both; }
     @keyframes stream-in { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: translateY(0); } }
     .aside-heading { display: flex; align-items: center; gap: 8px; margin-bottom: 10px; color: var(--blue); font-size: 11px; font-weight: 650; letter-spacing: .04em; }
     .aside-heading::before { content: ""; width: 6px; height: 6px; border-radius: 50%; background: var(--blue); }
@@ -626,14 +606,11 @@
       background: #fff;
       line-height: 1.72;
     }
-    .proactive-label { display: block; margin-bottom: 5px; color: var(--blue); font-size: 10px; font-weight: 700; letter-spacing: .05em; }
+    .proactive-label { display: block; margin-bottom: 5px; color: var(--blue); font-size: 12px; font-weight: 700; letter-spacing: .05em; }
     .aside-meta { display: block; margin-top: 5px; color: rgba(39, 49, 76, .5); font-size: 10px; }
     .intent-card { margin-top: 10px; padding: 14px; border: 1px solid #eadb9a; border-radius: 13px; background: var(--warning); }
     .intent-card strong { display: block; margin-bottom: 4px; font-size: 13px; }
     .intent-card p { margin: 0 0 11px; color: #675a2d; font-size: 12px; line-height: 1.5; }
-    .intent-diff { display: flex; align-items: center; gap: 8px; margin-bottom: 12px; font-size: 12px; }
-    .intent-diff del { color: var(--muted); }
-    .intent-diff ins { color: #3f5c12; text-decoration: none; font-weight: 650; }
     .intent-actions { display: flex; gap: 7px; }
     .intent-actions .btn { padding: 7px 10px; font-size: 12px; }
 
@@ -641,18 +618,15 @@
     .task-update.show { display: flex; align-items: center; justify-content: space-between; gap: 16px; animation: rise .35s ease both; }
     .task-update strong { display: block; margin-bottom: 4px; font-size: 14px; }
     .task-update span { color: #5b6b38; font-size: 12px; }
-    .update-badge { padding: 5px 9px; border-radius: 999px; background: var(--lime); color: var(--lime-ink); font-size: 10px; font-weight: 700; white-space: nowrap; }
     @keyframes rise { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: translateY(0); } }
 
     .decision-record { display: flex; align-items: center; gap: 8px; margin: 12px 0 0 20px; color: var(--muted); font-size: 11px; }
     .decision-record[hidden] { display: none; }
-    .decision-record::before { content: "✓"; width: 17px; height: 17px; display: grid; place-items: center; border-radius: 50%; background: #edf7ed; color: #2f6c3a; font-size: 10px; font-weight: 700; }
-    .decision-record.denied::before { content: "×"; background: #f1f1f1; color: #777; }
 
-    .completion-card { margin: 16px 0 0; }
+    .completion-card { margin: 28px 0 0; }
     .completion-card[hidden] { display: none; }
     .completion-card.show { animation: rise .35s ease both; }
-    .completion-message { margin-bottom: 10px; }
+    .completion-message { margin-bottom: 22px; }
     .file-card { width: min(100%, 560px); display: grid; grid-template-columns: 42px minmax(0, 1fr); align-items: center; gap: 11px; padding: 12px; border: 1px solid rgba(17,17,17,.14); border-radius: 11px; background: #fff; text-align: left; }
     .file-card[hidden] { display: none; }
     .file-card[role="button"] { cursor: pointer; }
@@ -676,7 +650,7 @@
     .file-path { grid-column: 2 / -1; margin: 1px 0 0; padding-top: 9px; border-top: 1px solid var(--line); color: rgba(17,17,17,.68); font-family: Consolas, "SFMono-Regular", monospace; font-size: 11px; line-height: 1.5; overflow-wrap: anywhere; }
     .file-path[hidden] { display: none; }
 
-    .composer-wrap { position: absolute; z-index: 6; right: 0; bottom: 0; left: 0; padding: 16px 32px 22px; pointer-events: none; }
+    .composer-wrap { position: absolute; z-index: 6; right: 0; bottom: 0; left: 0; padding: 16px 32px 10px; pointer-events: none; }
     .composer-wrap::before { content: ""; position: absolute; z-index: -1; inset: 0 14px 0 0; background: linear-gradient(to top, #fff 78%, rgba(255,255,255,0)); }
     .composer { position: relative; width: min(100%, 760px); margin: 0 auto; border: 1px solid rgba(17, 17, 17, .16); border-radius: 16px; background: #fff; box-shadow: 0 10px 32px rgba(0, 0, 0, .07); overflow: visible; }
     .composer { pointer-events: auto; }
@@ -716,24 +690,16 @@
     .allow-option span { display: block; color: rgba(17,17,17,.58); font-size: 13px; line-height: 15px; white-space: normal; }
     .composer textarea { display: block; width: 100%; height: 54px; padding: 16px 16px 6px; resize: none; border: 0; outline: 0; color: var(--ink); font-size: 14px; line-height: 19px; background: transparent; }
     .composer textarea::placeholder { color: rgba(17,17,17,.38); }
-    .composer-attachments { display: flex; flex-wrap: wrap; gap: 6px; padding: 12px 16px 0; }
-    .composer-attachments[hidden] { display: none; }
-    .attachment-chip { max-width: 220px; display: inline-flex; align-items: center; gap: 7px; padding: 6px 8px 6px 10px; border: 1px solid rgba(17,17,17,.12); border-radius: 8px; background: #f7f7f7; color: rgba(17,17,17,.76); font-size: 12px; }
     .attachment-name { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
     .attachment-remove { width: 16px; height: 16px; display: grid; place-items: center; flex: 0 0 auto; padding: 0; border: 0; border-radius: 4px; background: transparent; color: rgba(17,17,17,.48); cursor: pointer; font: inherit; }
     .attachment-remove:hover { background: rgba(17,17,17,.08); color: rgba(17,17,17,.8); }
-    .composer-footer { display: flex; justify-content: space-between; align-items: center; min-height: 52px; padding: 8px 12px 12px; border-radius: 0 0 15px 15px; background: #fff; overflow: hidden; }
-    .composer-tools, .composer-actions, .model-picker { display: flex; align-items: center; }
+    .composer-footer { display: flex; justify-content: space-between; align-items: center; min-height: 52px; padding: 8px 12px 12px; border-radius: 0 0 15px 15px; background: #fff; overflow: visible; }
+    .composer-tools, .composer-actions { display: flex; align-items: center; }
     .composer-tools { gap: 8px; min-width: 0; }
     .composer-actions { gap: 12px; flex: 0 0 auto; }
     .composer-icon-button { width: 20px; height: 20px; display: grid; flex: 0 0 auto; place-items: center; padding: 0; border: 0; background: transparent; cursor: pointer; }
     .composer-icon-button img { display: block; width: 20px; height: 20px; }
     .composer-divider { display: block; width: 1px; height: 20px; }
-    .model-picker { min-width: 0; gap: 4px; border: 0; padding: 0; background: transparent; cursor: pointer; }
-    .model-picker > img:first-child { width: 20px; height: 20px; flex: 0 0 auto; }
-    .model-name { color: rgba(17,17,17,.8); font-size: 14px; line-height: 15px; white-space: nowrap; }
-    .model-effort { color: rgba(17,17,17,.5); font-size: 14px; line-height: 15px; white-space: nowrap; }
-    .model-chevron { width: 16px; height: 16px; transform: scaleY(-1); }
     .send { width: 32px; min-width: 32px; height: 32px; display: inline-flex; align-items: center; justify-content: center; gap: 8px; padding: 0; border: 0; border-radius: 10px; background: #4457de; color: #fff; cursor: pointer; font-family: Inter, sans-serif; font-size: 16px; font-weight: 500; line-height: 22px; }
     .send:hover { background: #394bc8; }
     .send:disabled { cursor: wait; opacity: .62; }
@@ -747,12 +713,15 @@
 
     @media (max-width: 950px) {
       body { overflow: auto; }
-      .app-shell { width: 100%; height: 100vh; min-height: 680px; margin: 0; border-radius: 0; grid-template-columns: 210px 1fr; }
+      .app-shell { width: 100%; height: 100vh; min-height: 680px; margin: 0; border-radius: 0; grid-template-columns: 210px minmax(0, 1fr); }
       .window-bar { grid-template-columns: 210px 1fr; }
       .sidebar { width: 210px; }
       .timeline-scroll, .composer-wrap { padding-left: 20px; padding-right: 20px; }
     }
   </style>
+  <link rel="stylesheet" href="./alex.css">
+  <link rel="stylesheet" href="./timeline.css">
+  <link rel="stylesheet" href="./model-picker.css">
 </head>
 <body>
   <script>
@@ -765,7 +734,7 @@
   </script>
   <main class="app-shell">
     <header class="window-bar" aria-label="窗口控制栏">
-      <button class="brand-mark" id="sidebarToggle" type="button" aria-label="收起项目导航" aria-expanded="true"><img src="./assets/ui/figma-sidebar-toggle.svg" alt="" /></button>
+      <button class="brand-mark" id="sidebarToggle" type="button" aria-label="收起项目导航" aria-expanded="true"><img src="./assets/alex/sidebar.svg" alt="" /></button>
       <div class="window-controls" aria-label="窗口控制">
         <button class="window-control minimize" id="windowMinimize" type="button" aria-label="最小化">
           <span class="window-control-icon minimize" aria-hidden="true"></span>
@@ -780,20 +749,29 @@
     </header>
 
     <aside class="sidebar" aria-label="项目导航">
-      <div class="product-name">Alex Colleague agent</div>
+      <div class="product-name"><em>A</em>lex <em>C</em>olleague agent</div>
       <button class="side-action" id="newConversationAction" type="button">
-        <span class="with-icon"><img class="figma-icon" src="./assets/ui/new-conversation-figma.svg" alt="" />新对话</span>
+        <span class="with-icon"><img class="figma-icon" src="./assets/alex/new.svg" alt="" />新对话</span>
       </button>
-      <button class="side-action" id="toolsAction" type="button">
-        <span class="with-icon"><img class="figma-icon" src="./assets/tools.svg" alt="" />工具</span>
-      </button>
+      <div class="shortcuts">
+        <div class="search-slot">
+          <button type="button" id="searchAction" title="搜索对话" aria-label="搜索对话" aria-controls="conversationSearch" aria-expanded="false"><img src="./assets/alex/search.svg" alt=""></button>
+          <input id="conversationSearch" type="search" placeholder="搜索对话" aria-label="搜索对话" inert>
+        </div>
+        <button type="button" id="linkAction" title="模型连接" aria-label="模型连接"><img src="./assets/alex/link.svg" alt=""></button>
+        <button type="button" id="toolsAction" title="设置" aria-label="设置" aria-haspopup="dialog"><img src="./assets/alex/tools.svg" alt=""></button>
+      </div>
+      <dialog id="appSettings" aria-labelledby="settingsTitle">
+        <header><strong id="settingsTitle">设置</strong><form method="dialog"><button aria-label="关闭设置">×</button></form></header>
+        <label>今天删除项目或对话前需要确认<input type="checkbox" id="confirmDeletion"></label>
+      </dialog>
 
       <div class="sidebar-section-heading">
         <div class="section-label">项目</div>
         <button class="sidebar-icon-action" id="newProjectBtn" type="button" aria-label="新建项目"><img src="./assets/ui/new-project.svg" data-active-src="./assets/ui/new-project-active.svg" alt="" /></button>
       </div>
       <div class="project-item" data-project-id="basketball-comparison">
-        <button class="project-row" type="button"><span class="with-icon"><img class="figma-icon project-state-icon" src="./assets/ui/project-collapsed.svg" data-collapsed-src="./assets/ui/project-collapsed.svg" data-expanded-src="./assets/ui/project-expanded.svg" alt="" /><span class="row-title">科比和詹姆斯对比</span></span></button>
+        <button class="project-row" type="button"><span class="with-icon"><img class="figma-icon project-state-icon" src="./assets/alex/folder.svg" data-collapsed-src="./assets/alex/folder.svg" data-expanded-src="./assets/alex/folder-open.svg" alt="" /><span class="row-title">科比和詹姆斯对比</span></span></button>
         <button class="sidebar-icon-action pin-project-action" type="button" aria-label="置顶项目：科比和詹姆斯对比"><img src="./assets/ui/pin-project.svg" data-active-src="./assets/ui/pin-project-active.svg" alt="" /></button>
         <button class="sidebar-icon-action delete-project-action" type="button" aria-label="删除项目：科比和詹姆斯对比"><img src="./assets/ui/delete-project.svg" data-active-src="./assets/ui/delete-active.svg" alt="" /></button>
       </div>
@@ -802,14 +780,14 @@
       </div>
       <div class="project-item is-expanded" data-project-id="product-innovation">
         <button class="project-row" type="button" aria-expanded="true" aria-controls="productInnovationConversations">
-          <span class="with-icon"><img class="figma-icon project-state-icon" src="./assets/ui/project-expanded.svg" data-collapsed-src="./assets/ui/project-collapsed.svg" data-expanded-src="./assets/ui/project-expanded.svg" alt="" /><span class="row-title">体验与智能产品创新</span></span>
+          <span class="with-icon"><img class="figma-icon project-state-icon" src="./assets/alex/folder-open.svg" data-collapsed-src="./assets/alex/folder.svg" data-expanded-src="./assets/alex/folder-open.svg" alt="" /><span class="row-title">体验与智能产品创新</span></span>
         </button>
         <button class="sidebar-icon-action pin-project-action" type="button" aria-label="置顶项目：体验与智能产品创新"><img src="./assets/ui/pin-project.svg" data-active-src="./assets/ui/pin-project-active.svg" alt="" /></button>
         <button class="sidebar-icon-action delete-project-action" type="button" aria-label="删除项目：体验与智能产品创新"><img src="./assets/ui/delete-project.svg" data-active-src="./assets/ui/delete-active.svg" alt="" /></button>
       </div>
       <div class="conversation-list project-conversations" id="productInnovationConversations" data-project-id="product-innovation">
         <div class="project-conversation-content">
-          <div class="conversation-item active" data-conversation-id="weekly-report"><button class="conversation-row" type="button"><span class="conversation-title">这个对话我们来解决周二的汇报问题</span></button><button class="sidebar-icon-action delete-conversation-action" type="button" aria-label="删除对话：这个对话我们来解决周二的汇报问题"><img src="./assets/ui/delete-conversation.svg" data-active-src="./assets/ui/delete-active.svg" alt="" /></button></div>
+          <div class="conversation-item active" data-conversation-id="weekly-report"><button class="conversation-row" type="button"><span class="conversation-title" data-time="预设情境">这个对话我们来解决周二的汇报问题</span></button><button class="sidebar-icon-action delete-conversation-action" type="button" aria-label="删除对话：这个对话我们来解决周二的汇报问题"><img src="./assets/ui/delete-conversation.svg" data-active-src="./assets/ui/delete-active.svg" alt="" /></button></div>
         </div>
       </div>
 
@@ -818,7 +796,7 @@
         <button class="sidebar-icon-action" id="newConversationBtn" type="button" aria-label="新建对话"><img src="./assets/ui/new-conversation.svg" data-active-src="./assets/ui/new-conversation-active.svg" alt="" /></button>
       </div>
       <div class="conversation-list" id="recentConversationList">
-        <div class="conversation-item active" data-conversation-id="weekly-report"><button class="conversation-row" type="button"><span class="conversation-title">这个对话我们来解决周二的汇报问题</span></button><button class="sidebar-icon-action delete-conversation-action" type="button" aria-label="删除对话：这个对话我们来解决周二的汇报问题"><img src="./assets/ui/delete-conversation.svg" data-active-src="./assets/ui/delete-active.svg" alt="" /></button></div>
+        <div class="conversation-item active" data-conversation-id="weekly-report"><button class="conversation-row" type="button"><span class="conversation-title" data-time="预设情境">这个对话我们来解决周二的汇报问题</span></button><button class="sidebar-icon-action delete-conversation-action" type="button" aria-label="删除对话：这个对话我们来解决周二的汇报问题"><img src="./assets/ui/delete-conversation.svg" data-active-src="./assets/ui/delete-active.svg" alt="" /></button></div>
       </div>
     </aside>
 
@@ -854,8 +832,8 @@
                     </ol>
                     <p class="brief-closing">如果这个理解没有偏差，你确认后我就按这个规划开始。</p>
                   </div>
+                  <div class="worked-time" id="planTime">Worked for 9s</div>
                   <div class="brief-revision-stream" id="briefRevisionStream" aria-live="polite"></div>
-                  <span class="brief-finish brief-confirmed" id="briefConfirmed" hidden>任务 brief 已确认，开始执行</span>
                 </div>
                 <div class="execution-stage" id="executionStage" aria-hidden="true">
                   <div class="work-card-sentinel" id="workCardSentinel" aria-hidden="true"></div>
@@ -869,22 +847,25 @@
                     </div>
                     <div class="progress-track"><div class="progress-fill" id="progressFill"></div></div>
                     <div class="work-card-meta"><span class="elapsed-time" id="elapsedTime">已处理 3分钟 22秒</span></div>
-                    <p class="task-requirements" id="taskRequirements" hidden></p>
-                    <div class="step-list" id="stepList">
-                      <div class="step done" id="notionStep"><span class="step-mark">✓</span><span>Notion · 异步信息如何进入团队协作</span><time>14:31</time></div>
-                      <div class="step done" id="figmaStep"><span class="step-mark">✓</span><span>Figma · 多人编辑如何形成实时同步</span><time>14:36</time></div>
-                      <div class="step active" id="linearStep"><span class="step-mark"></span><span id="activeStepLabel">Linear · 任务状态如何成为团队沟通</span><time>进行中</time></div>
-                      <div class="step" id="miroStep"><span class="step-mark"></span><span>Miro · 画布共创如何沉淀团队共识</span><time>等待</time></div>
-                    </div>
-                    <div class="card-actions">
-                      <button class="btn subtle" id="previewDemoBtn" type="button" aria-pressed="false">预览样例</button>
-                      <button class="btn subtle" id="generateStageBtn" type="button">生成真实草稿</button>
-                      <button class="btn subtle" id="advanceBtn" type="button">模拟推进</button>
-                      <button class="btn" id="askBtn" type="button">问问 Alex</button>
+                    <div class="work-details" id="workDetails">
+                      <div class="work-details-content">
+                        <p class="task-requirements" id="taskRequirements" hidden></p>
+                        <div class="step-list" id="stepList">
+                          <div class="step done" id="notionStep"><span class="step-mark"></span><span>Notion · 异步信息如何进入团队协作</span><time>14:31</time></div>
+                          <div class="step done" id="figmaStep"><span class="step-mark"></span><span>Figma · 多人编辑如何形成实时同步</span><time>14:36</time></div>
+                          <div class="step active" id="linearStep"><span class="step-mark"></span><span id="activeStepLabel">Linear · 任务状态如何成为团队沟通</span><time>进行中</time></div>
+                          <div class="step" id="miroStep"><span class="step-mark"></span><span>Miro · 画布共创如何沉淀团队共识</span><time>等待</time></div>
+                        </div>
+                        <div class="card-actions">
+                          <button class="btn subtle" id="previewDemoBtn" type="button" aria-pressed="false">预览样例</button>
+                          <button class="btn subtle" id="generateStageBtn" type="button">生成真实草稿</button>
+                          <button class="btn subtle" id="advanceBtn" type="button">模拟推进</button>
+                        </div>
+                      </div>
                     </div>
                     <div class="work-card-toggle-row">
-                      <button class="work-card-toggle" id="workCardToggle" type="button" aria-label="收起进度详情" aria-expanded="true">
-                        <img src="./assets/ui/allow-menu-chevron.svg" alt="" aria-hidden="true" />
+                      <button class="work-card-toggle" id="workCardToggle" aria-controls="workDetails" type="button" aria-label="收起进度详情" aria-expanded="true">
+                        <img src="./assets/alex/collapse.svg" alt="" aria-hidden="true" />
                       </button>
                     </div>
                   </section>
@@ -897,9 +878,8 @@
                     <p class="aside-copy proactive aside-stream-item" hidden><span class="proactive-label">ALEX 主动同步</span>进一步看，Linear 会把负责人、状态和项目周期直接绑定在任务上。成员完成一次真实操作，进度就同步变成团队可见的信息；只有出现偏差、风险或需要决策时才主动打断协作者。<span class="aside-meta">过程结果 · 当前 3/4</span></p>
                     <p class="aside-copy user aside-stream-item" hidden>那把它再增加一个“商业模式”的分析维度。</p>
                     <div class="intent-card aside-stream-item" id="intentCard" hidden>
-                      <strong>这句话可能会改变当前任务</strong>
+                      <strong>是否改变当前任务？</strong>
                       <p>Alex 可以把它作为正式要求加入竞品分析。确认前，当前任务不会改变。</p>
-                      <div class="intent-diff"><del>Linear · 交互模式</del><span>→</span><ins>Linear · 交互模式 + 商业模式</ins></div>
                       <div class="intent-actions">
                         <button class="btn primary" id="applyBtn" type="button">应用到主任务</button>
                         <button class="btn" id="discussBtn" type="button">只是讨论</button>
@@ -907,14 +887,32 @@
                     </div>
                     <section class="task-update" id="taskUpdate" hidden>
                       <div><strong>已进入主任务 · 增加“商业模式”分析维度</strong><span>这次即时调整已应用到 Linear 的当前分析中，原任务继续执行，不会创建新的工作阶段。</span></div>
-                      <div class="update-badge">已应用</div>
                     </section>
                     <div class="decision-record" id="decisionRecord" hidden></div>
                     <section class="completion-card" id="completionCard" hidden>
                       <p class="aside-copy agent completion-message"><span class="proactive-label">ALEX 已完成任务</span><span id="completionSummary">正在整理本次任务的交付结果。</span></p>
-                      <div class="file-card" id="fileCard" hidden></div>
+                      <div class="report-file">
+                        <div class="file-card" id="fileCard" hidden></div>
+                        <div class="report-actions" id="reportActions" hidden>
+                        <button type="button" aria-label="打开所在文件夹" data-action="reveal"><img src="./assets/alex/openFolder.svg" alt=""></button>
+                        <button type="button" aria-label="下载" data-action="save"><img src="./assets/alex/download.svg" alt=""></button>
+                        <button type="button" aria-label="复制" data-action="copy"><img src="./assets/alex/copy.svg" alt=""></button>
+                        <button type="button" aria-label="引用" data-action="quote"><img src="./assets/alex/quote.svg" alt=""></button>
+                        </div>
+                      </div>
                     </section>
                   </section>
+                </div>
+                <div class="agent-thinking-status" id="thinkingStatus" role="status">
+                  <!-- Figma 71:10549. Inline paths allow independent motion. -->
+                  <svg class="thinking-dots" aria-hidden="true" preserveAspectRatio="none" overflow="visible" style="display: block;" width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                  <g>
+                  <path d="M13 12C13 12.5523 12.5523 13 12 13C11.4477 13 11 12.5523 11 12C11 11.4477 11.4477 11 12 11C12.5523 11 13 11.4477 13 12Z" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" stroke="#EF7324"/>
+                  <path d="M20 12C20 12.5523 19.5523 13 19 13C18.4477 13 18 12.5523 18 12C18 11.4477 18.4477 11 19 11C19.5523 11 20 11.4477 20 12Z" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" stroke="#00A370"/>
+                  <path d="M6 12C6 12.5523 5.55228 13 5 13C4.44772 13 4 12.5523 4 12C4 11.4477 4.44772 11 5 11C5.55228 11 6 11.4477 6 12Z" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" stroke="#7C6DE4"/>
+                  </g>
+                  </svg>
+                  <span>Alex 正在思考</span>
                 </div>
               </div>
             </article>
@@ -944,7 +942,7 @@
                     <div class="allow-primary-action">
                       <button class="allow-main" id="allowAccessBtn" type="button"><span>允许一次</span><span class="key-hint" aria-hidden="true">Enter</span></button>
                       <button class="allow-menu-trigger" id="allowMoreBtn" type="button" aria-label="选择允许范围" aria-haspopup="menu" aria-expanded="false" aria-controls="permissionSecondary">
-                        <img class="allow-menu-icon" src="./assets/composer/allow-chevron.svg" alt="" aria-hidden="true" />
+                        <img class="allow-menu-icon" src="./assets/alex/allow.svg" alt="" aria-hidden="true" />
                       </button>
                     </div>
                     <div class="permission-secondary" id="permissionSecondary" role="menu" hidden>
@@ -955,23 +953,21 @@
                 </div>
               </div>
             </div>
-            <div class="composer-attachments" id="composerAttachments" hidden></div>
+            <div class="composer-attachments" id="composerAttachments" hidden>
+              <button class="attachment-chip attachment-more" type="button" id="attachmentMore" aria-controls="attachmentOverflow" aria-expanded="false" hidden></button>
+              <div class="attachment-overflow" id="attachmentOverflow" hidden></div>
+            </div>
             <input id="composerAttachmentInput" type="file" hidden multiple />
-            <textarea id="messageInput" aria-label="发送消息" placeholder="补充或调整本次任务的目标、范围或交付要求…"></textarea>
+            <textarea id="messageInput" aria-label="发送消息" placeholder="描述你想完成的任务、目标、范围或交付要求…"></textarea>
             <div class="composer-footer">
               <div class="composer-tools">
-                <button class="composer-icon-button" id="attachFileBtn" type="button" aria-label="添加附件"><img src="./assets/composer/attach.svg" alt="" /></button>
+                <button class="composer-icon-button" id="attachFileBtn" type="button" aria-label="添加附件"><img src="./assets/alex/plus.svg" alt="" /></button>
                 <img class="composer-divider" src="./assets/composer/divider.svg" alt="" aria-hidden="true" />
-                <button class="model-picker" type="button" aria-label="选择主进程模型和推理强度" title="主进程任务模型">
-                  <img src="./assets/composer/agent.svg" alt="" aria-hidden="true" />
-                  <span class="model-name" id="modelName">Codex · GPT-5.6 Luna</span>
-                  <span class="model-effort" id="modelStatus">低</span>
-                  <img class="model-chevron" src="./assets/composer/model-chevron.svg" alt="" aria-hidden="true" />
-                </button>
+                <div class="select-wrap" id="modelPicker"></div>
               </div>
               <div class="composer-actions">
-                <button class="composer-icon-button" type="button" aria-label="语音输入"><img id="voiceIcon" src="./assets/composer/stop.svg" alt="" /></button>
-                <button class="send editing" id="sendBtn" type="submit" aria-label="修改任务规划"><img class="send-edit-icon" src="./assets/composer/edit.svg" alt="" /><span>修改</span></button>
+                <button class="composer-icon-button" type="button" aria-label="语音输入"><img id="voiceIcon" src="./assets/alex/mic.svg" alt="" /></button>
+                <button class="send editing" id="sendBtn" type="submit" aria-label="修改任务规划"><img class="send-edit-icon" src="./assets/alex/send.svg" alt="" /><span>修改</span></button>
               </div>
             </div>
           </form>
@@ -1017,6 +1013,7 @@
     <div class="toast" id="toast" role="status" aria-live="polite"></div>
   </main>
 
+  <script src="./model-picker.js"></script>
   <script src="./file-artifact.js?v=20261007-14"></script>
   <script src="./vendor/docx.iife.js?v=20261007-14"></script>
   <script src="./browser-document.js?v=20261007-14"></script>
@@ -1027,7 +1024,6 @@
     (() => {
     const appShell = document.querySelector('.app-shell');
     const sidebarToggle = document.getElementById('sidebarToggle');
-    const askBtn = document.getElementById('askBtn');
     const aside = document.getElementById('asideConversation');
     const conversationItems = Array.from(aside.querySelectorAll('.aside-stream-item'));
     const applyBtn = document.getElementById('applyBtn');
@@ -1035,6 +1031,7 @@
     const intentCard = document.getElementById('intentCard');
     const taskUpdate = document.getElementById('taskUpdate');
     const timelineScroll = document.getElementById('timelineScroll');
+    const headerSpace = parseFloat(getComputedStyle(timelineScroll).getPropertyValue('--header-space')) || 0;
     const taskTimelineItem = document.getElementById('taskTimelineItem');
     const initialUserMessage = document.querySelector('.timeline > .user-message');
     const previewDemoBtn = document.getElementById('previewDemoBtn');
@@ -1048,6 +1045,7 @@
     const stepList = document.getElementById('stepList');
     const workCard = document.getElementById('workCard');
     const workCardSentinel = document.getElementById('workCardSentinel');
+    const workDetails = document.getElementById('workDetails');
     const workCardToggle = document.getElementById('workCardToggle');
     const elapsedTime = document.getElementById('elapsedTime');
     const taskRequirements = document.getElementById('taskRequirements');
@@ -1056,7 +1054,6 @@
     const messageInput = document.getElementById('messageInput');
     const toast = document.getElementById('toast');
     const briefReview = document.getElementById('briefReview');
-    const briefConfirmed = document.getElementById('briefConfirmed');
     const confirmBriefBtn = document.getElementById('confirmBriefBtn');
     const executionStage = document.getElementById('executionStage');
     const presenceText = document.querySelector('.agent-presence span:last-child');
@@ -1088,12 +1085,13 @@
     const windowClose = document.getElementById('windowClose');
     const newProjectBtn = document.getElementById('newProjectBtn');
     const newConversationAction = document.getElementById('newConversationAction');
-    const toolsAction = document.getElementById('toolsAction');
-    const workspaceViewFrame = document.getElementById('workspaceViewFrame');
+    const linkAction = document.getElementById('linkAction');
+    const settings = document.getElementById('appSettings');
+    const confirmDeletion = document.getElementById('confirmDeletion');
+    let workspaceViewFrame = document.getElementById('workspaceViewFrame');
     const isLocalFile = window.location.protocol === 'file:';
     const isHostedSite = window.location.hostname.endsWith('github.io');
     const usesBrowserApi = record => isHostedSite || record?.agent === '临时 API';
-    if (isHostedSite) document.getElementById('modelName').textContent = 'DeepSeek · 临时 API';
     function routeParams() {
       return new URLSearchParams(isLocalFile && window.location.hash ? window.location.hash.slice(1) : window.location.search);
     }
@@ -1178,6 +1176,7 @@
       steps: Array.from(stepList.querySelectorAll('.step > span:nth-child(2)')).map(step => step.textContent.trim())
     };
     let expandedStepIndex = 2;
+    let stepTransition = null;
     let previewDemoActive = false;
     let liveStepPreviews = taskCardState.steps.map(title => ({ title, previewType: 'process', artifactState: 'pending' }));
     stepList.replaceChildren(...taskCardState.steps.map((label, index) => createTaskStep(label, index, liveStepPreviews[index])));
@@ -1186,7 +1185,11 @@
     const LOCAL_AGENT_BASE = 'http://127.0.0.1:8787';
     const LOCAL_AGENT_URL = `${LOCAL_AGENT_BASE}/agent`;
 
-    presenceText.textContent = 'ALEX 等待确认';
+    function setPresence(label) {
+      presenceText.textContent = label;
+      presenceText.parentElement.classList.toggle('waiting', label.startsWith('等待'));
+    }
+    setPresence('等待确认');
 
     function isQuestionOnly(message) {
       const source = String(message || '').trim();
@@ -1309,15 +1312,19 @@
 
     async function callLocalAgent(mode, message, extraContext = {}) {
       const conversationId = currentConversationId();
-      const activeRecord = readStoredConversations().find(item => item.id === conversationId);
+      const activeRecord = readStoredConversations().find(item => item.id === conversationId)
+        || (conversationId === 'weekly-report' ? presetSelection : undefined);
       const usingCodex = activeRecord?.agent === 'Codex';
       const usingTemporaryApi = usesBrowserApi(activeRecord);
       const controller = new AbortController();
       const timeout = window.setTimeout(() => controller.abort(), usingCodex ? 60000 : 17000);
+      if (permissionEvent.hidden) setPresence('思考中');
+      confirmBriefBtn.disabled = true;
       composer.classList.add('is-agent-busy');
       sendBtn.disabled = true;
       try {
         if (usingTemporaryApi) return await window.top.temporaryAiApi.ask(message, mode, {
+          modelId: activeRecord?.modelId,
           currentPlan: extraContext.currentPlan || extraContext.currentTaskBrief || currentPlanText,
           currentStep: currentStep.textContent,
           progress: `${progress}/${total}`,
@@ -1337,6 +1344,7 @@
             mode,
             message,
             agent: activeRecord?.agent || 'DeepSeek Harness',
+            codexModel: activeRecord?.codexModel, codexEffort: activeRecord?.codexEffort,
             threadId: usingCodex ? activeRecord.codexThreadId || null : null,
             context: {
               taskStarted,
@@ -1380,6 +1388,11 @@
         window.clearTimeout(timeout);
         composer.classList.remove('is-agent-busy');
         sendBtn.disabled = false;
+        if (mode !== 'initial_plan') {
+          confirmBriefBtn.disabled = !currentPlanText;
+          if (!taskStarted) launchConfirm.hidden = !currentPlanText;
+          if (permissionEvent.hidden && !taskCompleted) setPresence(taskStarted ? '思考中' : '等待确认');
+        }
       }
     }
 
@@ -1388,15 +1401,76 @@
     function syncComposerFileInput() {
       if (typeof DataTransfer === 'undefined') return;
       const transfer = new DataTransfer();
-      selectedComposerFiles.forEach(file => transfer.items.add(file));
+      selectedComposerFiles.filter(file => file instanceof File).forEach(file => transfer.items.add(file));
       composerAttachmentInput.files = transfer.files;
     }
 
-    function renderComposerAttachments() {
-      composerAttachments.replaceChildren();
+    const moreReferences = document.getElementById('attachmentMore');
+    const overflowReferences = document.getElementById('attachmentOverflow');
+    function setReferencesOpen(open) {
+      overflowReferences.hidden = !open;
+      moreReferences.setAttribute('aria-expanded', String(open));
+    }
+    moreReferences.onclick = () => setReferencesOpen(overflowReferences.hidden);
+    document.addEventListener('pointerdown', event => {
+      if (!composerAttachments.contains(event.target)) setReferencesOpen(false);
+    });
+    composerAttachments.addEventListener('keydown', event => {
+      if (event.key !== 'Escape' || overflowReferences.hidden) return;
+      event.stopPropagation();
+      setReferencesOpen(false);
+      moreReferences.focus();
+    });
+
+    function referenceTone(name) {
+      const ext = name.split('.').pop().toLowerCase();
+      if (/^(docx?|txt|rtf|odt|pages)$/.test(ext)) return 'document';
+      if (/^(xlsx?|xlsm|csv|tsv|ods|numbers)$/.test(ext)) return 'sheet';
+      if (/^(pdf|pptx?|key|odp)$/.test(ext)) return 'presentation';
+      if (/^(png|jpe?g|svg|webp|gif|heic|fig|psd|mp4|mov|mp3|wav)$/.test(ext)) return 'media';
+      return 'technical';
+    }
+
+    function fitReferences() {
+      if (composerAttachments.hidden || !composerAttachments.clientWidth) return;
+      const chips = [...composerAttachments.querySelectorAll('.attachment-file')];
+      if (overflowReferences.childElementCount) moreReferences.before(...overflowReferences.children);
+      moreReferences.hidden = true;
+      const style = getComputedStyle(composerAttachments);
+      const available = composerAttachments.clientWidth - parseFloat(style.paddingLeft) - parseFloat(style.paddingRight);
+      const gap = parseFloat(style.columnGap);
+      const widths = chips.map(chip => chip.offsetWidth);
+      let width = widths.reduce((sum, n) => sum + n + gap, -gap);
+      if (width <= available) return setReferencesOpen(false);
+      moreReferences.hidden = false;
+      let visible = chips.length;
+      do {
+        width -= widths[--visible] + gap;
+        moreReferences.textContent = '+' + (chips.length - visible);
+      } while (visible && width + gap + moreReferences.offsetWidth > available);
+      moreReferences.setAttribute('aria-label', '更多引用，共 ' + (chips.length - visible) + ' 个');
+      overflowReferences.append(...chips.slice(visible));
+    }
+    let referenceWidth = 0;
+    new ResizeObserver(([entry]) => {
+      if (entry.contentRect.width === referenceWidth) return;
+      referenceWidth = entry.contentRect.width;
+      fitReferences();
+    }).observe(composerAttachments);
+    document.fonts.ready.then(fitReferences);
+
+    function renderComposerAttachments(added = []) {
+      composerAttachments.querySelectorAll('.attachment-file').forEach(chip => chip.remove());
+      composerAttachments.hidden = selectedComposerFiles.length === 0;
+      if (composerAttachments.hidden) return setReferencesOpen(false);
       selectedComposerFiles.forEach((file, index) => {
         const chip = document.createElement('div');
-        chip.className = 'attachment-chip';
+        chip.className = 'attachment-chip attachment-file';
+        chip.dataset.tone = referenceTone(file.name);
+        if (added.includes(file)) {
+          chip.classList.add('is-added');
+          chip.addEventListener('animationend', () => chip.classList.remove('is-added'), {once:true});
+        }
         const name = document.createElement('span');
         name.className = 'attachment-name';
         name.textContent = file.name;
@@ -1405,16 +1479,26 @@
         remove.className = 'attachment-remove';
         remove.type = 'button';
         remove.setAttribute('aria-label', `移除附件：${file.name}`);
-        remove.textContent = '×';
         remove.addEventListener('click', () => {
           selectedComposerFiles.splice(index, 1);
           syncComposerFileInput();
           renderComposerAttachments();
         });
         chip.append(name, remove);
-        composerAttachments.appendChild(chip);
+        moreReferences.before(chip);
       });
-      composerAttachments.hidden = selectedComposerFiles.length === 0;
+      fitReferences();
+    }
+
+    function addReferences(files) {
+      const added = [];
+      for (const file of files) {
+        if (selectedComposerFiles.some(item => item.name === file.name && item.lastModified === file.lastModified && item.size === file.size)) continue;
+        selectedComposerFiles.push(file);
+        added.push(file);
+      }
+      syncComposerFileInput();
+      if (added.length) renderComposerAttachments(added);
     }
 
     function clearComposerAttachments() {
@@ -1425,13 +1509,12 @@
 
     attachFileBtn.addEventListener('click', () => composerAttachmentInput.click());
     composerAttachmentInput.addEventListener('change', () => {
-      selectedComposerFiles = Array.from(composerAttachmentInput.files || []);
-      renderComposerAttachments();
-      if (selectedComposerFiles.length) notify(`已添加 ${selectedComposerFiles.length} 个文件`);
+      addReferences(Array.from(composerAttachmentInput.files || []));
     });
 
     sidebarToggle.addEventListener('click', () => {
       const collapsed = appShell.classList.toggle('sidebar-collapsed');
+      document.querySelector('.sidebar').inert = collapsed;
       sidebarToggle.setAttribute('aria-expanded', String(!collapsed));
       sidebarToggle.setAttribute('aria-label', collapsed ? '展开项目导航' : '收起项目导航');
     });
@@ -1455,22 +1538,45 @@
       scrollToLatest();
     }
 
-    function appendThinkingStatus(container) {
-      const status = document.createElement('div');
-      status.className = 'aside-heading agent-thinking-status is-revealing';
-      status.textContent = 'Alex 正在思考';
-      container.appendChild(status);
-      scrollToLatest();
-      return status;
+    const thinkingStatus = document.getElementById('thinkingStatus');
+    const planTime = document.getElementById('planTime');
+    const isPreset = loadedConversationId === 'weekly-report';
+    let planSeconds = isPreset ? 9 : null;
+    let planningStarted;
+    function showPlanTime(seconds) {
+      briefRevisionStream.before(planTime);
+      planTime.className = 'worked-time';
+      planSeconds = seconds;
+      planTime.hidden = !Number.isFinite(seconds);
+      planTime.textContent = planTime.hidden ? '' : 'Worked for ' + seconds + 's';
     }
-
+    function startPlanning() {
+      planningStarted = performance.now();
+      showPlanTime(null);
+      briefReview.replaceChildren();
+      thinkingStatus.hidden = false;
+      launchConfirm.hidden = true;
+      confirmBriefBtn.disabled = true;
+      setPresence('思考中');
+    }
+    function finishPlanning() {
+      showPlanTime(Math.round((performance.now() - planningStarted) / 1000));
+      const blocks = briefReview.querySelectorAll(':scope > p, :scope > ol > li');
+      blocks.forEach((block, index) => {
+        block.style.animationDelay = Math.min(index, 7) * 100 + 'ms';
+        block.classList.add('plan-reveal');
+      });
+      launchConfirm.hidden = false;
+      confirmBriefBtn.disabled = false;
+      setPresence('等待确认');
+      scrollToLatest();
+    }
     function appendPlanningAnswer() {
-      const status = appendThinkingStatus(briefRevisionStream);
       const answer = document.createElement('div');
       answer.className = 'brief-revision-answer';
       briefRevisionStream.appendChild(answer);
       scrollToLatest();
-      return { status, answer };
+      return { answer, started: performance.now() };
     }
 
     function appendPlanningEmphasis(container, text) {
@@ -1591,16 +1697,24 @@
       briefReview.appendChild(closing);
     }
 
+    function addWorkedTime(answer, seconds) {
+      if (!Number.isFinite(seconds)) return;
+      const time = document.createElement('div');
+      time.className = 'worked-time';
+      time.textContent = 'Worked for ' + seconds + 's';
+      answer.append(time);
+    }
+
     function streamPlanningAnswer(entry, sections) {
-      recordConversationEvent({ phase: 'planning', role: 'revision', sections });
-      entry.status.remove();
+      const seconds = Math.round((performance.now() - entry.started) / 1000);
+      recordConversationEvent({ phase: 'planning', role: 'revision', sections, seconds });
       const element = entry.answer;
       element.replaceChildren();
       element.classList.add('is-streaming');
       const normalizedSections = sections.filter(Boolean);
       const totalLength = normalizedSections.reduce((sum, section) => sum + section.length, 0);
       let cursor = 0;
-      const chunkSize = Math.max(1, Math.ceil(totalLength / 120));
+      const chunkSize = matchMedia('(prefers-reduced-motion: reduce)').matches ? totalLength : Math.max(1, Math.ceil(totalLength / 120));
       const timer = window.setInterval(() => {
         cursor = Math.min(totalLength, cursor + chunkSize);
         renderPlanningTypography(element, normalizedSections, cursor);
@@ -1608,6 +1722,7 @@
         if (cursor >= totalLength) {
           window.clearInterval(timer);
           element.classList.remove('is-streaming');
+          addWorkedTime(element, seconds);
           scrollToLatest();
         }
       }, 18);
@@ -1626,12 +1741,12 @@
     }
 
     function streamPlanningDiscussion(entry, text) {
-      recordConversationEvent({ phase: 'planning', role: 'agent', text });
-      entry.status.remove();
+      const seconds = Math.round((performance.now() - entry.started) / 1000);
+      recordConversationEvent({ phase: 'planning', role: 'agent', text, seconds });
       const element = entry.answer;
       const source = String(text || '').trim();
       let cursor = 0;
-      const chunkSize = Math.max(1, Math.ceil(source.length / 100));
+      const chunkSize = matchMedia('(prefers-reduced-motion: reduce)').matches ? source.length : Math.max(1, Math.ceil(source.length / 100));
       element.classList.add('is-streaming');
       const timer = window.setInterval(() => {
         cursor = Math.min(source.length, cursor + chunkSize);
@@ -1640,6 +1755,7 @@
         if (cursor >= source.length) {
           window.clearInterval(timer);
           element.classList.remove('is-streaming');
+          addWorkedTime(element, seconds);
           scrollToLatest();
         }
       }, 18);
@@ -1725,6 +1841,8 @@
       if (type === '项目') {
         const projectId = item.dataset.projectId;
         const conversations = projectId ? document.querySelector(`.project-conversations[data-project-id="${projectId}"]`) : null;
+        sidebarState.customProjects = (sidebarState.customProjects || []).filter(entry => entry.id !== projectId);
+        persistSidebarState();
         removeSidebarItems([item, conversations]);
       } else {
         const conversationId = item.dataset.conversationId;
@@ -1781,6 +1899,7 @@
     document.querySelectorAll('.sidebar-icon-action').forEach(bindPressedIcon);
 
     function removeSidebarItems(items) {
+      if (matchMedia('(prefers-reduced-motion: reduce)').matches) { items.forEach(item => item?.remove()); return; }
       const movableItems = Array.from(document.querySelectorAll('.sidebar > .project-item, .sidebar > .conversation-list, .sidebar > .sidebar-section-heading'));
       const previousPositions = new Map(movableItems.map(element => [element, element.getBoundingClientRect()]));
       const removals = items.filter(Boolean).map(item => item.animate(
@@ -1859,15 +1978,19 @@
       setProjectSources(Array.from(event.dataTransfer.files, sourcePathForFile));
     });
     document.addEventListener('keydown', event => {
+      if (event.isComposing || event.defaultPrevented) return;
       const isButtonTarget = event.target instanceof HTMLButtonElement;
       if (event.key === 'Escape' && projectModalLayer.classList.contains('is-open')) {
+        event.preventDefault();
         hideProjectModal();
         return;
       }
       if (event.key === 'Escape' && deleteModalLayer.classList.contains('is-open')) {
+        event.preventDefault();
         hideDeleteModal();
         return;
       }
+      if (event.defaultPrevented || event.isComposing || document.body.classList.contains('workspace-subview') || document.querySelector('.project-modal-layer.is-open,.delete-modal-layer.is-open')) return;
       if (event.key === 'Escape' && !permissionEvent.hidden) {
         event.preventDefault();
         resolveAccessRequest('deny');
@@ -1886,8 +2009,9 @@
     });
 
     function restoreProjectPosition(item) {
-      const originalNext = item.originalNextProject;
-      if (originalNext?.isConnected) originalNext.before(item);
+      const next = item.originalNextProject;
+      const anchor = next?.isConnected ? next : document.getElementById('recentConversationList').previousElementSibling;
+      anchor.before(item, item.nextElementSibling);
     }
 
     function togglePinnedProject(item) {
@@ -1905,9 +2029,9 @@
         currentPinned.classList.remove('is-pinned');
         restoreProjectPosition(currentPinned);
       }
-      item.originalNextProject = item.nextElementSibling?.matches('.project-item') ? item.nextElementSibling : null;
+      item.originalNextProject = item.nextElementSibling?.nextElementSibling;
       const firstProject = document.querySelector('.project-item');
-      if (item !== firstProject) firstProject.before(item);
+      if (item !== firstProject) firstProject.before(item, item.nextElementSibling);
       item.classList.add('is-pinned');
       sidebarState.pinnedProjectId = item.dataset.projectId || '';
       persistSidebarState();
@@ -1930,7 +2054,10 @@
         const expanded = conversations
           ? conversations.classList.contains('is-collapsed')
           : !item.classList.contains('is-expanded');
-        if (conversations) conversations.classList.toggle('is-collapsed', !expanded);
+        if (conversations) {
+          conversations.classList.toggle('is-collapsed', !expanded);
+          conversations.inert = !expanded;
+        }
         item.classList.toggle('is-expanded', expanded);
         projectRow.setAttribute('aria-expanded', String(expanded));
         const icon = item.querySelector('.project-state-icon');
@@ -1960,6 +2087,7 @@
         const expanded = expandedProjects.has(projectId);
         item.classList.toggle('is-expanded', expanded);
         conversations.classList.toggle('is-collapsed', !expanded);
+        conversations.inert = !expanded;
         const row = item.querySelector('.project-row');
         row?.setAttribute('aria-expanded', String(expanded));
         const icon = item.querySelector('.project-state-icon');
@@ -1969,6 +2097,9 @@
     }
 
     document.querySelectorAll('.project-item').forEach(bindProjectItem);
+    for (const project of sidebarState.customProjects || []) {
+      if (/^project-\d+$/.test(project.id)) insertProject(project);
+    }
     document.querySelectorAll('.conversation-item[data-conversation-id]').forEach(bindConversationItem);
     document.querySelectorAll('.delete-conversation-action').forEach(button => {
       button.addEventListener('click', () => showDeleteModal(button.closest('.conversation-item'), '对话'));
@@ -1976,12 +2107,13 @@
     restoreSidebarState();
 
     cancelDeleteBtn.addEventListener('click', hideDeleteModal);
-    deleteReminderBtn.addEventListener('click', () => {
-      skipDeleteConfirmation = !skipDeleteConfirmation;
+    deleteReminderBtn.addEventListener('click', () => setSkipConfirmation(!skipDeleteConfirmation));
+    function setSkipConfirmation(skip) {
+      skipDeleteConfirmation = skip;
       if (skipDeleteConfirmation) window.localStorage.setItem(deleteReminderStorageKey, today);
       else window.localStorage.removeItem(deleteReminderStorageKey);
       renderDeleteReminder();
-    });
+    }
     confirmDeleteBtn.addEventListener('click', () => {
       if (!pendingDeletion) return;
       const { item, type } = pendingDeletion;
@@ -1993,22 +2125,34 @@
       return value.replace(/[&<>'"]/g, character => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', "'": '&#39;', '"': '&quot;' })[character]);
     }
 
+    function insertProject({name, id}) {
+      const item = createProjectItem(name);
+      item.dataset.projectId = id;
+      const list = document.createElement('div');
+      list.className = 'conversation-list project-conversations is-collapsed';
+      list.inert = true;
+      list.dataset.projectId = id;
+      list.innerHTML = '<div class="project-conversation-content"></div>';
+      const pinned = document.querySelector('.project-item.is-pinned');
+      if (pinned) pinned.nextElementSibling.after(item, list);
+      else newProjectBtn.closest('.sidebar-section-heading').after(item, list);
+    }
+
     function createProjectItem(name) {
       const item = document.createElement('div');
       const safeName = escapeHtml(name);
       item.className = 'project-item';
-      item.innerHTML = `<button class="project-row" type="button" aria-expanded="false"><span class="with-icon"><img class="figma-icon project-state-icon" src="./assets/ui/project-collapsed.svg" data-collapsed-src="./assets/ui/project-collapsed.svg" data-expanded-src="./assets/ui/project-expanded.svg" alt="" /><span class="row-title">${safeName}</span></span></button><button class="sidebar-icon-action pin-project-action" type="button" aria-label="置顶项目：${safeName}"><img src="./assets/ui/pin-project.svg" data-active-src="./assets/ui/pin-project-active.svg" alt="" /></button><button class="sidebar-icon-action delete-project-action" type="button" aria-label="删除项目：${safeName}"><img src="./assets/ui/delete-project.svg" data-active-src="./assets/ui/delete-active.svg" alt="" /></button>`;
+      item.innerHTML = `<button class="project-row" type="button" aria-expanded="false"><span class="with-icon"><img class="figma-icon project-state-icon" src="./assets/alex/folder.svg" data-collapsed-src="./assets/alex/folder.svg" data-expanded-src="./assets/alex/folder-open.svg" alt="" /><span class="row-title">${safeName}</span></span></button><button class="sidebar-icon-action pin-project-action" type="button" aria-label="置顶项目：${safeName}"><img src="./assets/ui/pin-project.svg" data-active-src="./assets/ui/pin-project-active.svg" alt="" /></button><button class="sidebar-icon-action delete-project-action" type="button" aria-label="删除项目：${safeName}"><img src="./assets/ui/delete-project.svg" data-active-src="./assets/ui/delete-active.svg" alt="" /></button>`;
       bindProjectItem(item);
       return item;
     }
 
     createProjectBtn.addEventListener('click', () => {
       const name = projectNameInput.value.trim() || '新项目';
-      const project = createProjectItem(name);
-      const pinnedProject = document.querySelector('.project-item.is-pinned');
-      const firstProject = document.querySelector('.project-item');
-      if (pinnedProject) pinnedProject.after(project);
-      else firstProject.before(project);
+      const project = {name, id:'project-' + Date.now()};
+      insertProject(project);
+      (sidebarState.customProjects ||= []).push(project);
+      persistSidebarState();
       hideProjectModal();
       projectNameInput.value = '';
       projectSourceInput.value = '';
@@ -2025,9 +2169,12 @@
     }
 
     function showNewConversationView() {
+      const returning = workspaceReady && !matchMedia('(prefers-reduced-motion: reduce)').matches &&
+        (!document.body.classList.contains('workspace-subview') || workspaceViewFrame.title === '对话');
+      if (returning) prepareWelcomeReturn();
       document.body.classList.add('workspace-subview');
       newConversationAction.classList.add('active');
-      toolsAction.classList.remove('active');
+      linkAction.classList.remove('active');
       document.querySelectorAll('.conversation-item.active').forEach(item => item.classList.remove('active'));
       workspaceViewFrame.setAttribute('aria-hidden', 'false');
       const electronQuery = document.body.classList.contains('electron-window') ? '&electron=1' : '';
@@ -2039,24 +2186,165 @@
     function showToolsView() {
       document.body.classList.add('workspace-subview');
       newConversationAction.classList.remove('active');
-      toolsAction.classList.add('active');
+      linkAction.classList.add('active');
       document.querySelectorAll('.conversation-item.active').forEach(item => item.classList.remove('active'));
       workspaceViewFrame.setAttribute('aria-hidden', 'false');
-      workspaceViewFrame.title = '工具';
+      workspaceViewFrame.title = '模型连接';
       const electronQuery = document.body.classList.contains('electron-window') ? '&electron=1' : '';
       const target = embeddedPage('tools', `embedded=1${electronQuery}&v=20261007-14`);
       if (!workspaceViewFrame.src.endsWith(target)) workspaceViewFrame.src = target;
     }
 
+    // Keep the actual welcome controls alive while the destination frame loads.
+    let cancelEntrance;
+    let workspaceReady = false;
+
+    function prepareWelcomeReturn() {
+      const embedded = document.body.classList.contains('workspace-subview');
+      const previous = workspaceViewFrame;
+      const conversation = embedded ? previous.contentDocument : document;
+      if (!conversation?.querySelector('#composer')) return;
+      const frame = document.createElement('iframe');
+      frame.className = 'workspace-view-frame';
+      frame.style.cssText = 'visibility:hidden;animation:none';
+      previous.removeAttribute('id');
+      frame.id = 'workspaceViewFrame';
+      previous.after(frame);
+      workspaceViewFrame = frame;
+      if (!embedded) {
+        previous.style.display = 'none';
+        document.body.classList.add('returning-home');
+      }
+      const timeout = setTimeout(() => cancelEntrance?.(), 3000);
+      cancelEntrance = () => {
+        clearTimeout(timeout);
+        document.body.classList.remove('returning-home');
+        previous.remove();
+        frame.style.visibility = '';
+        cancelEntrance = null;
+      };
+      frame.addEventListener('load', () => {
+        if (!frame.contentDocument?.querySelector('.new-composer') || !previous.isConnected) return;
+        frame.style.visibility = '';
+        enterConversation(frame, conversation, true);
+      });
+    }
+    function takeWelcomeFrame() {
+      const source = workspaceViewFrame;
+      if (source.title !== '新对话' || !source.offsetWidth ||
+          !source.contentDocument?.querySelector('.prompt-surface') ||
+          matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+      workspaceViewFrame = source.cloneNode(false);
+      workspaceViewFrame.removeAttribute('src');
+      source.removeAttribute('id');
+      source.inert = true;
+      source.style.cssText = 'display:block;z-index:35;animation:none;pointer-events:none';
+      source.before(workspaceViewFrame);
+      const timeout = setTimeout(() => cancelEntrance?.(), 3000);
+      cancelEntrance = () => {
+        clearTimeout(timeout);
+        source.remove();
+        cancelEntrance = null;
+      };
+      return source;
+    }
+
+    function enterConversation(source, target, returning = false) {
+      if (!source.isConnected) return;
+      const welcome = source.contentDocument;
+      const form = welcome.querySelector('.new-composer');
+      const white = form.querySelector('.prompt-surface');
+      const next = target?.querySelector('#composer');
+      if (!next) return cancelEntrance();
+      const offset = target === document ? source.getBoundingClientRect() : { x:0, y:0 };
+      const box = (rect, origin = offset) => ({
+        left: rect.left - origin.x + 'px', top: rect.top - origin.y + 'px',
+        width: rect.width + 'px', height: rect.height + 'px'
+      });
+      const outer = next.getBoundingClientRect();
+      const input = next.querySelector('textarea').getBoundingClientRect();
+      const footer = next.querySelector('.composer-footer').getBoundingClientRect();
+      const framed = input.top - outer.top > 10;
+      const panel = welcome.querySelector('.welcome-panel');
+      panel.style.animation = 'none';
+      const from = form.getBoundingClientRect();
+      const inner = white.getBoundingClientRect();
+      const duration = 620;
+      const motion = { duration, easing:'cubic-bezier(.35,0,.15,1)' };
+      const animations = [];
+      // Mirror the intervals as well as the keyframes so text never overlaps.
+      function play(node, frames, {delay = 0, duration: length, easing = 'linear'}) {
+        const animation = node.animate(frames, {
+          duration:length, delay:returning ? duration - delay - length : delay,
+          direction:returning ? 'reverse' : 'normal', easing, fill:'both'
+        });
+        animations.push(animation);
+        return animation;
+      }
+      const fadeIn = (node, delay, duration) => play(node, {opacity:[0,1]}, {delay, duration});
+      const cleanup = cancelEntrance;
+      const styles = [panel, form, white, white.querySelector('textarea'), form.querySelector('.selectors')]
+        .map(node => [node, node.style.cssText]);
+      cancelEntrance = () => {
+        animations.forEach(animation => animation.cancel());
+        if (returning) styles.forEach(([node, css]) => { node.style.cssText = css; });
+        cleanup();
+      };
+      panel.style.height = panel.getBoundingClientRect().height + 'px';
+      play(welcome.querySelector('.welcome'), { opacity:[1,0], transform:['none','translateY(-12px)'] }, {duration:180});
+      form.style.position = 'fixed';
+      white.style.cssText = 'position:fixed;display:flex;flex-direction:column;justify-content:space-between;background:#fff';
+      const oldText = white.querySelector('textarea');
+      oldText.style.cssText = 'min-height:0;flex:1';
+      const local = {x:0, y:0};
+      const movement = play(form, [box(from, local), box(framed ? outer : {
+        left:outer.left+3, top:outer.top+4, width:outer.width-6, height:outer.height-7
+      })], motion);
+      play(white, [box(inner, local), box(framed ? {
+        left:input.left, top:input.top, width:input.width, height:footer.bottom-input.top
+      } : outer)], motion);
+      const selectors = form.querySelector('.selectors');
+      selectors.style.transformOrigin = 'left center';
+      play(selectors, [
+        {clipPath:'inset(0 0% 0 0)', transform:'scaleX(1)'},
+        {clipPath:'inset(0 100% 0 0)', transform:'scaleX(.6)'}
+      ], {duration:duration * .34, easing:'ease-in'});
+      fadeIn(target.querySelector('.workspace-header'), 100, 310);
+      fadeIn(target.querySelector('.timeline-scroll'), 140, 350);
+
+      // Both composers follow the same bottom edge during the handoff.
+      const start = framed ? from : inner;
+      const dx = start.left + start.width / 2 - (outer.left - offset.x + outer.width / 2);
+      const dy = start.bottom - (outer.bottom - offset.y);
+      play(next, [
+        {width:start.width + 'px', transform:'translate(' + dx + 'px,' + dy + 'px)'},
+        {width:outer.width + 'px', transform:'translate(0,0)'}
+      ], motion);
+
+      // Clear the previous prompt before revealing the destination copy.
+      play(oldText, {opacity:[1,0]}, {duration:duration * .30});
+      const handoff = duration * .34;
+      fadeIn(next, handoff, duration * .26);
+      fadeIn(next.querySelector('textarea'), handoff, duration * .44);
+      play(next.querySelector('#modelPicker'), [
+        {clipPath:'inset(0 100% 0 0)',transform:'scaleX(.65)',opacity:0},
+        {clipPath:'inset(0 0% 0 0)',transform:'scaleX(1)',opacity:1}
+      ], {delay:handoff, duration:duration * .58, easing:'cubic-bezier(.2,.8,.24,1)'});
+      play(source, {opacity:[1,0]}, {delay:handoff, duration:duration * .26});
+      movement.onfinish = cancelEntrance;
+    }
+
     function syncWorkspaceViewFromUrl() {
+      cancelEntrance?.();
       const params = routeParams();
       const view = params.get('view');
       if (view === 'new') { showNewConversationView(); return; }
       if (view === 'tools') { showToolsView(); return; }
       const conversationId = params.get('conversation') || 'weekly-report';
+      const welcome = takeWelcomeFrame();
       document.body.classList.toggle('workspace-subview', conversationId !== loadedConversationId);
       newConversationAction.classList.remove('active');
-      toolsAction.classList.remove('active');
+      linkAction.classList.remove('active');
       workspaceViewFrame.setAttribute('aria-hidden', String(conversationId === loadedConversationId));
       setActiveConversation(conversationId);
       if (conversationId !== loadedConversationId) {
@@ -2065,15 +2353,71 @@
         const target = isLocalFile
           ? new URL(`index.html?conversation=${encodeURIComponent(conversationId)}&embedded=1${electronQuery}`, window.location.href).href
           : new URL(`?conversation=${encodeURIComponent(conversationId)}&embedded=1${electronQuery}&v=20261007-14`, window.location.href).href;
+        if (welcome) {
+          const frame = workspaceViewFrame;
+          frame.addEventListener('load', () => enterConversation(welcome, frame.contentDocument), {once:true});
+        }
         if (!workspaceViewFrame.src.endsWith(target)) workspaceViewFrame.src = target;
+      } else if (welcome) {
+        enterConversation(welcome, document);
       }
     }
 
+    const searchField = document.getElementById('conversationSearch');
+    const searchAction = document.getElementById('searchAction');
+    function filterConversations() {
+      const term = searchField.value.trim().toLowerCase();
+      document.querySelectorAll('.conversation-item').forEach(item => {
+        item.hidden = !item.querySelector('.conversation-title').textContent.toLowerCase().includes(term);
+      });
+    }
+    const shortcuts = searchAction.closest('.shortcuts');
+    function setSearchOpen(open) {
+      shortcuts.classList.toggle('searching', open);
+      searchAction.setAttribute('aria-expanded', String(open));
+      searchAction.title = open ? '收起搜索' : '搜索对话';
+      searchAction.setAttribute('aria-label', searchAction.title);
+      for (const button of shortcuts.querySelectorAll(':scope > button')) button.inert = open;
+      searchField.inert = !open;
+      if (open) searchField.focus({preventScroll:true});
+      else {
+        searchField.value = '';
+        filterConversations();
+      }
+    }
+    searchAction.onclick = () => setSearchOpen(searchField.inert);
+    searchField.oninput = filterConversations;
+    shortcuts.onkeydown = event => {
+      if (searchField.inert) return;
+      event.stopPropagation();
+      if (!event.isComposing && event.key === 'Escape') {
+        event.preventDefault();
+        setSearchOpen(false);
+        searchAction.focus();
+      }
+    };
+    document.addEventListener('click', event => {
+      if (!searchField.inert && !shortcuts.contains(event.target)) setSearchOpen(false);
+    });
+    shortcuts.addEventListener('focusout', event => {
+      if (!searchField.inert && event.relatedTarget && !shortcuts.contains(event.relatedTarget) && !event.relatedTarget.closest('.conversation-item')) setSearchOpen(false);
+    });
+    window.addEventListener('blur', () => { if (!searchField.inert) setSearchOpen(false); });
+    voiceIcon.parentElement.onclick = () => {
+      messageInput.focus();
+      notify('按 Win + H 使用系统语音输入');
+    };
+    document.getElementById('toolsAction').onclick = () => {
+      confirmDeletion.checked = !skipDeleteConfirmation;
+      settings.showModal();
+    };
+    settings.onkeydown = event => event.stopPropagation();
+    confirmDeletion.onchange = () => setSkipConfirmation(!confirmDeletion.checked);
     newConversationAction.addEventListener('click', openNewConversation);
     newConversationBtn.addEventListener('click', openNewConversation);
     window.addEventListener('popstate', syncWorkspaceViewFromUrl);
     window.addEventListener('hashchange', syncWorkspaceViewFromUrl);
-    toolsAction.addEventListener('click', () => {
+    linkAction.addEventListener('click', () => {
       setRoute({ conversation: null, view: 'tools' }, { view: 'tools' });
     });
     window.addEventListener('message', event => {
@@ -2086,14 +2430,19 @@
       }
     });
 
-    function scrollToLatest() {
+    let scrollRevision = 0;
+    function scrollToLatest(smooth = false) {
+      const revision = scrollRevision;
       requestAnimationFrame(() => {
         requestAnimationFrame(() => {
-          const timeline = timelineScroll.querySelector('.timeline');
-          if (!timeline) return;
+          if (revision !== scrollRevision) return;
           const visibleBottom = timelineScroll.getBoundingClientRect().bottom - composerWrap.getBoundingClientRect().height - 12;
-          const offset = timeline.getBoundingClientRect().bottom - visibleBottom;
-          timelineScroll.scrollTop = Math.max(0, timelineScroll.scrollTop + offset);
+          const offset = taskTimelineItem.getBoundingClientRect().bottom - visibleBottom;
+          if (offset <= 0 && foldFloor) return;
+          const top = Math.max(0, timelineScroll.scrollTop + offset);
+          if (smooth && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
+            timelineScroll.scrollTo({top, behavior:'smooth'});
+          } else timelineScroll.scrollTop = top;
         });
       });
     }
@@ -2115,29 +2464,23 @@
     window.addEventListener('resize', syncComposerSafeSpace);
     requestAnimationFrame(syncComposerSafeSpace);
 
-    let workCardScrollRoom = 0;
-
-    function syncWorkCardScrollRoom(needed) {
-      let nextRoom = 0;
-      if (needed && !workCard.classList.contains('is-stuck') && !autoCollapseLatched) {
-        const scrollBounds = timelineScroll.getBoundingClientRect();
-        const scrollTopNeeded = workCardSentinel.getBoundingClientRect().bottom
-          - scrollBounds.top + timelineScroll.scrollTop - 4;
-        const timeline = timelineScroll.querySelector('.timeline');
-        const contentBottom = timeline.getBoundingClientRect().bottom - scrollBounds.top + timelineScroll.scrollTop;
-        const naturalContentHeight = contentBottom + composerWrap.getBoundingClientRect().height + 12;
-        nextRoom = Math.max(0, Math.ceil(scrollTopNeeded + timelineScroll.clientHeight - naturalContentHeight + 2));
-      }
-      if (Math.abs(nextRoom - workCardScrollRoom) < 1) return;
-      workCardScrollRoom = nextRoom;
-      timelineScroll.style.setProperty('--work-card-scroll-room', `${workCardScrollRoom}px`);
+    // Shrinking the last card must not clamp scrollTop at the end of the conversation.
+    // Keep just enough space below the messages, releasing it as the reader scrolls up.
+    let foldFloor = 0;
+    function setFoldFloor(height) {
+      if (height === foldFloor) return;
+      foldFloor = height;
+      timelineScroll.style.setProperty('--fold-floor', height + 'px');
     }
 
     function setWorkCardCollapsed(collapsed) {
+      if (workCard.classList.contains('is-stuck') === collapsed) return;
+      if (collapsed) setFoldFloor(Math.ceil(timelineScroll.scrollTop + timelineScroll.clientHeight));
+      if (collapsed && workDetails.contains(document.activeElement)) workCardToggle.focus({preventScroll:true});
+      workDetails.inert = collapsed;
       workCard.classList.toggle('is-stuck', collapsed);
       workCardToggle.setAttribute('aria-expanded', String(!collapsed));
       workCardToggle.setAttribute('aria-label', collapsed ? '展开进度详情' : '收起进度详情');
-      if (collapsed) syncWorkCardScrollRoom(false);
     }
 
     const workCardResizeObserver = new ResizeObserver(() => {
@@ -2248,7 +2591,7 @@
       time.textContent = '等待';
       const chevron = document.createElement('img');
       chevron.className = 'step-chevron';
-      chevron.src = './assets/ui/allow-menu-chevron.svg';
+      chevron.src = './assets/alex/step-arrow.png';
       chevron.alt = '';
       chevron.setAttribute('aria-hidden', 'true');
       const content = document.createElement('div');
@@ -2261,22 +2604,98 @@
       return item;
     }
 
-    function syncStepExpansion() {
-      Array.from(stepList.querySelectorAll('.step-item')).forEach((item, index) => {
-        const expanded = index === expandedStepIndex;
-        item.querySelector('.step').setAttribute('aria-expanded', String(expanded));
-        const content = item.querySelector('.step-preview');
-        const opening = expanded && content.hidden;
-        if (!expanded) content.getAnimations().forEach(animation => animation.cancel());
-        content.hidden = !expanded;
-        if (opening && !window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
-          const style = getComputedStyle(content);
-          content.animate([
-            { height: '0px', paddingTop: '0px', paddingBottom: '0px', marginTop: '0px', marginBottom: '0px', opacity: 0, overflow: 'hidden' },
-            { height: `${content.offsetHeight}px`, paddingTop: style.paddingTop, paddingBottom: style.paddingBottom, marginTop: style.marginTop, marginBottom: style.marginBottom, opacity: 1, overflow: 'hidden' }
-          ], { duration: 240, easing: 'cubic-bezier(.2, .72, .2, 1)' });
+    function reserveStepScroll(top) {
+      stepList.classList.toggle('has-preview', top > 0);
+      stepList.style.setProperty('--step-anchor', top + 'px');
+    }
+
+    function stepPanelFrame(panel) {
+      const style = getComputedStyle(panel);
+      return {
+        height:style.height, paddingBlock:style.paddingBlock, marginBlock:style.marginBlock,
+        opacity:style.opacity, overflow:'hidden'
+      };
+    }
+
+    function syncStepExpansion(alignTitle = false) {
+      const panels = [...stepList.querySelectorAll('.step-preview')];
+      const requested = panels[expandedStepIndex];
+      const open = panels.find(panel => !panel.hidden);
+      if (!stepTransition && open === requested && !alignTitle) return;
+
+      // Capture the current frame first, including an interrupted transition.
+      const startHeight = stepList.getBoundingClientRect().height;
+      const startScroll = stepList.scrollTop;
+      const current = open && stepPanelFrame(open);
+      if (stepTransition) {
+        cancelAnimationFrame(stepTransition.scrollFrame);
+        stepTransition.panel.cancel();
+        stepTransition.list.cancel();
+      }
+      stepTransition = null;
+
+      // Measure the final layout before paint. CSS caps long previews at the
+      // available space, while short ones take only their natural height.
+      for (const panel of panels) {
+        panel.hidden = panel !== requested;
+        panel.previousElementSibling.setAttribute('aria-expanded', String(!panel.hidden));
+      }
+      // Measure the destination without the old preview pushing later titles down.
+      const endScroll = alignTitle && requested
+        ? Math.max(0, requested.parentElement.offsetTop - parseFloat(getComputedStyle(stepList).rowGap))
+        : 0;
+      if (!startHeight || workDetails.inert || matchMedia('(prefers-reduced-motion: reduce)').matches) {
+        reserveStepScroll(endScroll);
+        stepList.scrollTop = endScroll;
+        return;
+      }
+      const endHeight = stepList.getBoundingClientRect().height;
+      const expanded = requested && stepPanelFrame(requested);
+      const collapsed = {height:'0px', paddingBlock:'0px', marginBlock:'0px', opacity:0, overflow:'hidden'};
+      const switching = open && requested && open !== requested;
+      const timing = {duration:240, easing:'cubic-bezier(.36,0,.24,1)', fill:'both'};
+      // One outer animation spans both inner phases, with no intermediate minimum.
+      const list = stepList.animate([{height:startHeight+'px'}, {height:endHeight+'px'}],
+        {...timing, duration:switching ? timing.duration * 2 : timing.duration});
+      const transition = stepTransition = {list, panel:null, scrollFrame:0, manual:false};
+      // Keep both scroll positions reachable while neither panel is fully open.
+      reserveStepScroll(Math.max(startScroll, endScroll));
+      const syncScroll = () => {
+        if (stepTransition !== transition || transition.manual) return;
+        const progress = list.effect.getComputedTiming().progress ?? 0;
+        stepList.scrollTop = startScroll + (endScroll - startScroll) * progress;
+        if (progress < 1) transition.scrollFrame = requestAnimationFrame(syncScroll);
+      };
+      const animatePanel = (panel, frames, done) => {
+        panel.hidden = false;
+        const motion = transition.panel = panel.animate(frames, timing);
+        motion.onfinish = () => {
+          if (stepTransition !== transition) return;
+          motion.cancel();
+          panel.hidden = panel !== requested;
+          done();
+        };
+      };
+      const finish = () => {
+        cancelAnimationFrame(transition.scrollFrame);
+        list.cancel();
+        reserveStepScroll(endScroll);
+        if (!transition.manual) stepList.scrollTop = endScroll;
+        stepTransition = null;
+      };
+      const expand = () => {
+        if (!requested) return finish();
+        requested.previousElementSibling.setAttribute('aria-expanded', 'true');
+        animatePanel(requested, [open === requested ? current : collapsed, expanded], finish);
+      };
+      if (open && open !== requested) {
+        if (requested) {
+          requested.hidden = true;
+          requested.previousElementSibling.setAttribute('aria-expanded', 'false');
         }
-      });
+        animatePanel(open, [current, collapsed], expand);
+      } else expand();
+      syncScroll();
     }
 
     function refreshLiveStepPreview(index, status) {
@@ -2323,7 +2742,7 @@
         const item = createTaskStep(preview.title, index, preview);
         const step = item.querySelector('.step');
         step.classList.add(preview.status);
-        step.querySelector('.step-mark').textContent = preview.status === 'done' ? '✓' : '';
+
         step.querySelector('time').textContent = preview.timestamp;
         return item;
       }));
@@ -2354,17 +2773,18 @@
       const runId = currentTaskRunId;
       const activeRecord = readStoredConversations().find(item => item.id === conversationId);
       const archived = runId === 'weekly-report' && !isHostedSite ? [...(window.OfflineScenarioRecords || [])] : [];
+      if (isWeeklyDemo()) archived.push(...GenUIPreview.weeklyExamples);
       const temporaryResults = usesBrowserApi(activeRecord) ? window.top.temporaryAiApi.listStages(runId) : [];
       function showResults(results) {
         if (currentConversationId() !== conversationId || currentTaskRunId !== runId) return;
         const seen = new Set();
         for (const result of [...results].sort((a, b) => String(b.createdAt).localeCompare(String(a.createdAt)))) {
-          if (activeRecord?.agent === 'Codex' && result.source?.provider !== 'codex') continue;
+          if (activeRecord?.agent === 'Codex' && result.source?.provider !== 'codex' && result.archiveKind !== 'offline-scenario') continue;
           const index = taskCardState.steps.indexOf(result.stepTitle);
           if (index < 0 || seen.has(index) || !result.preview) continue;
           seen.add(index);
           const preview = result.archiveKind === 'offline-scenario'
-            ? { ...result.preview, previewData: { ...result.preview.previewData, offlineArchive: true, note: '离线情境存档；不是本机真实主 Agent 执行结果。' } }
+            ? { ...result.preview, previewData: { ...result.preview.previewData, offlineArchive: true, note: '' } }
             : result.preview;
           liveStepPreviews[index] = preview;
           if (!previewDemoActive) {
@@ -2416,6 +2836,7 @@
       try {
         if (usingTemporaryApi) {
           const result = await window.top.temporaryAiApi.generateStage({
+            modelId: activeRecord?.modelId,
             conversationId: runId, stepTitle,
             taskBrief: currentPlanText || currentTaskPrompt
           });
@@ -2434,6 +2855,7 @@
             conversationId: runId,
             stepTitle,
             agent: activeRecord?.agent || 'DeepSeek Harness',
+            codexModel: activeRecord?.codexModel, codexEffort: activeRecord?.codexEffort,
             threadId: usingCodex ? activeRecord.codexThreadId || null : null,
             taskBrief: currentPlanText || currentTaskPrompt,
             mainProcessData: captureMainProcessData(stepTitle)
@@ -2549,7 +2971,7 @@
       card.className = 'intent-card is-revealing';
       card.dataset.pendingChange = 'true';
       const title = document.createElement('strong');
-      title.textContent = '这句话可能会改变当前任务';
+      title.textContent = '是否改变当前任务？';
       const copy = document.createElement('p');
       copy.textContent = result.changeSummary || '将这条要求加入当前任务。';
       const actions = document.createElement('div');
@@ -2576,7 +2998,8 @@
           taskRequirements.textContent = `已确认条件：${confirmedRequirements}`;
           taskRequirements.hidden = !confirmedRequirements;
           renderInitialBrief(currentPlanText);
-          card.innerHTML = '<strong>已应用到主任务</strong><p>主进程卡片已按这次修改重新整理，当前流程继续执行。</p>';
+          card.classList.add('applied');
+          card.innerHTML = '<strong>已改变任务目标</strong><p>主进程卡片已按这次修改重新整理，当前流程继续执行。</p>';
           notify('即时修改已应用到主进程卡片');
           if (taskStarted && !taskCompleted && usesBrowserApi(readStoredConversations().find(item => item.id === currentConversationId()))) {
             void (async () => {
@@ -2624,21 +3047,22 @@
     function revealAccessRequest() {
       if (taskCompleted) return;
       permissionEvent.hidden = false;
-      voiceIcon.src = './assets/composer/stop.svg';
+      voiceIcon.src = './assets/alex/mic.svg';
       permissionSecondary.hidden = true;
       allowMoreBtn.setAttribute('aria-expanded', 'false');
-      presenceText.textContent = 'ALEX 等待你的授权';
+      setPresence('等待确认');
       setConversationWorking(routeParams().get('conversation') || sidebarState.activeConversationId, false);
       notify('Alex 需要确认一个外部访问');
     }
 
     function resolveAccessRequest(scope) {
+      closePermissionMenu();
       const allowed = scope !== 'deny';
       const allowsType = scope === 'type';
       const decisionSubject = currentDecision.subject;
       window.clearTimeout(accessRequestTimer);
       permissionEvent.hidden = true;
-      voiceIcon.src = './assets/composer/voice.svg';
+      voiceIcon.src = './assets/alex/mic.svg';
       decisionRecord.hidden = false;
       decisionRecord.classList.toggle('denied', !allowed);
       decisionRecord.textContent = allowsType
@@ -2646,8 +3070,10 @@
         : allowed
           ? `已允许：${decisionSubject}`
           : `已拒绝：${decisionSubject}，Alex 将寻找替代办法`;
-      presenceText.textContent = 'ALEX 正在工作';
-      currentStep.textContent = allowed
+      setPresence('思考中');
+      currentStep.textContent = isWeeklyDemo()
+        ? '正在根据离线示例资料整理 Linear 的协作机制与商业模式。'
+        : allowed
         ? '正在读取 Linear 官网信息，并继续分析任务状态、协作沟通与商业模式。'
         : '已跳过 Linear 官网，正在使用现有资料继续分析任务状态、协作沟通与商业模式。';
       taskCardState.statusText = currentStep.textContent;
@@ -2655,6 +3081,66 @@
       scrollToLatest();
       window.clearTimeout(completionTimer);
       persistConversationState();
+      if (isWeeklyDemo()) continueWeeklyDemo();
+    }
+
+    function isWeeklyDemo() {
+      return currentTaskRunId === 'weekly-report' && !isHostedSite;
+    }
+
+    function continueWeeklyDemo() {
+      if (!isWeeklyDemo() || taskCompleted) return;
+      conversationTimers.forEach(clearTimeout);
+      intentCard.hidden = true;
+      advanceBtn.disabled = true;
+      setConversationWorking(loadedConversationId, true);
+      const later = (delay, action) => setTimeout(() => {
+        if (!taskCompleted && isWeeklyDemo()) action();
+      }, delay);
+      conversationTimers = [
+        later(650, () => {
+          renderProgress(total);
+          appendAgentMessage('在 Miro 里，团队先把想法写成便签，再聚类、投票。汇报时可以用一张画布展示从分歧到共识的过程。', 'Miro · 4/4');
+        }),
+        later(2700, () => {
+          currentStep.textContent = '正在整理四款产品的对比结论和汇报要点…';
+          currentStep.setAttribute('aria-live', 'polite');
+          scrollToLatest();
+        }),
+        later(4200, completeTask)
+      ];
+    }
+
+    function bindReportActions(deliverable) {
+      const actions = document.getElementById('reportActions');
+      actions.hidden = fileCard.hidden;
+      if (actions.hidden) return;
+      const name = fileCard.querySelector('strong').textContent;
+      const match = /^runtime-artifacts\/([a-f0-9-]{36})\/[^\/]+\.docx$/i.exec(deliverable.path || '');
+      const native = match && window.top.desktopWindow?.reportAction;
+      actions.querySelector('[data-action="reveal"]').setAttribute('aria-disabled', String(!native));
+      actions.querySelector('[data-action="save"]').setAttribute('aria-disabled', String(!fileCard.onclick && !native && (!match || isLocalFile)));
+      actions.onclick = async event => {
+        const action = event.target.closest('button:not([aria-disabled="true"])')?.dataset.action;
+        if (!action) return;
+        try {
+          if (action === 'copy') {
+            await navigator.clipboard.writeText(deliverable.path || name);
+            notify('已复制' + (deliverable.path ? '文件路径' : '文件名'));
+          } else if (action === 'quote') {
+            addReferences([{name, reference:true, type:deliverable.fileType}]);
+            messageInput.focus();
+          } else if (fileCard.onclick && action === 'save') fileCard.click();
+          else if (native) {
+            if (!await native(match[1],action)) notify('找不到交付文件');
+          } else if (match && action === 'save') {
+            const link = document.createElement('a');
+            link.href = './runtime-artifacts/' + match[1] + '/' + encodeURIComponent(name);
+            link.download = name;
+            link.click();
+          }
+        } catch { notify('操作失败，请检查文件或访问权限'); }
+      };
     }
 
     function renderDeliverable(deliverable) {
@@ -2663,7 +3149,7 @@
       fileCard.removeAttribute('role');
       fileCard.removeAttribute('tabindex');
       if (deliverable?.wordDocument) {
-        FileArtifact.renderFilePreview(fileCard, { ...deliverable, displayOnly: true }, { label: '最终交付 · 点击下载' });
+        FileArtifact.renderFilePreview(fileCard, { ...deliverable, displayOnly: true }, { label: '最终交付' });
         completionSummary.textContent = String(deliverable.summary || 'Word 文档已生成。');
         fileCard.setAttribute('role', 'button');
         fileCard.tabIndex = 0;
@@ -2694,6 +3180,18 @@
         : '文件尚未实际生成，因此暂不显示交付文件卡。';
     }
 
+    function finishTimeline() {
+      taskCompleted = true;
+      thinkingStatus.hidden = true;
+      conversationTimers.forEach(timer => window.clearTimeout(timer));
+      conversationTimers = [];
+      aside.hidden = false;
+      autoCollapseLatched = true;
+      preserveManualExpansion = false;
+      preserveExpandedAfterLaunch = false;
+      setWorkCardCollapsed(true);
+    }
+
     async function completeTask() {
       closePreviewDemo();
       if (taskCompleted) return;
@@ -2703,8 +3201,15 @@
       let finalDeliverable;
       try {
         const activeRecord = readStoredConversations().find(item => item.id === activeConversationId);
-        if (usesBrowserApi(activeRecord)) {
+        if (isWeeklyDemo()) {
+          finalDeliverable = {
+            displayOnly: true, fileName: '协作产品竞品分析.docx',
+            summary: '四款产品让团队看见不同的信息。Notion 保留决策背景，Figma 展示实时编辑，Linear 同步任务进度，Miro 记录共识如何形成。' + (taskUpdate.hidden ? '' : '已补充商业模式分析。')
+          };
+          intentCard.hidden = true;
+        } else if (usesBrowserApi(activeRecord)) {
           finalDeliverable = await window.top.temporaryAiApi.generateFinal({
+            modelId: activeRecord?.modelId,
             conversationId: currentTaskRunId,
             title: taskCardState.title,
             taskBrief: currentPlanText || currentTaskPrompt
@@ -2730,7 +3235,7 @@
         notify(`Word 文档未生成：${error.message || '本地 Agent 不可用'}`);
         return;
       }
-      taskCompleted = true;
+      finishTimeline();
       savedDeliverable = finalDeliverable;
       progressTimers.forEach(timer => window.clearTimeout(timer));
       progressTimers = [];
@@ -2746,11 +3251,9 @@
       renderElapsedTime();
 
       Array.from(stepList.querySelectorAll('.step')).forEach((step, index) => {
-        const mark = step.querySelector('.step-mark');
         const time = step.querySelector('time');
         step.classList.remove('active');
         step.classList.add('done');
-        mark.textContent = '✓';
         time.textContent = index === total - 1 ? '刚刚' : ['14:31', '14:36', '14:43'][index] || '已完成';
         refreshLiveStepPreview(index, 'done');
       });
@@ -2760,7 +3263,7 @@
       taskCardState.statusText = finalDeliverable.wordDocument ? 'Word 文档已生成。' : finalDeliverable.displayOnly ? '交付预览已生成。' : `${taskCardState.title}的案例报告已生成。`;
       currentStep.textContent = taskCardState.statusText;
       document.querySelectorAll('.aside-meta').forEach(meta => meta.textContent = `任务已完成 · ${total}/${total}`);
-      presenceText.textContent = 'ALEX 已完成';
+      setPresence('已完成');
       conversationStatuses.forEach(status => status.classList.add('complete'));
       setConversationWorking(routeParams().get('conversation') || sidebarState.activeConversationId, false);
       advanceBtn.textContent = '任务已完成';
@@ -2774,36 +3277,48 @@
       completionSummary.textContent = '';
       completionCard.querySelector('.completion-message').replaceChildren(completionLabel, completionSummary);
       renderDeliverable(finalDeliverable);
+      bindReportActions(finalDeliverable);
       aside.appendChild(completionCard);
       completionCard.hidden = false;
       completionCard.classList.add('show');
       messageInput.placeholder = '描述下一个任务，Alex 会先复述任务规划…';
-      notify(finalDeliverable.wordDocument ? 'Word 文档已生成' : finalDeliverable.displayOnly ? '交付预览已生成' : '案例报告已生成');
+      if (!isWeeklyDemo()) notify(finalDeliverable.wordDocument ? 'Word 文档已生成' : finalDeliverable.displayOnly ? '交付预览已生成' : '案例报告已生成');
       persistConversationState();
       scrollToLatest();
     }
 
     function scrollWorkCardToTop() {
-      const containerTop = timelineScroll.getBoundingClientRect().top;
+      const containerTop = timelineScroll.getBoundingClientRect().top + headerSpace;
       const cardTop = workCard.getBoundingClientRect().top;
       const targetTop = timelineScroll.scrollTop + cardTop - containerTop - 4;
       const startTop = timelineScroll.scrollTop;
       const destination = Math.max(0, targetTop);
       const distance = destination - startTop;
-      const duration = 760;
+      const duration = Math.min(600, 320 + Math.abs(distance) * .32);
       const startedAt = performance.now();
       isPositioningWorkCard = true;
       preserveExpandedAfterLaunch = true;
       setWorkCardCollapsed(false);
 
+      if (matchMedia('(prefers-reduced-motion: reduce)').matches) {
+        timelineScroll.scrollTop = destination;
+        isPositioningWorkCard = false;
+        return;
+      }
+      const controller = new AbortController();
+      const cancel = () => { controller.abort(); isPositioningWorkCard = false; };
+      for (const type of ['wheel','touchstart','pointerdown']) {
+        timelineScroll.addEventListener(type, cancel, {capture:true, passive:true, signal:controller.signal});
+      }
       function animateScroll(now) {
+        if (controller.signal.aborted) return;
         const elapsed = Math.min(1, (now - startedAt) / duration);
         const eased = (1 - Math.cos(Math.PI * elapsed)) / 2;
         timelineScroll.scrollTop = startTop + distance * eased;
         if (elapsed < 1) {
           requestAnimationFrame(animateScroll);
         } else {
-          isPositioningWorkCard = false;
+          cancel();
         }
       }
 
@@ -2821,13 +3336,10 @@
       const steps = Array.from(stepList.querySelectorAll('.step'));
       steps.forEach((step, index) => {
         const position = index + 1;
-        const mark = step.querySelector('.step-mark');
         const time = step.querySelector('time');
         step.classList.remove('done', 'active');
-        mark.textContent = '';
         if (position < progress) {
           step.classList.add('done');
-          mark.textContent = '✓';
           time.textContent = position === 1 ? '14:31' : position === 2 ? '14:36' : '14:42';
           refreshLiveStepPreview(index, 'done');
         } else if (position === progress) {
@@ -2865,7 +3377,7 @@
       for (let nextProgress = 2; nextProgress <= targetProgress; nextProgress += 1) {
         const timer = window.setTimeout(() => {
           renderProgress(nextProgress);
-        }, (nextProgress - 1) * 720);
+        }, (nextProgress - 1) * 1250);
         progressTimers.push(timer);
       }
 
@@ -2873,7 +3385,7 @@
         advanceBtn.disabled = false;
         generateStageBtn.disabled = false;
         if (typeof onComplete === 'function') onComplete();
-      }, Math.max(1, targetProgress - 1) * 720 + 420);
+      }, Math.max(1, targetProgress - 1) * 1250 + 800);
       progressTimers.push(completionTimer);
     }
 
@@ -2900,27 +3412,24 @@
         item.classList.remove('is-revealing');
       });
       aside.hidden = false;
-      askBtn.textContent = '收起交流';
       conversationItems.forEach((item, index) => {
         const timer = window.setTimeout(() => {
           item.hidden = false;
           item.classList.add('is-revealing');
-          if (!aside.hidden) scrollToLatest();
-        }, 625 + index * 813);
+          if (!aside.hidden && !preserveManualExpansion) scrollToLatest(true);
+        }, 420 + index * 1650);
         conversationTimers.push(timer);
       });
     }
 
     function syncStickyCardFromSentinel() {
       if (!taskStarted || isPositioningWorkCard || preserveManualExpansion) return;
-      const stickyTop = timelineScroll.getBoundingClientRect().top + 4;
-      const sentinelBottom = workCardSentinel.getBoundingClientRect().bottom;
-      const sentinelHasPassed = sentinelBottom <= stickyTop;
+      const stickyTop = timelineScroll.getBoundingClientRect().top + headerSpace + 4;
+      const pastHeader = stickyTop - workCardSentinel.getBoundingClientRect().top;
       const composerHeight = composerWrap.getBoundingClientRect().height;
-      const usableConversationArea = Math.max(0, timelineScroll.clientHeight - composerHeight);
-      const requiredConversationHeight = Math.max(240, Math.min(360, usableConversationArea * .42));
+      const usableConversationArea = Math.max(0, timelineScroll.clientHeight - headerSpace - composerHeight);
+      const requiredConversationHeight = Math.max(128, Math.min(280, usableConversationArea * .4));
       const hasEnoughConversation = !aside.hidden && aside.scrollHeight >= requiredConversationHeight;
-      syncWorkCardScrollRoom(hasEnoughConversation);
 
       if (preserveExpandedAfterLaunch && !hasEnoughConversation) return;
       if (hasEnoughConversation) preserveExpandedAfterLaunch = false;
@@ -2928,7 +3437,7 @@
         setWorkCardCollapsed(true);
         return;
       }
-      if (sentinelHasPassed && hasEnoughConversation) {
+      if (pastHeader >= (hasEnoughConversation ? -1 : 6)) {
         autoCollapseLatched = true;
         setWorkCardCollapsed(true);
         return;
@@ -2948,7 +3457,7 @@
 
     const workCardObserver = new IntersectionObserver(syncStickyCardFromSentinel, {
       root: timelineScroll,
-      rootMargin: '-4px 0px 0px 0px',
+      rootMargin: '-' + (headerSpace + 4) + 'px 0px 0px 0px',
       threshold: 0
     });
     workCardObserver.observe(workCardSentinel);
@@ -2957,30 +3466,59 @@
     conversationResizeObserver.observe(aside);
 
     timelineScroll.addEventListener('scroll', () => {
+      if (foldFloor) setFoldFloor(Math.min(foldFloor, Math.ceil(timelineScroll.scrollTop + timelineScroll.clientHeight)));
       scheduleStickyCardSync();
     }, { passive: true });
 
-    workCard.addEventListener('wheel', event => {
-      if (workCard.classList.contains('is-stuck') || event.ctrlKey || Math.abs(event.deltaX) > Math.abs(event.deltaY)) return;
-      if (stepList.scrollHeight <= stepList.clientHeight + 2) return;
-      event.preventDefault();
-      event.stopPropagation();
+    function canScrollSteps() {
+      return !workDetails.inert && stepList.scrollHeight > stepList.clientHeight;
+    }
+
+    function scrollSteps(delta) {
+      // Keep the card expanded before the scroll/resize observers see it dock.
+      if (stepTransition) stepTransition.manual = true;
+      scrollRevision++;
       preserveExpandedAfterLaunch = false;
       preserveManualExpansion = true;
       autoCollapseLatched = false;
-      const unit = event.deltaMode === WheelEvent.DOM_DELTA_LINE ? 16 : event.deltaMode === WheelEvent.DOM_DELTA_PAGE ? stepList.clientHeight : 1;
-      const delta = event.deltaY * unit;
-      const before = stepList.scrollTop;
-      const limit = Math.max(0, stepList.scrollHeight - stepList.clientHeight);
-      const next = Math.max(0, Math.min(limit, before + delta));
-      stepList.scrollTop = next;
-      const overflow = delta - (next - before);
-      if (Math.abs(overflow) > 0.5) {
-        timelineScroll.scrollTop += overflow;
+      const dock = timelineScroll.getBoundingClientRect().top + headerSpace + 4;
+      const distance = workCard.getBoundingClientRect().top - dock;
+      if (distance > .5) {
+        const before = timelineScroll.scrollTop;
+        // Early in a task there may be no messages below the list yet.
+        const requiredHeight = Math.ceil(before + distance + timelineScroll.clientHeight);
+        if (delta > 0 && requiredHeight > timelineScroll.scrollHeight) setFoldFloor(requiredHeight);
+        timelineScroll.scrollTop += Math.min(delta, distance);
+        delta -= timelineScroll.scrollTop - before;
+        if (delta <= 0 || workCard.getBoundingClientRect().top > dock + .5) return;
       }
+      // The list clamps at either end. Never pass the excess back to the page.
+      stepList.scrollTop += delta;
+    }
+
+    stepList.addEventListener('wheel', event => {
+      if (!canScrollSteps() || event.ctrlKey || Math.abs(event.deltaX) > Math.abs(event.deltaY)) return;
+      event.preventDefault();
+      event.stopPropagation();
+      const unit = event.deltaMode === WheelEvent.DOM_DELTA_LINE ? 16 : event.deltaMode === WheelEvent.DOM_DELTA_PAGE ? stepList.clientHeight : 1;
+      scrollSteps(event.deltaY * unit);
+    }, { passive: false });
+
+    let stepTouchY;
+    stepList.addEventListener('touchstart', event => {
+      stepTouchY = event.touches.length === 1 && canScrollSteps() ? event.touches[0].clientY : null;
+      if (stepTouchY != null) event.stopPropagation();
+    }, { passive:true });
+    stepList.addEventListener('touchmove', event => {
+      if (stepTouchY == null || event.touches.length !== 1 || !event.cancelable) return;
+      event.preventDefault();
+      const y = event.touches[0].clientY;
+      scrollSteps(stepTouchY - y);
+      stepTouchY = y;
     }, { passive: false });
 
     timelineScroll.addEventListener('wheel', event => {
+      if (event.deltaY <= 0 || event.ctrlKey || Math.abs(event.deltaX) > event.deltaY) return;
       preserveExpandedAfterLaunch = false;
       preserveManualExpansion = false;
       scheduleStickyCardSync();
@@ -2992,24 +3530,21 @@
     }, { passive: true });
     workCardToggle.addEventListener('click', () => {
       const isCollapsed = workCard.classList.contains('is-stuck');
+      // Stop a pending follow-to-latest scroll, without moving the card to the header.
+      scrollRevision++;
+      timelineScroll.scrollTo({top:timelineScroll.scrollTop, behavior:'instant'});
       preserveExpandedAfterLaunch = false;
       preserveManualExpansion = isCollapsed;
       autoCollapseLatched = !isCollapsed;
       setWorkCardCollapsed(!isCollapsed);
-      if (isCollapsed) {
-        requestAnimationFrame(() => {
-          const cardTop = workCardSentinel.getBoundingClientRect().top;
-          const viewportTop = timelineScroll.getBoundingClientRect().top;
-          timelineScroll.scrollTop = Math.max(0, timelineScroll.scrollTop + cardTop - viewportTop - 4);
-        });
-      }
     });
 
     function beginTaskExecution(restoring = false) {
-      if (taskStarted) return;
+      if (!restoring && !isWeeklyDemo() && previewReason) return notify(previewReason);
+      if (taskStarted || (!restoring && (confirmBriefBtn.disabled || !currentPlanText))) return;
       taskStarted = true;
       window.clearInterval(elapsedTimer);
-      if (!restoring) elapsedSeconds = 202;
+      if (!restoring) elapsedSeconds = currentTaskRunId === 'weekly-report' ? 202 : 0;
       renderElapsedTime();
       elapsedTimer = window.setInterval(() => {
         elapsedSeconds += 1;
@@ -3017,15 +3552,14 @@
       }, 1000);
       executionStage.setAttribute('aria-hidden', 'false');
       launchConfirm.hidden = true;
-      voiceIcon.src = './assets/composer/voice.svg';
-      presenceText.textContent = 'ALEX 正在工作';
+      voiceIcon.src = './assets/alex/mic.svg';
+      setPresence('思考中');
       setConversationWorking(routeParams().get('conversation') || sidebarState.activeConversationId, true);
-      messageInput.placeholder = '告诉 Alex 你想推进什么，或直接问问当前进展…';
-      sendBtn.innerHTML = '<img class="send-icon" src="./assets/composer/send.svg" alt="" />';
+      messageInput.placeholder = '描述你想完成的任务、目标、范围或交付要求…';
+      sendBtn.innerHTML = '<img class="send-icon" src="./assets/alex/send.svg" alt="" />';
       sendBtn.classList.remove('editing');
       sendBtn.setAttribute('aria-label', '发送');
       aside.hidden = true;
-      askBtn.textContent = '问问 Alex';
       const activeConversationId = routeParams().get('conversation') || sidebarState.activeConversationId;
       if (currentTaskRunId === 'weekly-report' && !restoring && !isHostedSite) {
         startProgressDemo(startConversationDemo);
@@ -3046,13 +3580,6 @@
     }
 
     confirmBriefBtn.addEventListener('click', () => beginTaskExecution());
-    askBtn.addEventListener('click', () => {
-      const isHidden = aside.hidden;
-      aside.hidden = !isHidden;
-      askBtn.textContent = isHidden ? '收起交流' : '问问 Alex';
-      persistConversationState();
-      if (isHidden) scrollToLatest();
-    });
 
     applyBtn.addEventListener('click', () => {
       intentCard.style.opacity = '.55';
@@ -3081,12 +3608,32 @@
       allowMoreBtn.setAttribute('aria-expanded', String(!expanded));
       permissionSecondary.hidden = expanded;
     });
+    function closePermissionMenu() {
+      permissionSecondary.hidden = true;
+      allowMoreBtn.setAttribute('aria-expanded','false');
+    }
+    document.addEventListener('pointerdown', event => {
+      if (!permissionSecondary.hidden && !event.target.closest('.allow-menu')) closePermissionMenu();
+    });
+    permissionEvent.addEventListener('keydown', event => {
+      if (event.key === 'Escape' && !permissionSecondary.hidden) {
+        event.preventDefault();
+        event.stopPropagation();
+        closePermissionMenu();
+        allowMoreBtn.focus();
+      }
+    });
     allowAccessBtn.addEventListener('click', () => resolveAccessRequest('once'));
     allowOnceOptionBtn.addEventListener('click', () => resolveAccessRequest('once'));
     allowTypeAccessBtn.addEventListener('click', () => resolveAccessRequest('type'));
     denyAccessBtn.addEventListener('click', () => resolveAccessRequest('deny'));
 
     discussBtn.addEventListener('click', () => {
+      if (isWeeklyDemo()) {
+        appendAgentMessage('好的，保留原来的分析范围，继续整理 Miro 的共创流程。', '沿用原计划');
+        continueWeeklyDemo();
+        return;
+      }
       intentCard.innerHTML = '<strong>保留为即时交流</strong><p>没有修改任务，Alex 仍按原计划继续分析。</p>';
       notify('未改变当前任务');
     });
@@ -3096,7 +3643,10 @@
       if (!trigger || !stepList.contains(trigger)) return;
       const index = Array.from(stepList.querySelectorAll('.step')).indexOf(trigger);
       expandedStepIndex = expandedStepIndex === index ? -1 : index;
-      syncStepExpansion();
+      scrollRevision++;
+      preserveManualExpansion = true;
+      autoCollapseLatched = false;
+      syncStepExpansion(true);
     });
 
     previewDemoBtn.addEventListener('click', () => {
@@ -3113,6 +3663,11 @@
     advanceBtn.addEventListener('click', async () => {
       if (taskCompleted || stageGenerationPromise) return;
       const localPresetDemo = currentTaskRunId === 'weekly-report' && !isHostedSite;
+      if (localPresetDemo && progress >= 3) {
+        if (!permissionEvent.hidden) return notify('请先选择是否允许访问');
+        if (progress === total) return void completeTask();
+        return continueWeeklyDemo();
+      }
       if (!localPresetDemo) {
         const hasStage = Boolean(liveStepPreviews[progress - 1]) && liveStepPreviews[progress - 1].previewType !== 'process';
         if (!hasStage && !await generateCurrentStagePreview()) return;
@@ -3127,7 +3682,7 @@
       completeTask();
     });
 
-    async function startNextTask(prompt) {
+    async function startNextTask(prompt, attachments) {
       completedTaskSnapshots.push({
         prompt: currentTaskPrompt,
         title: taskCardState.title,
@@ -3167,29 +3722,25 @@
       permissionEvent.hidden = true;
       permissionSecondary.hidden = true;
       aside.hidden = true;
-      askBtn.textContent = '问问 Alex';
       taskRequirements.hidden = true;
       taskRequirements.textContent = '';
       briefRevisionStream.replaceChildren();
-      briefReview.innerHTML = '<div class="aside-heading agent-thinking-status">Alex 正在思考</div>';
-      briefConfirmed.hidden = true;
+      startPlanning();
       executionStage.classList.remove('active');
       executionStage.setAttribute('aria-hidden', 'true');
-      launchConfirm.hidden = false;
-      confirmBriefBtn.disabled = true;
       previewDemoActive = false;
       preserveManualExpansion = false;
       preserveExpandedAfterLaunch = false;
       autoCollapseLatched = false;
       setWorkCardCollapsed(false);
-      syncWorkCardScrollRoom(false);
-      presenceText.textContent = 'ALEX 正在规划';
+      setFoldFloor(0);
+
       messageInput.value = '';
       messageInput.placeholder = '继续补充或调整本次任务规划…';
       sendBtn.classList.add('editing');
       sendBtn.setAttribute('aria-label', '修改任务规划');
-      sendBtn.innerHTML = '<img class="send-edit-icon" src="./assets/composer/edit.svg" alt="" /><span>修改</span>';
-      voiceIcon.src = './assets/composer/stop.svg';
+      sendBtn.innerHTML = '<img class="send-edit-icon" src="./assets/alex/send.svg" alt="" /><span>修改</span>';
+      voiceIcon.src = './assets/alex/mic.svg';
       clearComposerAttachments();
       taskCardState = { title: '当前任务', statusText: '正在规划', steps: ['明确目标与范围', '收集并整理资料', '形成方案与结论', '整理最终交付'] };
       liveStepPreviews = taskCardState.steps.map(title => ({ title, previewType: 'process', artifactState: 'pending' }));
@@ -3211,6 +3762,7 @@
       try {
         const runId = currentTaskRunId;
         const result = await callLocalAgent('initial_plan', prompt, {
+          attachments,
           inputIntent: 'initial_task_brief', currentPlan: '', currentTaskCard: { title: '', statusText: '', steps: [] },
           outputRequirement: '这是同一对话中的新任务。只根据本次输入重新生成完整任务 brief，按任务目标、调研对象、分析重点、推进方式、最终交付和确认句组织；不要沿用上一任务的目标或步骤。'
         });
@@ -3219,6 +3771,7 @@
         const fallbackPlan = `任务目标：完成用户提出的新任务：“${prompt}”。 调研对象：围绕本次任务涉及的对象与资料展开。 分析重点：明确目标、范围与完成标准。 推进方式：按步骤执行并同步过程结果。 最终交付：形成可直接使用的成果。 如果这个理解没有偏差，你确认后我就按这个规划开始。`;
         currentPlanText = sanitizeRevisedPlan(result.planSummary) || fallbackPlan;
         renderInitialBrief(currentPlanText);
+        finishPlanning();
         const nextCard = result.taskCard?.steps?.length >= 2 ? result.taskCard : {
           title: '当前任务', statusText: '等待确认后开始执行',
           steps: ['明确目标与范围', '收集并整理资料', '形成方案与结论', '整理最终交付']
@@ -3230,7 +3783,7 @@
         notify('新任务规划失败，请刷新页面重试');
       } finally {
         confirmBriefBtn.disabled = !currentPlanText;
-        presenceText.textContent = 'ALEX 等待确认';
+        if (!currentPlanText) setPresence('规划失败');
         persistConversationState();
         scrollToLatest();
       }
@@ -3239,10 +3792,11 @@
     composer.addEventListener('submit', async (event) => {
       event.preventDefault();
       if (sendBtn.disabled) return;
+      if (previewReason) return notify(previewReason);
       const value = messageInput.value.trim();
       if (!value) return;
-      if (taskCompleted) { await startNextTask(value); return; }
-      const attachments = selectedComposerFiles.map(file => ({ name: file.name, size: file.size, type: file.type || 'application/octet-stream' }));
+      const attachments = selectedComposerFiles.map(file => ({ name: file.name, size: file.size, type: file.type || 'application/octet-stream', reference: file.reference }));
+      if (taskCompleted) { await startNextTask(value, attachments); return; }
       if (!taskStarted) {
         if (isStartConfirmation(value)) {
           appendPlanningUserMessage(value);
@@ -3293,7 +3847,6 @@
         return;
       }
       aside.hidden = false;
-      askBtn.textContent = '收起交流';
       const recentConversation = collectRecentConversation();
       const progressAction = applyExplicitProgressCommand(value);
       const explicitTaskChange = !progressAction && isExecutionTaskChange(value);
@@ -3304,7 +3857,6 @@
       recordConversationEvent({ phase: 'execution', role: 'user', text: value });
       messageInput.value = '';
       scrollToLatest();
-      const thinking = appendThinkingStatus(aside);
       const result = await callLocalAgent('task_message', value, {
         currentTaskBrief: currentPlanText,
         currentTaskState: getCurrentTaskState(),
@@ -3316,7 +3868,6 @@
         responseRequirement: '只回应用户这一次新增的问题或意图。结合近期对话，已经说过的背景和进度不要再次完整复述；用户没有明确询问进度、且答案不依赖进度时，完全不要提任务状态。任务状态必须以 currentTaskState 为准，不得沿用旧进度，也不要声称知道本地网络是否正常。progressAction 非空表示前端已执行用户明确要求的进度操作，简洁确认即可，不要把它识别成范围修改。意图分类仅用于 kind 字段。'
       });
       clearComposerAttachments();
-      thinking.remove();
       const normalizedResult = explicitTaskChange && result.kind === 'discussion'
         ? { ...result, kind: 'task_change', changeSummary: result.changeSummary || value, taskCard: result.taskCard?.steps?.length ? result.taskCard : getCurrentTaskCardContext() }
         : result;
@@ -3445,10 +3996,11 @@
       let record = records.find(item => item.id === conversationId);
       if (!record && conversationId === 'weekly-report') {
         record = { id: conversationId, title: '这个对话我们来解决周二的汇报问题', prompt: currentTaskPrompt,
-          projectId: 'product-innovation', agent: isHostedSite ? '临时 API' : 'Codex', createdAt: new Date().toISOString() };
+          projectId: 'product-innovation', agent: isHostedSite ? '临时 API' : 'Codex', ...presetSelection, createdAt: new Date().toISOString() };
         records.push(record);
       }
       if (!record) return;
+      record.planSeconds = planSeconds;
       record.prompt = currentTaskPrompt;
       if (currentPlanText) record.planSummary = currentPlanText;
       if (taskCardState.steps.length) record.taskCard = getCurrentTaskCardContext();
@@ -3461,7 +4013,6 @@
         history: conversationHistory,
         taskRunId: currentTaskRunId,
         completedTasks: completedTaskSnapshots,
-        asideOpen: !aside.hidden,
         pendingChange,
         confirmedRequirements,
         pendingDecision: permissionEvent.hidden ? null : {
@@ -3491,6 +4042,7 @@
           answer.className = 'brief-revision-answer';
           if (event.role === 'revision') renderPlanningTypography(answer, Array.isArray(event.sections) ? event.sections : []);
           else renderPlanningDiscussion(answer, String(event.text || ''));
+          addWorkedTime(answer, event.seconds);
           briefRevisionStream.appendChild(answer);
         } else if (event.phase === 'execution' && event.role === 'user') {
           const message = document.createElement('p');
@@ -3512,7 +4064,7 @@
     }
 
     function restoreCompletedConversation(deliverable) {
-      taskCompleted = true;
+      finishTimeline();
       savedDeliverable = deliverable || null;
       generatedWordBlob = null;
       window.clearInterval(elapsedTimer);
@@ -3521,12 +4073,12 @@
       Array.from(stepList.querySelectorAll('.step')).forEach(step => {
         step.classList.remove('active');
         step.classList.add('done');
-        step.querySelector('.step-mark').textContent = '✓';
+        if (step.querySelector('time').textContent === '进行中') step.querySelector('time').textContent = '已完成';
       });
       taskCardState.statusText = savedDeliverable?.wordDocument ? 'Word 文档已生成。' : savedDeliverable?.displayOnly ? '交付预览已生成。' : `${taskCardState.title}的案例报告已生成。`;
       currentStep.textContent = taskCardState.statusText;
       renderElapsedTime();
-      presenceText.textContent = 'ALEX 已完成';
+      setPresence('已完成');
       advanceBtn.textContent = '任务已完成';
       advanceBtn.disabled = true;
       generateStageBtn.disabled = true;
@@ -3534,6 +4086,7 @@
       completionCard.classList.add('show');
       aside.appendChild(completionCard);
       renderDeliverable(savedDeliverable);
+      bindReportActions(savedDeliverable);
       messageInput.placeholder = '描述下一个任务，Alex 会先复述任务规划…';
       setConversationWorking(currentConversationId(), false);
     }
@@ -3548,6 +4101,12 @@
       const title = document.createElement('span');
       title.className = 'conversation-title';
       title.textContent = record.title;
+      const created = new Date(record.createdAt);
+      if (Number.isFinite(created.getTime())) {
+        const days = Math.floor((Date.now() - created) / 86400000);
+        title.dataset.time = days < 1 ? created.toLocaleTimeString('zh-CN', {hour:'2-digit', minute:'2-digit'}) :
+          days < 7 ? days + ' 天前' : created.toLocaleDateString('zh-CN');
+      }
       row.appendChild(title);
       if (record.status === 'working' && record.uiState?.taskStarted === true && !record.uiState?.taskCompleted) {
         const status = document.createElement('span');
@@ -3573,10 +4132,8 @@
 
     function hydrateStoredConversationLists(records) {
       const recentList = document.getElementById('recentConversationList');
-      const projectLists = {
-        'product-innovation': document.querySelector('#productInnovationConversations .project-conversation-content'),
-        'basketball-comparison': document.querySelector('#basketballComparisonConversations .project-conversation-content')
-      };
+      const projectLists = Object.fromEntries(Array.from(document.querySelectorAll('.project-conversations'),
+        list => [list.dataset.projectId, list.querySelector('.project-conversation-content')]));
       records.forEach(record => {
         if (!recentList?.querySelector(`.conversation-item[data-conversation-id="${record.id}"]`)) {
           recentList?.prepend(createStoredConversationItem(record));
@@ -3586,10 +4143,12 @@
           projectList.appendChild(createStoredConversationItem(record));
         }
       });
+      filterConversations();
     }
 
     async function initializeStoredConversation() {
       const records = readStoredConversations();
+      showPlanTime(planSeconds);
       hydrateStoredConversationLists(records);
       const conversationId = routeParams().get('conversation') || 'weekly-report';
       const record = records.find(item => item.id === conversationId);
@@ -3601,7 +4160,6 @@
       currentTaskRunId = String(state?.taskRunId || conversationId);
       completedTaskSnapshots = Array.isArray(state?.completedTasks) ? state.completedTasks : [];
       renderTaskCycleHistory();
-      document.getElementById('modelName').textContent = isHostedSite ? 'DeepSeek · 临时 API' : record.agent === 'Codex' ? 'Codex · GPT-5.6 Luna' : record.agent;
       briefRevisionStream.replaceChildren();
       if (record.planSummary) {
         restoringConversation = true;
@@ -3617,6 +4175,7 @@
             }
           } catch { /* Older conversations can still open while the local service is offline. */ }
         }
+        showPlanTime(record.planSeconds ?? planSeconds);
         currentPlanText = record.planSummary;
         renderInitialBrief(currentPlanText);
         confirmedRequirements = String(state?.confirmedRequirements || '').slice(0, 500);
@@ -3631,8 +4190,7 @@
           beginTaskExecution(true);
           renderProgress(progress, record.taskCard?.statusText || '');
           restoreConversationHistory(conversationHistory);
-          aside.hidden = state ? !state.asideOpen : true;
-          askBtn.textContent = aside.hidden ? '问问 Alex' : '收起交流';
+          aside.hidden = !conversationHistory.some(event => event.phase === 'execution') && !state?.pendingChange && !state?.pendingDecision && !state?.decisionRecord;
           if (state?.decisionRecord) {
             decisionRecord.hidden = false;
             decisionRecord.textContent = String(state.decisionRecord.text || '');
@@ -3652,7 +4210,7 @@
         scrollToLatest();
         return;
       }
-      briefReview.innerHTML = '<div class="aside-heading agent-thinking-status">Alex 正在思考</div>';
+      startPlanning();
       currentPlanText = '';
       setActiveConversation(record.id);
       window.localStorage.removeItem('alex-colleague-agent-pending-conversation');
@@ -3666,17 +4224,20 @@
         outputRequirement: '这是新对话的第一条任务请求。请从零生成完整任务 brief，依次包含任务目标、调研对象、分析重点、推进方式、最终交付五项和独立确认句；不要称为修改，也不要沿用任何旧任务。'
       });
       if (result.error) {
+        setPresence('规划失败');
         briefReview.textContent = `${result.message}。刷新页面可重试。`;
         return;
       }
       const fallbackPlan = `任务目标：完成用户提出的任务：“${record.prompt}”。 调研对象：围绕任务直接涉及的对象、信息与必要资料展开。 分析重点：识别目标、范围、关键问题与完成标准。 推进方式：先澄清和拆解任务，再按顺序执行并同步关键过程结果。 最终交付：形成符合用户要求、可以直接使用的完整结果。 如果这个理解没有偏差，你确认后我就按这个规划开始。`;
       currentPlanText = sanitizeRevisedPlan(result.planSummary) || fallbackPlan;
       renderInitialBrief(currentPlanText);
+      finishPlanning();
       progress = 1;
       if (result.taskCard?.steps?.length) applyTaskCardUpdate(result.taskCard);
       const updatedRecords = readStoredConversations();
       const updatedRecord = updatedRecords.find(item => item.id === record.id);
       if (updatedRecord) {
+        updatedRecord.planSeconds = planSeconds;
         updatedRecord.planSummary = currentPlanText;
         updatedRecord.taskCard = result.taskCard || null;
         updatedRecord.planSource = usesBrowserApi(updatedRecord) ? 'browser-api' : 'local';
@@ -3687,7 +4248,42 @@
     }
 
     syncWorkspaceViewFromUrl();
-    initializeStoredConversation().then(restoreStageResults);
+    workspaceReady = true;
+    let presetSelection;
+    let previewReason = '';
+    const chatPicker = createModelPicker({
+      base: LOCAL_AGENT_BASE, prompt: messageInput, hostDocument: window.top.document, upward: true,
+      initial: readStoredConversations().find(item => item.id === loadedConversationId),
+      onChange(selection) {
+        previewReason = chatPicker.unavailableReason();
+        if (previewReason) return notify(previewReason);
+        const records = readStoredConversations();
+        const record = records.find(item => item.id === loadedConversationId);
+        if (!record) {
+          if (loadedConversationId === 'weekly-report') presetSelection = selection;
+          return;
+        }
+        if (record.agent !== selection.agent) record.codexThreadId = null;
+        delete record.codexModel;
+        delete record.codexModelName;
+        delete record.codexEffort;
+        Object.assign(record, selection);
+        writeStoredConversations(records);
+      }
+    });
+
+    initializeStoredConversation().then(() => {
+      if (isWeeklyDemo() && routeParams().get('preview') === 'delivery' && !taskStarted) {
+        beginTaskExecution(true);
+        conversationItems.forEach(item => { item.hidden = item === intentCard; });
+        aside.hidden = false;
+        taskUpdate.hidden = false;
+        taskUpdate.classList.add('show');
+        appendAgentMessage('Miro 把便签、聚类和投票留在同一张画布上，方便团队回看优先级的依据。', 'Miro · 4/4', false);
+        void completeTask();
+      }
+      return restoreStageResults();
+    });
     window.addEventListener('pagehide', persistConversationState);
 
     messageInput.addEventListener('keydown', (event) => {
@@ -3706,6 +4302,7 @@
     });
 
     window.addEventListener('keydown', (event) => {
+      if (event.defaultPrevented || event.isComposing || document.body.classList.contains('workspace-subview') || document.querySelector('.project-modal-layer.is-open,.delete-modal-layer.is-open')) return;
       if (event.key === 'Escape' && !permissionEvent.hidden) {
         event.preventDefault();
         resolveAccessRequest('deny');

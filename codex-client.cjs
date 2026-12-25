@@ -159,7 +159,17 @@ class CodexClient {
     }
   }
 
-  async run({ threadId, prompt, onProgress, onAction, timeoutMs = TURN_TIMEOUT_MS, firstActionTimeoutMs = 0 }) {
+  async models() {
+    await this.start();
+    const { data } = await this.request('model/list', { limit: 100 });
+    return data.filter(entry => !entry.hidden).map(entry => ({
+      id: entry.model,
+      name: entry.displayName.replace(/-(?=[A-Z][a-z]+$)/, ' '),
+      efforts: entry.supportedReasoningEfforts.map(option => option.reasoningEffort)
+    }));
+  }
+
+  async run({ threadId, prompt, model = MODEL, effort = 'low', onProgress, onAction, timeoutMs = TURN_TIMEOUT_MS, firstActionTimeoutMs = 0 }) {
     const runStartedAt = Date.now();
     const connectionWait = () => firstActionTimeoutMs
       ? Math.max(1, firstActionTimeoutMs - (Date.now() - runStartedAt)) : 20000;
@@ -168,14 +178,14 @@ class CodexClient {
     onProgress?.('Codex 已连接，正在准备任务');
     if (threadId && !this.knownThreads.has(threadId)) {
       await this.request('thread/resume', {
-        threadId, model: MODEL, cwd: CWD, approvalPolicy: 'never', sandbox: 'read-only',
+        threadId, model, cwd: CWD, approvalPolicy: 'never', sandbox: 'read-only',
         config: { web_search: 'live' }, persistExtendedHistory: false
       }, connectionWait());
       this.knownThreads.add(threadId);
     }
     if (!threadId) {
       const response = await this.request('thread/start', {
-        model: MODEL, cwd: CWD, approvalPolicy: 'never', sandbox: 'read-only',
+        model, cwd: CWD, approvalPolicy: 'never', sandbox: 'read-only',
         config: { web_search: 'live' }, experimentalRawEvents: false, persistExtendedHistory: false
       }, connectionWait());
       threadId = response.thread.id;
@@ -183,7 +193,7 @@ class CodexClient {
     }
     const started = await this.request('turn/start', {
       threadId, input: [{ type: 'text', text: prompt, text_elements: [] }],
-      model: MODEL, effort: 'low'
+      model, effort
     }, connectionWait());
     onProgress?.('Codex 已开始执行');
     const turnId = started.turn.id;
@@ -209,7 +219,7 @@ class CodexClient {
         onAction: action => { clearTimeout(firstActionTimer); onAction?.(action); }
       });
     });
-    return { threadId, turnId, model: MODEL, ...output };
+    return { threadId, turnId, model, ...output };
   }
 
   async status(refreshToken = false) {
