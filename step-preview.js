@@ -119,7 +119,7 @@
       synthesis.append(make('span', '', data.offlineArchive ? '存档摘要' : '主进程摘要'), make('strong', '', lead));
       visual.append(synthesis);
     }
-    if (!data.offlineArchive) visual.append(make('p', 'semantic-source-note', '协作 Agent 从本次主进程内容中抽取并生成'));
+    if (!data.offlineArchive) visual.append(make('p', 'semantic-source-note', data.sample ? '样例数据' : '协作 Agent 从本次主进程内容中抽取并生成'));
     return visual;
   }
 
@@ -344,15 +344,38 @@
     {title:'保留决策依据', texts:['把结论放在原始便签和投票结果旁，方便会后回看团队如何做出选择。']}
   ];
 
+  function chartSample(title, template, summary, unit, rows) {
+    return { title, summary, previewType:'document', previewData:{
+      template, blocks:[{kind:'heading1', text:title}, {kind:'table', columns:['阶段',unit], rows}],
+      chart:{ valueHeader:unit, points:rows.map(([label,value]) => ({
+        label, value, display:template === 'donut' ? value + '%' : String(value)
+      })) }
+    } };
+  }
+
   const demoSteps = [
-    { title: '梳理页面结构', status: 'done', timestamp: '14:31', summary: '已形成原型的主要页面层级。', previewType: 'structure', previewData: { items: ['对话工作区', '项目与最近记录', '输入区与决策区'], note: '结构预览 · 样例数据' } },
-    { title: '总结交互重点', status: 'done', timestamp: '14:34', summary: '当前最关键的是让任务状态和阶段结果可见。', previewType: 'text', previewData: { findings: ['对话负责提出任务与追问。', '进度卡展示每一步的状态和结果。', '需要确认的动作回到输入区。'], note: '文本摘要 · 样例数据' } },
-    { title: '比较阶段耗时', status: 'done', timestamp: '14:37', summary: '同单位数值用横向条形图呈现。', previewType: 'document', previewData: { template: 'chart', blocks: [{ kind: 'heading1', text: '阶段耗时对照 · 版式样例' }, { kind: 'table', columns: ['阶段', '分钟'], rows: [['结构', '28'], ['文案', '42'], ['视觉', '18']] }], chart: { valueHeader: '分钟', points: [{ label: '结构', value: 28, display: '28' }, { label: '文案', value: 42, display: '42' }, { label: '视觉', value: 18, display: '18' }] }, note: '分钟 · 样例数据，非真实任务统计' } },
-    { title: '查看横向对比', status: 'done', timestamp: '14:38', summary: '同一组字段用对比表呈现，而不是拆成三张文字卡。', previewType: 'document', previewData: { template: 'comparison', blocks: [{ kind: 'heading1', text: '协作方式对照 · 版式样例' }, { kind: 'table', columns: ['方案', '同步方式', '变化可见性'], rows: [['方案 A', '实时同步', '高'], ['方案 B', '定时同步', '中'], ['方案 C', '手动同步', '低']] }], note: '版式样例数据，仅用于展示结构，不代表任何真实产品。' } },
-    { title: '查看现有视觉素材', status: 'done', timestamp: '14:40', summary: '预览仓库里已经存在的桌面背景素材。', previewType: 'image', artifactState: 'available', previewData: { src: './assets/ui/desktop-background.png', alt: '当前原型的桌面背景素材', note: '真实素材：desktop-background.png' } },
-    { title: '核对产品资料', status: 'done', timestamp: '14:43', summary: '这里只显示两条来源入口。', previewType: 'reference', sources: [{ title: 'Figma 官网', url: 'https://www.figma.com/' }, { title: 'Linear 官网', url: 'https://linear.app/' }], previewData: { note: '来源条目 · 样例数据' } },
-    { title: '等待导出转换', status: 'active', timestamp: '进行中', summary: '目前只有转换状态，没有生成任何新文件。', previewType: 'process', artifactState: 'pending', previewData: { detail: '正在整理页面内容；导出产物尚不可用。' } },
-    { title: '查看已有页面文件', status: 'waiting', timestamp: '等待', summary: '文件卡仅展示仓库中已存在的原型页面。', previewType: 'file', artifactState: 'available', previewData: { path: 'new-conversation/index.html', label: '已存在于项目' } }
+    chartSample('各阶段耗时', 'chart', '文案整理用时最长，比结构梳理多 14 分钟。', '分钟',
+      [['结构梳理',28], ['文案整理',42], ['视觉设计',18]]),
+    chartSample('评审意见分布', 'donut', '一半的反馈集中在交互流程上。', '意见占比',
+      [['交互流程',50], ['内容表达',30], ['视觉层级',20]]),
+    { title:'协作方式对比', summary:'按同步方式对照团队成员看到变化的时机。', previewType:'document',
+      previewData:{template:'comparison', blocks:[
+        {kind:'heading1', text:'团队如何感知更新'},
+        {kind:'table', columns:['方式','触发条件','提示位置'], rows:[
+          ['实时同步','内容被修改','画布光标'], ['定时汇总','到达约定时间','团队日报'], ['手动通知','成员主动分享','消息卡片']
+        ]}
+      ]} },
+    { title:'反馈聚类画布', summary:'把评审意见按使用场景分组，方便团队讨论。', previewType:'document',
+      previewData:{template:'canvas', sample:true, blocks:[
+        {kind:'heading1', text:'协作体验评审'},
+        {kind:'heading2', text:'任务分配'}, {kind:'paragraph', text:'标出负责人和截止时间'},
+        {kind:'heading2', text:'进度同步'}, {kind:'paragraph', text:'突出本次更新的内容'},
+        {kind:'heading2', text:'文件交付'}, {kind:'paragraph', text:'保留最终版本入口'}
+      ]} },
+    { title:'界面素材预览', summary:'查看对话窗口背后的桌面背景。', previewType:'image', artifactState:'available',
+      previewData:{src:'./assets/ui/desktop-background.png', alt:'桌面背景素材', note:'desktop-background.png'} },
+    { title:'交付文件卡片', summary:'新对话页面的原型文件。', previewType:'file', artifactState:'available',
+      previewData:{path:'new-conversation/index.html', label:'项目文件'} }
   ];
 
   // Undated examples are fallbacks. A saved stage with a timestamp takes priority.

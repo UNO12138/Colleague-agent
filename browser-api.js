@@ -107,6 +107,11 @@
         progress: String(context.progress || '').slice(0, 20),
         taskStarted: Boolean(context.taskStarted),
         inputIntent: String(context.inputIntent || '').slice(0, 40),
+        ...(context.inputIntent === 'follow_up' ? {
+          deliverySummary: String(context.deliverySummary || '').slice(0, 1500),
+          recentConversation: (context.recentConversation || []).slice(-10).map(({role, text}) => ({role, text: String(text).slice(0, 1200)})),
+          instruction: '任务已经完成，直接回答追问，kind 为 discussion，不修改任务。'
+        } : {}),
         currentTaskCard: context.currentTaskCard || {},
         currentRequirements: String(context.currentRequirements || '').slice(0, 500),
         recentUserInputs: context.inputIntent === 'task_change' && Array.isArray(context.recentUserInputs)

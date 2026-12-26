@@ -195,6 +195,7 @@
     .project-item.is-pinned .row-title { padding-right: 56px; }
     .conversation-list { display: grid; min-width: 0; gap: 2px; margin: 2px 0 8px; }
     .project-conversations {
+      margin-top: 4px;
       grid-template-rows: minmax(0, 1fr);
       overflow: hidden;
       transition: grid-template-rows .3s var(--ease), margin .3s var(--ease), opacity .2s ease;
@@ -205,7 +206,7 @@
     .sidebar-section-heading + .conversation-list .conversation-row { padding-left: 16px; }
     .conversation-item.active .conversation-row { justify-content: space-between; gap: 9px; background: rgba(0, 0, 0, .08); }
     .conversation-title { flex: 1 1 auto; }
-    .conversation-item:hover .conversation-title { padding-right: 20px; }
+    .conversation-item:is(:hover,:has(.delete-conversation-action:focus-visible)) .conversation-title { padding-right: 36px; }
     .conversation-item .sidebar-icon-action { top: 50%; right: 12px; transform: translate(4px, -50%); }
     .conversation-item:hover .sidebar-icon-action { transform: translate(0, -50%); }
     .conversation-item:hover .conversation-status { opacity: 0; transform: scale(.76); }
@@ -221,100 +222,6 @@
     }
     @keyframes conversation-working { to { transform: rotate(360deg); } }
     .conversation-status.complete { display: none; }
-
-    .project-modal-layer {
-      position: absolute;
-      z-index: 30;
-      inset: 0;
-      display: grid;
-      place-items: center;
-      padding: 24px;
-      background: rgba(0, 0, 0, .2);
-      opacity: 0;
-      pointer-events: none;
-      transition: opacity .22s ease;
-    }
-    .project-modal-layer.is-open { opacity: 1; pointer-events: auto; }
-    .project-modal {
-      width: min(462px, 100%);
-      min-height: 352px;
-      overflow: hidden;
-      border: 1px solid rgba(72, 72, 72, .5);
-      border-radius: 20px;
-      background: #fff;
-      box-shadow: 0 18px 50px rgba(17, 17, 17, .18);
-      opacity: 0;
-      transform: translateY(8px) scale(.98);
-      transition: opacity .22s ease, transform .22s cubic-bezier(.2, .72, .2, 1);
-    }
-    .project-modal-layer.is-open .project-modal { opacity: 1; transform: translateY(0) scale(1); }
-    .project-modal-header {
-      display: flex;
-      height: 64px;
-      align-items: center;
-      justify-content: space-between;
-      padding: 0 20px 0 24px;
-      border-bottom: 1px solid rgba(17, 17, 17, .24);
-      background: #fafafa;
-    }
-    .project-modal-header h2 { margin: 0; color: #111; font-size: 20px; font-weight: 500; }
-    .project-modal-close { display: grid; width: 32px; height: 32px; place-items: center; padding: 0; border: 0; border-radius: 8px; background: transparent; cursor: pointer; }
-    .project-modal-close:hover { background: rgba(17, 17, 17, .06); }
-    .project-modal-close img { width: 20px; height: 20px; display: block; }
-    .project-modal-body { display: grid; gap: 16px; margin: 16px 23px 24px; }
-    .project-field { display: grid; gap: 8px; }
-    .project-field label { color: #484848; font-size: 16px; }
-    .project-name-input {
-      width: 100%;
-      padding: 12px 16px;
-      border: 1px solid rgba(17, 17, 17, .16);
-      border-radius: 16px;
-      outline: 0;
-      background: #fafafa;
-      color: rgba(17, 17, 17, .8);
-      font-size: 18px;
-      line-height: 22px;
-    }
-    .project-name-input::placeholder { color: rgba(17, 17, 17, .5); }
-    .project-name-input:focus { border-color: rgba(17, 17, 17, .16); box-shadow: none; }
-    .project-file-drop {
-      display: grid;
-      height: 131px;
-      place-content: center;
-      justify-items: center;
-      gap: 10px;
-      padding: 12px 16px;
-      border: 1px dashed rgba(17, 17, 17, .2);
-      border-radius: 16px;
-      background: #fafafa;
-      transition: background-color .18s ease, border-color .18s ease;
-    }
-    .project-file-drop.is-dragover { border-color: rgba(49, 94, 232, .34); background: #eef4ff; }
-    .project-file-copy { display: grid; gap: 4px; justify-items: center; }
-    .project-file-copy strong { max-width: 100%; overflow: hidden; color: rgba(17, 17, 17, .8); font-size: 16px; font-weight: 400; text-overflow: ellipsis; white-space: nowrap; }
-    .project-file-copy span { color: rgba(17, 17, 17, .5); font-size: 14px; }
-    .project-file-drop.has-source .project-file-copy span { display: none; }
-    .choose-folder { display: inline-flex; align-items: center; gap: 8px; padding: 6px 16px; border: 0; border-radius: 8px; background: #393939; color: #fff; font-size: 14px; cursor: pointer; }
-    .choose-folder img { width: 18px; height: 18px; }
-    .choose-folder:hover { background: #202020; }
-    .project-modal-footer { display: flex; justify-content: flex-end; gap: 16px; margin: 0 23px 24px; }
-    .modal-secondary-action, .modal-primary-action, .modal-danger-action { padding: 6px 16px; border: 0; border-radius: 8px; font-size: 14px; cursor: pointer; }
-    .modal-secondary-action { background: transparent; color: rgba(17, 17, 17, .5); }
-    .modal-secondary-action:hover { background: rgba(17, 17, 17, .1); color: #111; }
-    .modal-primary-action { background: #393939; color: #fff; }
-    .modal-primary-action:hover { background: #202020; }
-    .modal-danger-action { background: #f36b6b; color: #fff; }
-    .modal-danger-action:hover { background: #df5555; }
-    .delete-modal-layer { position: absolute; z-index: 31; inset: 0; display: grid; place-items: center; padding: 24px; background: rgba(0, 0, 0, .2); opacity: 0; pointer-events: none; transition: opacity .22s ease; }
-    .delete-modal-layer.is-open { opacity: 1; pointer-events: auto; }
-    .delete-modal { width: min(462px, 100%); padding: 24px; border: 1px solid rgba(72, 72, 72, .5); border-radius: 20px; background: #fff; box-shadow: 0 18px 50px rgba(17, 17, 17, .18); opacity: 0; transform: translateY(8px) scale(.98); transition: opacity .22s ease, transform .22s cubic-bezier(.2, .72, .2, 1); }
-    .delete-modal-layer.is-open .delete-modal { opacity: 1; transform: translateY(0) scale(1); }
-    .delete-modal h2 { margin: 0; color: #111; font-size: 20px; font-weight: 500; }
-    .delete-modal p { margin: 12px 0 0; color: rgba(17, 17, 17, .8); font-size: 16px; }
-    .delete-modal-footer { display: flex; align-items: center; justify-content: space-between; gap: 16px; margin-top: 15px; }
-    .delete-reminder { display: inline-flex; align-items: center; gap: 8px; padding: 0; border: 0; background: transparent; color: rgba(17, 17, 17, .8); font-size: 14px; cursor: pointer; }
-    .delete-reminder img { width: 14px; height: 14px; }
-    .delete-modal-actions { display: flex; gap: 16px; }
 
     .workspace {
       grid-column: 2;
@@ -370,7 +277,7 @@
 
     .timeline-item { position: relative; }
     .timeline-item + .timeline-item { margin-top: 30px; }
-    .completed-task-archive { padding: 15px 18px; border: 1px solid var(--line); border-radius: 13px; background: #fafbfe; color: #30384a; }
+    .archive-frame { padding: 15px 18px; border: 1px solid var(--stroke); border-radius: 13px; background: #fcfbffea; }
     .completed-task-archive summary { cursor: pointer; font-size: 14px; font-weight: 600; }
     .completed-task-archive p { margin: 12px 0 0; white-space: pre-wrap; line-height: 1.65; }
     .completed-task-archive ul { margin: 12px 0; padding-left: 20px; line-height: 1.7; }
@@ -661,13 +568,13 @@
     .launch-confirm-copy > span { display: block; color: rgba(17,17,17,.58); font-size: 14px; line-height: 15px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
     .launch-confirm .btn { min-height: 36px; flex: 0 0 auto; gap: 10px; padding: 8px 16px; border-color: rgba(68,87,222,.6); border-radius: 10px; background: rgba(68,87,222,.16); color: #4457de; font-size: 14px; font-weight: 560; line-height: 18px; }
     .launch-confirm .btn:hover { border-color: #4457de; background: rgba(68,87,222,.22); }
-    .permission-prompt { min-height: 102px; padding: 20px 12px 20px 16px; border-bottom: 1px solid var(--line); border-radius: 15px 15px 0 0; background: #fafafa; animation: rise .3s ease both; }
+    .permission-prompt { min-height: 102px; padding: 20px 12px 20px 16px; border-bottom: 1px solid var(--line); border-radius: 15px 15px 0 0; background: #fafafa; animation: rise .3s ease; }
     .permission-prompt[hidden] { display: none; }
-    .permission-prompt-row { display: flex; align-items: center; justify-content: space-between; gap: 18px; }
-    .permission-prompt-copy { min-width: 0; }
+    .permission-prompt-row { display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap; margin-top: 12px; }
+    .permission-prompt > strong { overflow-wrap: anywhere; }
     .permission-prompt strong { display: block; margin-bottom: 8px; font-size: 16px; font-weight: 650; line-height: 18px; white-space: nowrap; }
     .permission-command { display: block; color: rgba(17,17,17,.58); font-family: inherit; font-size: 14px; line-height: 15px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-    .permission-tags { display: flex; flex-wrap: wrap; gap: 4px; margin-top: 8px; }
+    .permission-tags { display: flex; flex-wrap: wrap; gap: 4px; }
     .permission-tag { display: inline-flex; align-items: center; justify-content: center; padding: 4px 8px; border-radius: 9px; background: rgba(68,87,222,.12); color: rgba(68,87,222,.8); font-size: 13px; font-weight: 650; line-height: 18px; white-space: nowrap; }
     .permission-buttons { display: flex; flex: 0 0 auto; gap: 8px; }
     .permission-buttons .btn { min-height: 36px; padding: 8px 16px; border-radius: 10px; font-size: 14px; font-weight: 560; line-height: 18px; }
@@ -681,7 +588,7 @@
     .allow-menu { position: relative; }
     .allow-menu-trigger { width: 16px; height: 16px; margin: 0; padding: 0; border: 0; background: transparent; }
     .allow-menu-icon { width: 16px; height: 16px; display: block; object-fit: contain; }
-    .permission-secondary { position: absolute; right: 0; bottom: calc(100% + 10px); z-index: 12; width: 240px; padding: 16px; border: 1px solid rgba(17,17,17,.16); border-radius: 10px; background: #fff; box-shadow: 0 10px 16px rgba(0,0,0,.07); }
+    .permission-secondary { position: absolute; right: 0; bottom: calc(100% + 10px); z-index: 12; width: min(240px, calc(100vw - 24px)); }
     .permission-secondary[hidden] { display: none; }
     .allow-option { width: 100%; padding: 0; border: 0; border-radius: 7px; background: transparent; text-align: left; cursor: pointer; }
     .allow-option + .allow-option { margin-top: 20px; }
@@ -719,6 +626,7 @@
       .timeline-scroll, .composer-wrap { padding-left: 20px; padding-right: 20px; }
     }
   </style>
+  <link rel="stylesheet" href="./scrollbars.css">
   <link rel="stylesheet" href="./alex.css">
   <link rel="stylesheet" href="./timeline.css">
   <link rel="stylesheet" href="./model-picker.css">
@@ -732,6 +640,14 @@
       document.body.classList.add('electron-window');
     }
   </script>
+  <div class="experience-actions">
+    <button id="resetExperience" type="button" title="从头体验周二汇报预设对话">
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <path d="M3 11a9 9 0 1 1 2 7M3 4v7h7"/>
+      </svg>
+      重置体验
+    </button>
+  </div>
   <main class="app-shell">
     <header class="window-bar" aria-label="窗口控制栏">
       <button class="brand-mark" id="sidebarToggle" type="button" aria-label="收起项目导航" aria-expanded="true"><img src="./assets/alex/sidebar.svg" alt="" /></button>
@@ -757,6 +673,9 @@
         <div class="search-slot">
           <button type="button" id="searchAction" title="搜索对话" aria-label="搜索对话" aria-controls="conversationSearch" aria-expanded="false"><img src="./assets/alex/search.svg" alt=""></button>
           <input id="conversationSearch" type="search" placeholder="搜索对话" aria-label="搜索对话" inert>
+          <button type="button" id="closeSearch" title="关闭搜索" aria-label="关闭搜索" inert>
+            <svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-linecap="round" stroke-width="1.5" aria-hidden="true"><path d="m4 4 8 8m0-8-8 8"/></svg>
+          </button>
         </div>
         <button type="button" id="linkAction" title="模型连接" aria-label="模型连接"><img src="./assets/alex/link.svg" alt=""></button>
         <button type="button" id="toolsAction" title="设置" aria-label="设置" aria-haspopup="dialog"><img src="./assets/alex/tools.svg" alt=""></button>
@@ -768,7 +687,7 @@
 
       <div class="sidebar-section-heading">
         <div class="section-label">项目</div>
-        <button class="sidebar-icon-action" id="newProjectBtn" type="button" aria-label="新建项目"><img src="./assets/ui/new-project.svg" data-active-src="./assets/ui/new-project-active.svg" alt="" /></button>
+        <button class="sidebar-icon-action" id="newProjectBtn" type="button" aria-label="新建项目"><img src="./assets/alex/project-plus.svg" alt="" /></button>
       </div>
       <div class="project-item" data-project-id="basketball-comparison">
         <button class="project-row" type="button"><span class="with-icon"><img class="figma-icon project-state-icon" src="./assets/alex/folder.svg" data-collapsed-src="./assets/alex/folder.svg" data-expanded-src="./assets/alex/folder-open.svg" alt="" /><span class="row-title">科比和詹姆斯对比</span></span></button>
@@ -793,7 +712,7 @@
 
       <div class="sidebar-section-heading">
         <div class="section-label">最近</div>
-        <button class="sidebar-icon-action" id="newConversationBtn" type="button" aria-label="新建对话"><img src="./assets/ui/new-conversation.svg" data-active-src="./assets/ui/new-conversation-active.svg" alt="" /></button>
+        <button class="sidebar-icon-action" id="newConversationBtn" type="button" aria-label="新建对话"><img src="./assets/alex/new.svg" alt="" /></button>
       </div>
       <div class="conversation-list" id="recentConversationList">
         <div class="conversation-item active" data-conversation-id="weekly-report"><button class="conversation-row" type="button"><span class="conversation-title" data-time="预设情境">这个对话我们来解决周二的汇报问题</span></button><button class="sidebar-icon-action delete-conversation-action" type="button" aria-label="删除对话：这个对话我们来解决周二的汇报问题"><img src="./assets/ui/delete-conversation.svg" data-active-src="./assets/ui/delete-active.svg" alt="" /></button></div>
@@ -903,7 +822,7 @@
                     </section>
                   </section>
                 </div>
-                <div class="agent-thinking-status" id="thinkingStatus" role="status">
+                <div class="agent-thinking-status" id="thinkingStatus" role="status" hidden>
                   <!-- Figma 71:10549. Inline paths allow independent motion. -->
                   <svg class="thinking-dots" aria-hidden="true" preserveAspectRatio="none" overflow="visible" style="display: block;" width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
                   <g>
@@ -926,15 +845,13 @@
               <button class="btn confirm-launch-btn" id="confirmBriefBtn" type="button"><span>确认并开始执行</span><span class="key-hint" aria-hidden="true">Ctrl + Enter</span></button>
             </div>
             <div class="permission-prompt" id="permissionEvent" hidden>
+              <strong id="permissionTitle">允许我访问 Linear 产品的官网查看信息吗？这不会修改本地文件</strong>
+              <code class="permission-command" id="permissionCommand">curl.exe -I --max-time 10 https://example.com</code>
               <div class="permission-prompt-row">
-                <div class="permission-prompt-copy">
-                  <strong id="permissionTitle">允许我访问 Linear 产品的官网查看信息吗？这不会修改本地文件</strong>
-                  <code class="permission-command" id="permissionCommand">curl.exe -I --max-time 10 https://example.com</code>
-                  <div class="permission-tags" id="permissionTags" aria-label="权限说明">
-                    <span class="permission-tag">访问外部信息</span>
-                    <span class="permission-tag">公开信息读取</span>
-                    <span class="permission-tag">低风险</span>
-                  </div>
+                <div class="permission-tags" id="permissionTags" aria-label="权限说明">
+                  <span class="permission-tag">访问外部信息</span>
+                  <span class="permission-tag">公开信息读取</span>
+                  <span class="permission-tag">低风险</span>
                 </div>
                 <div class="permission-buttons">
                   <button class="btn decision-deny" id="denyAccessBtn" type="button"><span>拒绝</span><span class="key-hint" aria-hidden="true">Esc</span></button>
@@ -953,6 +870,7 @@
                 </div>
               </div>
             </div>
+            <div class="composer-input">
             <div class="composer-attachments" id="composerAttachments" hidden>
               <button class="attachment-chip attachment-more" type="button" id="attachmentMore" aria-controls="attachmentOverflow" aria-expanded="false" hidden></button>
               <div class="attachment-overflow" id="attachmentOverflow" hidden></div>
@@ -970,15 +888,16 @@
                 <button class="send editing" id="sendBtn" type="submit" aria-label="修改任务规划"><img class="send-edit-icon" src="./assets/alex/send.svg" alt="" /><span>修改</span></button>
               </div>
             </div>
+            </div>
           </form>
         </div>
       </div>
 
       <div class="project-modal-layer" id="projectModalLayer" aria-hidden="true">
-        <section class="project-modal" role="dialog" aria-modal="true" aria-labelledby="projectModalTitle">
+        <section class="project-modal" popover="manual" role="dialog" aria-modal="true" aria-labelledby="projectModalTitle">
           <header class="project-modal-header">
             <h2 id="projectModalTitle">创建新项目</h2>
-            <button class="project-modal-close" id="projectModalClose" type="button" aria-label="关闭创建新项目弹窗"><img src="./assets/ui/modal-close.svg" alt="" /></button>
+            <button class="project-modal-close" id="projectModalClose" type="button" aria-label="关闭创建新项目弹窗"><img src="./assets/alex/modal-close.svg" alt="" /></button>
           </header>
           <div class="project-modal-body">
             <div class="project-field">
@@ -989,7 +908,7 @@
               <label>源文件</label>
               <div class="project-file-drop" id="projectFileDrop">
                 <div class="project-file-copy"><strong id="projectSourcePath">拖放文件</strong><span>文件夹、文档、PDF等</span></div>
-                <button class="choose-folder" id="chooseProjectFolderBtn" type="button"><img src="./assets/ui/select-folder.svg" alt="" /><span id="chooseFolderText">选择文件夹</span></button>
+                <button class="choose-folder" id="chooseProjectFolderBtn" type="button"><img src="./assets/alex/choose-folder.svg" alt="" /><span id="chooseFolderText">选择文件夹</span></button>
                 <input id="projectSourceInput" type="file" hidden webkitdirectory directory multiple />
               </div>
             </div>
@@ -999,11 +918,11 @@
       </div>
 
       <div class="delete-modal-layer" id="deleteModalLayer" aria-hidden="true">
-        <section class="delete-modal" role="dialog" aria-modal="true" aria-labelledby="deleteModalTitle">
+        <section class="delete-modal" role="dialog" aria-modal="true" aria-labelledby="deleteModalTitle" aria-describedby="deleteModalDescription">
           <h2 id="deleteModalTitle">是否删除？</h2>
           <p id="deleteModalDescription">删除后，该对话将不可恢复。</p>
           <footer class="delete-modal-footer">
-            <button class="delete-reminder" id="deleteReminderBtn" type="button" aria-label="今天不再提示" aria-pressed="false"><img id="deleteReminderIcon" src="./assets/ui/delete-dialog-option.svg" alt="" /><span>今天不再提示</span></button>
+            <button class="delete-reminder" id="deleteReminderBtn" type="button" aria-label="今天不再提示" aria-pressed="false"><img id="deleteReminderIcon" src="./assets/alex/reminder.svg" alt="" /><span>今天不再提示</span></button>
             <div class="delete-modal-actions"><button class="modal-secondary-action" id="cancelDeleteBtn" type="button">取消</button><button class="modal-danger-action" id="confirmDeleteBtn" type="button">删除该对话</button></div>
           </footer>
         </section>
@@ -1057,6 +976,7 @@
     const confirmBriefBtn = document.getElementById('confirmBriefBtn');
     const executionStage = document.getElementById('executionStage');
     const presenceText = document.querySelector('.agent-presence span:last-child');
+    const thinkingStatus = document.getElementById('thinkingStatus');
     const briefRevisionStream = document.getElementById('briefRevisionStream');
     const launchConfirm = document.getElementById('launchConfirm');
     const sendBtn = document.getElementById('sendBtn');
@@ -1077,7 +997,7 @@
     const decisionRecord = document.getElementById('decisionRecord');
     const completionCard = document.getElementById('completionCard');
     let completionSummary = document.getElementById('completionSummary');
-    const fileCard = document.getElementById('fileCard');
+    const reportTemplate = document.getElementById('fileCard').parentElement.cloneNode(true);
     const conversationStatuses = Array.from(document.querySelectorAll('.conversation-status'));
     const desktopWindow = window.desktopWindow;
     const windowMinimize = document.getElementById('windowMinimize');
@@ -1091,7 +1011,7 @@
     let workspaceViewFrame = document.getElementById('workspaceViewFrame');
     const isLocalFile = window.location.protocol === 'file:';
     const isHostedSite = window.location.hostname.endsWith('github.io');
-    const usesBrowserApi = record => isHostedSite || record?.agent === '临时 API';
+    const usesBrowserApi = record => !isWeeklyDemo() && (isHostedSite || record?.agent === '临时 API');
     function routeParams() {
       return new URLSearchParams(isLocalFile && window.location.hash ? window.location.hash.slice(1) : window.location.search);
     }
@@ -1157,7 +1077,18 @@
     let taskCompleted = false;
     let accessRequestTimer;
     let completionTimer;
-    let elapsedSeconds = 202;
+    // 周二汇报演示。进度与消息间隔、授权后的时间点均以毫秒计。
+    const weeklyDemo = Object.freeze({
+      planSeconds: 9, elapsedSeconds: 202,
+      stepInterval: 1250, afterSteps: 800, firstMessage: 420, messageInterval: 1650,
+      permissionDelay: 1500, miroAt: 650, summaryAt: 2700, deliveryAt: 4200,
+      archiveIds: Object.freeze([
+        'c8951704-2edf-498c-93b6-ab165d6df421', // Linear
+        '09b21059-5c92-4b37-940c-703cca7268c0', // Linear 加商业模式
+        'fd17960c-97a3-45a4-9cfe-8b5d7186d90a'  // Miro
+      ])
+    });
+    let elapsedSeconds = weeklyDemo.elapsedSeconds;
     let elapsedTimer;
     let currentDecision = { subject: 'Linear 官网' };
     let currentPlanText = briefReview.innerText.trim();
@@ -1166,6 +1097,7 @@
     let completedTaskSnapshots = [];
     let conversationHistory = [];
     let savedDeliverable = null;
+    let followUps = [];
     let generatedWordBlob = null;
     let pendingChange = null;
     let confirmedRequirements = '';
@@ -1185,9 +1117,10 @@
     const LOCAL_AGENT_BASE = 'http://127.0.0.1:8787';
     const LOCAL_AGENT_URL = `${LOCAL_AGENT_BASE}/agent`;
 
-    function setPresence(label) {
+    function setPresence(label, showThinking = label === '思考中') {
       presenceText.textContent = label;
       presenceText.parentElement.classList.toggle('waiting', label.startsWith('等待'));
+      thinkingStatus.hidden = !showThinking;
     }
     setPresence('等待确认');
 
@@ -1245,6 +1178,12 @@
     }
 
     function localFallback(mode, message, context = {}) {
+      if (context.inputIntent === 'follow_up') {
+        const recommendation = isWeeklyDemo() && /产品|竞品|工具/.test(message) && /推荐|值得|哪些|还有/.test(message);
+        return { kind: 'discussion', message: recommendation
+          ? '建议再看 Asana、Slack 和飞书。Asana 适合观察跨项目依赖，Slack 适合研究讨论如何转成行动，飞书可以对比文档、消息和任务怎么联动。如果只选一个，我会先看飞书，跟踪一条评论从提出到解决的全过程。'
+          : '暂时无法连接模型，请稍后再问。已完成的任务和交付文件仍可查看。' };
+      }
       if (mode === 'completion') {
         return {
           kind: 'discussion', message: '当前流程尚未生成最终文件。', planSummary: '', changeSummary: '',
@@ -1311,6 +1250,7 @@
     }
 
     async function callLocalAgent(mode, message, extraContext = {}) {
+      if (isHostedSite && isWeeklyDemo()) return localFallback(mode, message, extraContext);
       const conversationId = currentConversationId();
       const activeRecord = readStoredConversations().find(item => item.id === conversationId)
         || (conversationId === 'weekly-report' ? presetSelection : undefined);
@@ -1318,7 +1258,7 @@
       const usingTemporaryApi = usesBrowserApi(activeRecord);
       const controller = new AbortController();
       const timeout = window.setTimeout(() => controller.abort(), usingCodex ? 60000 : 17000);
-      if (permissionEvent.hidden) setPresence('思考中');
+      if (permissionEvent.hidden) setPresence('思考中', taskStarted || mode === 'initial_plan' || mode === 'plan_revision');
       confirmBriefBtn.disabled = true;
       composer.classList.add('is-agent-busy');
       sendBtn.disabled = true;
@@ -1330,6 +1270,8 @@
           progress: `${progress}/${total}`,
           taskStarted,
           inputIntent: extraContext.inputIntent || '',
+          recentConversation: extraContext.recentConversation,
+          deliverySummary: extraContext.deliverySummary,
           planningHistory: !taskStarted && mode !== 'initial_plan' ? recentPlanningHistory(message) : [],
           currentTaskCard: extraContext.currentTaskCard || getCurrentTaskCardContext(),
           currentRequirements: confirmedRequirements,
@@ -1538,10 +1480,9 @@
       scrollToLatest();
     }
 
-    const thinkingStatus = document.getElementById('thinkingStatus');
     const planTime = document.getElementById('planTime');
     const isPreset = loadedConversationId === 'weekly-report';
-    let planSeconds = isPreset ? 9 : null;
+    let planSeconds = isPreset ? weeklyDemo.planSeconds : null;
     let planningStarted;
     function showPlanTime(seconds) {
       briefRevisionStream.before(planTime);
@@ -1554,7 +1495,6 @@
       planningStarted = performance.now();
       showPlanTime(null);
       briefReview.replaceChildren();
-      thinkingStatus.hidden = false;
       launchConfirm.hidden = true;
       confirmBriefBtn.disabled = true;
       setPresence('思考中');
@@ -1761,13 +1701,56 @@
       }, 18);
     }
 
+    const projectDialog = projectModalLayer.querySelector('.project-modal');
+    const projectHeader = projectDialog.querySelector('.project-modal-header');
+    let projectDrag = null;
+
+    function positionProjectDialog(x, y) {
+      const bounds = appShell.getBoundingClientRect();
+      const left = Math.max(0, bounds.left) + 2;
+      const top = Math.max(0, bounds.top) + 2;
+      const right = Math.min(innerWidth, bounds.right) - 2;
+      const bottom = Math.min(innerHeight, bounds.bottom) - 2;
+      projectDialog.style.maxWidth = (right - left) + 'px';
+      projectDialog.style.maxHeight = (bottom - top) + 'px';
+      const rect = projectDialog.getBoundingClientRect();
+      projectDialog.style.left = Math.max(left, Math.min(right - rect.width, x)) + 'px';
+      projectDialog.style.top = Math.max(top, Math.min(bottom - rect.height, y)) + 'px';
+    }
+
+    function centerProjectDialog() {
+      const area = projectModalLayer.getBoundingClientRect();
+      positionProjectDialog(area.left + (area.width - projectDialog.offsetWidth) / 2,
+        area.top + (area.height - projectDialog.offsetHeight) / 2);
+    }
+
+    projectHeader.addEventListener('pointerdown', event => {
+      if (!event.isPrimary || event.button !== 0 || event.target.closest('button')) return;
+      const rect = projectDialog.getBoundingClientRect();
+      projectDrag = { id: event.pointerId, x: event.clientX - rect.left, y: event.clientY - rect.top };
+      projectHeader.setPointerCapture(event.pointerId);
+    });
+    projectHeader.addEventListener('pointermove', event => {
+      if (projectDrag?.id !== event.pointerId) return;
+      positionProjectDialog(event.clientX - projectDrag.x, event.clientY - projectDrag.y);
+    });
+    projectHeader.addEventListener('lostpointercapture', () => { projectDrag = null; });
+    new ResizeObserver(() => {
+      if (projectDialog.matches(':popover-open') && !projectDrag) centerProjectDialog();
+    }).observe(projectModalLayer);
+
     function showProjectModal() {
+      if (pendingDeletion) hideDeleteModal();
       projectModalLayer.classList.add('is-open');
       projectModalLayer.setAttribute('aria-hidden', 'false');
-      window.setTimeout(() => projectNameInput.focus(), 180);
+      projectDialog.showPopover();
+      centerProjectDialog();
+      projectNameInput.focus();
     }
 
     function hideProjectModal() {
+      projectDialog.hidePopover();
+      projectDrag = null;
       projectModalLayer.classList.remove('is-open');
       projectModalLayer.setAttribute('aria-hidden', 'true');
       newProjectBtn.focus();
@@ -1830,11 +1813,11 @@
       setRoute({ view: null, conversation: conversationId }, { conversationId });
     }
 
-    function renderDeleteReminder() {
-      deleteReminderBtn.setAttribute('aria-pressed', String(skipDeleteConfirmation));
-      deleteReminderIcon.src = skipDeleteConfirmation
-        ? './assets/ui/delete-dialog-option-selected.svg'
-        : './assets/ui/delete-dialog-option.svg';
+    function renderDeleteReminder(checked = skipDeleteConfirmation) {
+      deleteReminderBtn.setAttribute('aria-pressed', String(checked));
+      deleteReminderIcon.src = checked
+        ? './assets/alex/reminder-checked.svg'
+        : './assets/alex/reminder.svg';
     }
 
     function performDeletion(item, type) {
@@ -1862,16 +1845,18 @@
     }
 
     function showDeleteModal(item, type) {
+      if (projectModalLayer.classList.contains('is-open')) hideProjectModal();
       if (skipDeleteConfirmation) {
         performDeletion(item, type);
         return;
       }
-      pendingDeletion = { item, type };
+      pendingDeletion = { item, type, skip: false };
+      renderDeleteReminder(false);
       deleteModalDescription.textContent = `删除后，该${type}将不可恢复。`;
       confirmDeleteBtn.textContent = `删除该${type}`;
       deleteModalLayer.classList.add('is-open');
       deleteModalLayer.setAttribute('aria-hidden', 'false');
-      window.setTimeout(() => cancelDeleteBtn.focus(), 180);
+      cancelDeleteBtn.focus();
     }
 
     function hideDeleteModal() {
@@ -2072,10 +2057,62 @@
       });
     }
 
+    let confirmingConversation = null;
+    function closeConversationDelete(restoreFocus = false) {
+      if (!confirmingConversation) return;
+      const item = confirmingConversation;
+      confirmingConversation = null;
+      item.classList.remove('confirming-delete');
+      item.querySelector('.conversation-delete-panel').inert = true;
+      const trigger = item.querySelector('.delete-conversation-action');
+      trigger.setAttribute('aria-expanded', 'false');
+      if (restoreFocus) trigger.focus({preventScroll:true});
+    }
+    document.addEventListener('click', event => {
+      if (confirmingConversation && !confirmingConversation.querySelector('.conversation-delete-panel').contains(event.target)) {
+        closeConversationDelete();
+      }
+    }, true);
+    document.addEventListener('keydown', event => {
+      if (event.key === 'Escape' && confirmingConversation) {
+        event.preventDefault();
+        closeConversationDelete(true);
+      }
+    }, true);
+    window.addEventListener('blur', () => closeConversationDelete());
+
     function bindConversationItem(item) {
       const row = item.querySelector('.conversation-row');
       if (!row) return;
       row.addEventListener('click', () => navigateToConversation(item.dataset.conversationId));
+      const trigger = item.querySelector('.delete-conversation-action');
+      trigger.setAttribute('aria-expanded', 'false');
+      const panel = document.createElement('div');
+      panel.className = 'conversation-delete-panel';
+      panel.inert = true;
+      panel.innerHTML = '<div><span>删除后该对话不可恢复</span><button type="button" aria-description="删除后该对话不可恢复">删除</button></div>';
+      item.append(panel);
+      const confirm = panel.querySelector('button');
+      trigger.addEventListener('click', event => {
+        event.stopPropagation();
+        confirmingConversation = item;
+        item.classList.add('confirming-delete');
+        trigger.setAttribute('aria-expanded', 'true');
+        panel.inert = false;
+        confirm.focus({preventScroll:true});
+        const reveal = () => {
+          if (confirmingConversation === item) confirm.scrollIntoView({block:'nearest', inline:'nearest'});
+        };
+        Promise.allSettled(panel.getAnimations().map(animation => animation.finished)).then(reveal);
+      });
+      confirm.addEventListener('click', () => {
+        if (confirmingConversation !== item) return;
+        confirmingConversation = null;
+        const isOpen = !routeParams().get('view') && currentConversationId() === item.dataset.conversationId;
+        panel.inert = true;
+        performDeletion(item, '对话');
+        if (isOpen) openNewConversation();
+      });
     }
 
     function restoreSidebarState() {
@@ -2101,13 +2138,14 @@
       if (/^project-\d+$/.test(project.id)) insertProject(project);
     }
     document.querySelectorAll('.conversation-item[data-conversation-id]').forEach(bindConversationItem);
-    document.querySelectorAll('.delete-conversation-action').forEach(button => {
-      button.addEventListener('click', () => showDeleteModal(button.closest('.conversation-item'), '对话'));
-    });
     restoreSidebarState();
 
     cancelDeleteBtn.addEventListener('click', hideDeleteModal);
-    deleteReminderBtn.addEventListener('click', () => setSkipConfirmation(!skipDeleteConfirmation));
+    deleteReminderBtn.addEventListener('click', () => {
+      if (!pendingDeletion) return;
+      pendingDeletion.skip = !pendingDeletion.skip;
+      renderDeleteReminder(pendingDeletion.skip);
+    });
     function setSkipConfirmation(skip) {
       skipDeleteConfirmation = skip;
       if (skipDeleteConfirmation) window.localStorage.setItem(deleteReminderStorageKey, today);
@@ -2116,7 +2154,8 @@
     }
     confirmDeleteBtn.addEventListener('click', () => {
       if (!pendingDeletion) return;
-      const { item, type } = pendingDeletion;
+      const { item, type, skip } = pendingDeletion;
+      if (skip) setSkipConfirmation(true);
       hideDeleteModal();
       performDeletion(item, type);
     });
@@ -2338,6 +2377,8 @@
       cancelEntrance?.();
       const params = routeParams();
       const view = params.get('view');
+      document.getElementById('resetExperience').hidden = Boolean(view) ||
+        (params.get('conversation') || 'weekly-report') !== 'weekly-report';
       if (view === 'new') { showNewConversationView(); return; }
       if (view === 'tools') { showToolsView(); return; }
       const conversationId = params.get('conversation') || 'weekly-report';
@@ -2365,6 +2406,7 @@
 
     const searchField = document.getElementById('conversationSearch');
     const searchAction = document.getElementById('searchAction');
+    const closeSearch = document.getElementById('closeSearch');
     function filterConversations() {
       const term = searchField.value.trim().toLowerCase();
       document.querySelectorAll('.conversation-item').forEach(item => {
@@ -2375,8 +2417,7 @@
     function setSearchOpen(open) {
       shortcuts.classList.toggle('searching', open);
       searchAction.setAttribute('aria-expanded', String(open));
-      searchAction.title = open ? '收起搜索' : '搜索对话';
-      searchAction.setAttribute('aria-label', searchAction.title);
+      closeSearch.inert = !open;
       for (const button of shortcuts.querySelectorAll(':scope > button')) button.inert = open;
       searchField.inert = !open;
       if (open) searchField.focus({preventScroll:true});
@@ -2385,7 +2426,11 @@
         filterConversations();
       }
     }
-    searchAction.onclick = () => setSearchOpen(searchField.inert);
+    searchAction.onclick = () => setSearchOpen(true);
+    closeSearch.onclick = () => {
+      setSearchOpen(false);
+      searchAction.focus({preventScroll:true});
+    };
     searchField.oninput = filterConversations;
     shortcuts.onkeydown = event => {
       if (searchField.inert) return;
@@ -2431,16 +2476,28 @@
     });
 
     let scrollRevision = 0;
+    let archiving = false;
+    let messageFoldUntil = 0;
     function scrollToLatest(smooth = false) {
+      if (archiving) return;
       const revision = scrollRevision;
       requestAnimationFrame(() => {
         requestAnimationFrame(() => {
-          if (revision !== scrollRevision) return;
+          if (archiving || revision !== scrollRevision) return;
           const visibleBottom = timelineScroll.getBoundingClientRect().bottom - composerWrap.getBoundingClientRect().height - 12;
           const offset = taskTimelineItem.getBoundingClientRect().bottom - visibleBottom;
-          if (offset <= 0 && foldFloor) return;
-          const top = Math.max(0, timelineScroll.scrollTop + offset);
-          if (smooth && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
+          const folding = performance.now() < messageFoldUntil;
+          if (offset <= 0 && foldFloor && !folding) return;
+          let top = Math.max(0, timelineScroll.scrollTop + offset);
+          if (folding && taskStarted && !taskCompleted && autoCollapseLatched) {
+            const dock = timelineScroll.scrollTop + workCardSentinel.getBoundingClientRect().top
+              - timelineScroll.getBoundingClientRect().top - headerSpace - 4;
+            top = Math.max(top, dock);
+            if (dock + timelineScroll.clientHeight > timelineScroll.scrollHeight) {
+              setFoldFloor(Math.ceil(dock + timelineScroll.clientHeight));
+            }
+          }
+          if ((smooth || folding) && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
             timelineScroll.scrollTo({top, behavior:'smooth'});
           } else timelineScroll.scrollTop = top;
         });
@@ -2474,6 +2531,7 @@
     }
 
     function setWorkCardCollapsed(collapsed) {
+      if (collapsed) resetStepResistance();
       if (workCard.classList.contains('is-stuck') === collapsed) return;
       if (collapsed) setFoldFloor(Math.ceil(timelineScroll.scrollTop + timelineScroll.clientHeight));
       if (collapsed && workDetails.contains(document.activeElement)) workCardToggle.focus({preventScroll:true});
@@ -2495,7 +2553,17 @@
       elapsedTime.textContent = `已完成 ${taskCompleted ? total : Math.max(0, progress - 1)}/${total} 步 · 已处理 ${minutes}分钟 ${seconds}秒`;
     }
 
+    function foldForMessage() {
+      if (!taskStarted || taskCompleted || restoringConversation) return;
+      preserveExpandedAfterLaunch = false;
+      preserveManualExpansion = false;
+      autoCollapseLatched = true;
+      messageFoldUntil = performance.now() + 560;
+      setWorkCardCollapsed(true);
+    }
+
     function appendAgentMessage(text, meta = '即时交流 · 未改变当前任务', persist = true) {
+      if (persist) foldForMessage();
       const message = document.createElement('p');
       message.className = 'aside-copy agent is-revealing';
       appendConversationTypography(message, text);
@@ -2713,37 +2781,41 @@
       previewDemoActive = false;
       previewDemoBtn.textContent = '预览样例';
       previewDemoBtn.setAttribute('aria-pressed', 'false');
-      advanceBtn.disabled = taskCompleted;
-      generateStageBtn.disabled = taskCompleted;
+      advanceBtn.inert = generateStageBtn.inert = false;
       workCardTitle.textContent = taskCardState.title;
       currentStep.textContent = taskCardState.statusText;
+      progressCurrent.textContent = progress;
+      progressTotal.textContent = total;
+      progressFill.style.width = (progress / total * 100) + '%';
       renderElapsedTime();
       expandedStepIndex = Math.min(progress - 1, taskCardState.steps.length - 1);
       stepList.replaceChildren(...taskCardState.steps.map((label, index) => createTaskStep(label, index, liveStepPreviews[index])));
       syncStepExpansion();
     }
 
+    function showDemoPosition(index) {
+      const count = GenUIPreview.demoSteps.length;
+      progressCurrent.textContent = index + 1;
+      progressTotal.textContent = count;
+      progressFill.style.width = ((index + 1) / count * 100) + '%';
+      elapsedTime.textContent = '预览样例 · ' + GenUIPreview.demoSteps[index].title;
+    }
+
     function openPreviewDemo() {
       previewDemoActive = true;
       previewDemoBtn.textContent = '返回当前任务';
       previewDemoBtn.setAttribute('aria-pressed', 'true');
-      advanceBtn.disabled = true;
-      generateStageBtn.disabled = true;
+      advanceBtn.inert = generateStageBtn.inert = true;
       workCardTitle.textContent = '阶段预览样例';
-      currentStep.textContent = '以下数据仅用于演示预览组件。';
-      const demoTotal = GenUIPreview.demoSteps.length;
-      const demoDone = GenUIPreview.demoSteps.filter(step => step.status === 'done').length;
-      progressCurrent.textContent = String(demoDone + 1);
-      progressTotal.textContent = String(demoTotal);
-      progressFill.style.width = `${(demoDone + 1) / demoTotal * 100}%`;
-      elapsedTime.textContent = `已完成 ${demoDone}/${demoTotal} 步 · 演示数据`;
-      expandedStepIndex = GenUIPreview.demoSteps.findIndex(step => step.title === '查看横向对比');
+      currentStep.textContent = '阶段成果展示 · 样例数据';
+      expandedStepIndex = 0;
+      showDemoPosition(0);
+      const labels = {chart:'条形图', donut:'环形图', comparison:'对比表', canvas:'画布', image:'图片', file:'文件'};
       stepList.replaceChildren(...GenUIPreview.demoSteps.map((preview, index) => {
         const item = createTaskStep(preview.title, index, preview);
         const step = item.querySelector('.step');
-        step.classList.add(preview.status);
-
-        step.querySelector('time').textContent = preview.timestamp;
+        step.classList.add('done');
+        step.querySelector('time').textContent = labels[preview.previewData.template || preview.previewType];
         return item;
       }));
       syncStepExpansion();
@@ -2772,9 +2844,6 @@
       const conversationId = currentConversationId();
       const runId = currentTaskRunId;
       const activeRecord = readStoredConversations().find(item => item.id === conversationId);
-      const archived = runId === 'weekly-report' && !isHostedSite ? [...(window.OfflineScenarioRecords || [])] : [];
-      if (isWeeklyDemo()) archived.push(...GenUIPreview.weeklyExamples);
-      const temporaryResults = usesBrowserApi(activeRecord) ? window.top.temporaryAiApi.listStages(runId) : [];
       function showResults(results) {
         if (currentConversationId() !== conversationId || currentTaskRunId !== runId) return;
         const seen = new Set();
@@ -2794,13 +2863,20 @@
         }
         if (seen.has(progress - 1)) generateStageBtn.textContent = '重新生成草稿';
       }
-      showResults([...archived, ...temporaryResults]);
-      if (usesBrowserApi(activeRecord)) return;
+      if (isWeeklyDemo()) {
+        const pinned = (window.OfflineScenarioRecords || []).filter(item => weeklyDemo.archiveIds.includes(item.id));
+        showResults([...GenUIPreview.weeklyExamples, ...pinned]);
+        return;
+      }
+      if (usesBrowserApi(activeRecord)) {
+        showResults(window.top.temporaryAiApi.listStages(runId));
+        return;
+      }
       try {
         const response = await fetch(`${LOCAL_AGENT_BASE}/stage-results?conversationId=${encodeURIComponent(runId)}`);
         if (!response.ok) return;
         const payload = await response.json();
-        const byId = new Map(archived.map(result => [result.id, result]));
+        const byId = new Map();
         for (const result of payload.results || []) byId.set(result.id, result);
         showResults([...byId.values()]);
       } catch { /* The packaged scenario archive remains available without the local service. */ }
@@ -2814,6 +2890,7 @@
 
     async function generateRealStageResult() {
       if (taskCompleted || previewDemoActive || !taskStarted) return;
+      if (isHostedSite && isWeeklyDemo()) return restoreStageResults();
       const index = progress - 1;
       const stepTitle = taskCardState.steps[index];
       const conversationId = currentConversationId();
@@ -3085,7 +3162,7 @@
     }
 
     function isWeeklyDemo() {
-      return currentTaskRunId === 'weekly-report' && !isHostedSite;
+      return currentTaskRunId === 'weekly-report';
     }
 
     function continueWeeklyDemo() {
@@ -3098,21 +3175,21 @@
         if (!taskCompleted && isWeeklyDemo()) action();
       }, delay);
       conversationTimers = [
-        later(650, () => {
+        later(weeklyDemo.miroAt, () => {
           renderProgress(total);
           appendAgentMessage('在 Miro 里，团队先把想法写成便签，再聚类、投票。汇报时可以用一张画布展示从分歧到共识的过程。', 'Miro · 4/4');
         }),
-        later(2700, () => {
+        later(weeklyDemo.summaryAt, () => {
           currentStep.textContent = '正在整理四款产品的对比结论和汇报要点…';
           currentStep.setAttribute('aria-live', 'polite');
           scrollToLatest();
         }),
-        later(4200, completeTask)
+        later(weeklyDemo.deliveryAt, completeTask)
       ];
     }
 
-    function bindReportActions(deliverable) {
-      const actions = document.getElementById('reportActions');
+    function bindReportActions(deliverable, fileCard = document.getElementById('fileCard')) {
+      const actions = fileCard.parentElement.querySelector('.report-actions');
       actions.hidden = fileCard.hidden;
       if (actions.hidden) return;
       const name = fileCard.querySelector('strong').textContent;
@@ -3143,20 +3220,21 @@
       };
     }
 
-    function renderDeliverable(deliverable) {
+    function renderDeliverable(deliverable, fileCard = document.getElementById('fileCard'), summary = completionSummary) {
+      let wordBlob = fileCard.id === 'fileCard' ? generatedWordBlob : null;
       fileCard.onclick = null;
       fileCard.onkeydown = null;
       fileCard.removeAttribute('role');
       fileCard.removeAttribute('tabindex');
       if (deliverable?.wordDocument) {
         FileArtifact.renderFilePreview(fileCard, { ...deliverable, displayOnly: true }, { label: '最终交付' });
-        completionSummary.textContent = String(deliverable.summary || 'Word 文档已生成。');
+        summary.textContent = String(deliverable.summary || 'Word 文档已生成。');
         fileCard.setAttribute('role', 'button');
         fileCard.tabIndex = 0;
         const download = async () => {
           try {
-            const blob = generatedWordBlob || await BrowserDocument.createWordBlob(deliverable);
-            generatedWordBlob = blob;
+            const blob = wordBlob || await BrowserDocument.createWordBlob(deliverable);
+            wordBlob = blob;
             const url = URL.createObjectURL(blob);
             const link = document.createElement('a');
             link.href = url;
@@ -3171,11 +3249,11 @@
       }
       if (deliverable?.displayOnly) {
         FileArtifact.renderFilePreview(fileCard, deliverable, { label: '最终交付' });
-        completionSummary.textContent = String(deliverable.summary || '交付预览已生成。');
+        summary.textContent = String(deliverable.summary || '交付预览已生成。');
         return;
       }
       const artifact = FileArtifact.renderFileArtifact(fileCard, deliverable, { label: '最终交付' });
-      completionSummary.textContent = artifact
+      summary.textContent = artifact
         ? String(deliverable.summary || `已生成 ${artifact.fileType}。`)
         : '文件尚未实际生成，因此暂不显示交付文件卡。';
     }
@@ -3281,7 +3359,7 @@
       aside.appendChild(completionCard);
       completionCard.hidden = false;
       completionCard.classList.add('show');
-      messageInput.placeholder = '描述下一个任务，Alex 会先复述任务规划…';
+      messageInput.placeholder = '继续提问，或描述下一个任务…';
       if (!isWeeklyDemo()) notify(finalDeliverable.wordDocument ? 'Word 文档已生成' : finalDeliverable.displayOnly ? '交付预览已生成' : '案例报告已生成');
       persistConversationState();
       scrollToLatest();
@@ -3377,7 +3455,7 @@
       for (let nextProgress = 2; nextProgress <= targetProgress; nextProgress += 1) {
         const timer = window.setTimeout(() => {
           renderProgress(nextProgress);
-        }, (nextProgress - 1) * 1250);
+        }, (nextProgress - 1) * weeklyDemo.stepInterval);
         progressTimers.push(timer);
       }
 
@@ -3385,7 +3463,7 @@
         advanceBtn.disabled = false;
         generateStageBtn.disabled = false;
         if (typeof onComplete === 'function') onComplete();
-      }, Math.max(1, targetProgress - 1) * 1250 + 800);
+      }, Math.max(1, targetProgress - 1) * weeklyDemo.stepInterval + weeklyDemo.afterSteps);
       progressTimers.push(completionTimer);
     }
 
@@ -3414,10 +3492,11 @@
       aside.hidden = false;
       conversationItems.forEach((item, index) => {
         const timer = window.setTimeout(() => {
+          foldForMessage();
           item.hidden = false;
           item.classList.add('is-revealing');
           if (!aside.hidden && !preserveManualExpansion) scrollToLatest(true);
-        }, 420 + index * 1650);
+        }, weeklyDemo.firstMessage + index * weeklyDemo.messageInterval);
         conversationTimers.push(timer);
       });
     }
@@ -3470,11 +3549,22 @@
       scheduleStickyCardSync();
     }, { passive: true });
 
+    let bottomTravel = 0;
+    let resistanceTimer;
+    function resetStepResistance() {
+      clearTimeout(resistanceTimer);
+      bottomTravel = 0;
+      stepList.style.removeProperty('translate');
+    }
     function canScrollSteps() {
       return !workDetails.inert && stepList.scrollHeight > stepList.clientHeight;
     }
 
     function scrollSteps(delta) {
+      if (workDetails.inert) {
+        timelineScroll.scrollTop += delta;
+        return;
+      }
       // Keep the card expanded before the scroll/resize observers see it dock.
       if (stepTransition) stepTransition.manual = true;
       scrollRevision++;
@@ -3492,8 +3582,25 @@
         delta -= timelineScroll.scrollTop - before;
         if (delta <= 0 || workCard.getBoundingClientRect().top > dock + .5) return;
       }
-      // The list clamps at either end. Never pass the excess back to the page.
-      stepList.scrollTop += delta;
+      // Reaching the end never folds the card by itself. Require continued input.
+      if (delta <= 0 || stepList.scrollTop + stepList.clientHeight < stepList.scrollHeight - 1) {
+        resetStepResistance();
+        stepList.scrollTop += delta;
+        return;
+      }
+      bottomTravel += Math.min(delta, 72);
+      clearTimeout(resistanceTimer);
+      if (bottomTravel < 128) {
+        if (!matchMedia('(prefers-reduced-motion: reduce)').matches) {
+          stepList.style.translate = '0 -' + (bottomTravel / 14) + 'px';
+        }
+        resistanceTimer = setTimeout(resetStepResistance, 380);
+        return;
+      }
+      preserveManualExpansion = false;
+      autoCollapseLatched = true;
+      setWorkCardCollapsed(true);
+      timelineScroll.scrollBy({top:Math.min(delta, 80), behavior:matchMedia('(prefers-reduced-motion: reduce)').matches ? 'instant' : 'smooth'});
     }
 
     stepList.addEventListener('wheel', event => {
@@ -3544,7 +3651,7 @@
       if (taskStarted || (!restoring && (confirmBriefBtn.disabled || !currentPlanText))) return;
       taskStarted = true;
       window.clearInterval(elapsedTimer);
-      if (!restoring) elapsedSeconds = currentTaskRunId === 'weekly-report' ? 202 : 0;
+      if (!restoring) elapsedSeconds = currentTaskRunId === 'weekly-report' ? weeklyDemo.elapsedSeconds : 0;
       renderElapsedTime();
       elapsedTimer = window.setInterval(() => {
         elapsedSeconds += 1;
@@ -3561,7 +3668,7 @@
       sendBtn.setAttribute('aria-label', '发送');
       aside.hidden = true;
       const activeConversationId = routeParams().get('conversation') || sidebarState.activeConversationId;
-      if (currentTaskRunId === 'weekly-report' && !restoring && !isHostedSite) {
+      if (isWeeklyDemo() && !restoring) {
         startProgressDemo(startConversationDemo);
       } else {
         progressTimers.forEach(timer => window.clearTimeout(timer));
@@ -3575,7 +3682,7 @@
         requestAnimationFrame(() => {
           requestAnimationFrame(scrollWorkCardToTop);
         });
-        if (currentTaskRunId !== 'weekly-report' || isHostedSite) void generateCurrentStagePreview();
+        if (!isWeeklyDemo()) void generateCurrentStagePreview();
       }
     }
 
@@ -3599,7 +3706,7 @@
         notify('任务已更新，主进程继续运行');
         scrollToLatest();
         window.clearTimeout(accessRequestTimer);
-        accessRequestTimer = window.setTimeout(revealAccessRequest, 1500);
+        accessRequestTimer = window.setTimeout(revealAccessRequest, weeklyDemo.permissionDelay);
       }, 450);
     });
 
@@ -3642,6 +3749,8 @@
       const trigger = event.target.closest('.step');
       if (!trigger || !stepList.contains(trigger)) return;
       const index = Array.from(stepList.querySelectorAll('.step')).indexOf(trigger);
+      resetStepResistance();
+      if (previewDemoActive) showDemoPosition(index);
       expandedStepIndex = expandedStepIndex === index ? -1 : index;
       scrollRevision++;
       preserveManualExpansion = true;
@@ -3652,7 +3761,13 @@
     previewDemoBtn.addEventListener('click', () => {
       if (previewDemoActive) {
         closePreviewDemo();
-        renderProgress(progress, taskCardState.statusText);
+        if (taskCompleted) {
+          stepList.querySelectorAll('.step').forEach((step, index) => {
+            step.classList.add('done');
+            step.querySelector('time').textContent = '已完成';
+            refreshLiveStepPreview(index, 'done');
+          });
+        } else renderProgress(progress, taskCardState.statusText);
       } else {
         openPreviewDemo();
       }
@@ -3662,13 +3777,12 @@
 
     advanceBtn.addEventListener('click', async () => {
       if (taskCompleted || stageGenerationPromise) return;
-      const localPresetDemo = currentTaskRunId === 'weekly-report' && !isHostedSite;
-      if (localPresetDemo && progress >= 3) {
+      if (isWeeklyDemo() && progress >= 3) {
         if (!permissionEvent.hidden) return notify('请先选择是否允许访问');
         if (progress === total) return void completeTask();
         return continueWeeklyDemo();
       }
-      if (!localPresetDemo) {
+      if (!isWeeklyDemo()) {
         const hasStage = Boolean(liveStepPreviews[progress - 1]) && liveStepPreviews[progress - 1].previewType !== 'process';
         if (!hasStage && !await generateCurrentStagePreview()) return;
       }
@@ -3676,14 +3790,15 @@
         renderProgress(progress + 1);
         notify(`已推进到第 ${progress}/${total} 步`);
         scrollToLatest();
-        if (!localPresetDemo) void generateCurrentStagePreview();
+        if (!isWeeklyDemo()) void generateCurrentStagePreview();
         return;
       }
       completeTask();
     });
 
-    async function startNextTask(prompt, attachments) {
-      completedTaskSnapshots.push({
+    function completedSnapshot() {
+      return {
+        followUps,
         prompt: currentTaskPrompt,
         title: taskCardState.title,
         planSummary: currentPlanText,
@@ -3691,7 +3806,50 @@
         previews: liveStepPreviews,
         history: [...conversationHistory],
         deliverable: savedDeliverable
+      };
+    }
+
+    function isFollowUp(text) {
+      const request = /(?:请|帮我|麻烦|能否|可否|可以|能不能|需要你|给我|再).{0,8}(?:调研|研究一下|查一下|整理|制作|生成|写一|撰写|做一|执行|修改|补充到|更新|导出|绘制|分析一下)|(?:生成|输出|整理成|写成|做成|制作|导出).{0,12}(?:文件|文档|报告|表格|清单|PPT|Word|PDF)|(?:加入|加进|写入|补充到).{0,8}(?:报告|文档|任务)/iu;
+      if (request.test(text) || isExecutionTaskChange(text)) return false;
+      return isQuestionOnly(text) || /哪些|哪种|哪个|为什么|怎么看|怎么选|怎么样|有什么|还有吗|如何|值得吗|能否解释|^(?:请|帮我|再|能不能|可以|你)?(?:推荐|解释|说说|讲讲|介绍|举例|比如|举个例子|展开说|详细说|你觉得|谢谢|多谢)/u.test(text);
+    }
+
+    function closeCurrentArchive() {
+      const details = renderedTasks[completedTaskSnapshots.length]?.archive.querySelector('details');
+      if (details?.open) details.open = false;
+    }
+
+    async function answerFollowUp(text, attachments) {
+      const recentConversation = followUps.slice(-10);
+      followUps.push({ role: 'user', text });
+      messageInput.value = '';
+      clearComposerAttachments();
+      setFoldFloor(0);
+      renderTaskCycleHistory();
+      persistConversationState();
+      scrollToLatest(true);
+      const result = await callLocalAgent('task_message', text, {
+        inputIntent: 'follow_up', attachments, recentConversation,
+        currentTaskBrief: currentPlanText,
+        currentTaskState: getCurrentTaskState(),
+        deliverySummary: savedDeliverable?.summary,
+        responseRequirement: '这是已完成任务后的追问。结合交付摘要和最近问答直接回答，不启动任务或修改规划。'
       });
+      followUps.push({ role: 'assistant', text: result.message || '暂时无法回答，请稍后重试。' });
+      setPresence('已完成');
+      closeCurrentArchive();
+      renderTaskCycleHistory();
+      persistConversationState();
+      scrollToLatest(true);
+    }
+
+    async function startNextTask(prompt, attachments) {
+      closePreviewDemo();
+      const snapshot = completedSnapshot();
+      completedTaskSnapshots.push(snapshot);
+      if (!followUps.length) renderedTasks.push(createArchive(snapshot, completedTaskSnapshots.length - 1));
+      followUps = [];
       currentTaskPrompt = prompt;
       currentTaskRunId = `${currentConversationId()}-run-${Date.now()}`;
       stageGenerationPromise = null;
@@ -3728,7 +3886,6 @@
       startPlanning();
       executionStage.classList.remove('active');
       executionStage.setAttribute('aria-hidden', 'true');
-      previewDemoActive = false;
       preserveManualExpansion = false;
       preserveExpandedAfterLaunch = false;
       autoCollapseLatched = false;
@@ -3789,14 +3946,63 @@
       }
     }
 
+    async function sendAfterCompletion(value, attachments) {
+      const send = () => isFollowUp(value) ? answerFollowUp(value, attachments) : startNextTask(value, attachments);
+      closeCurrentArchive();
+      if (followUps.length || !document.startViewTransition || matchMedia('(prefers-reduced-motion: reduce)').matches) {
+        return send();
+      }
+      // Capture the live task and its file separately so only the process folds away.
+      const report = completionCard.querySelector('.report-file');
+      const index = completedTaskSnapshots.length;
+      archiving = true;
+      scrollRevision++;
+      sendBtn.disabled = true;
+      const root = document.documentElement;
+      const bounds = timelineScroll.getBoundingClientRect();
+      const bottom = composerWrap.getBoundingClientRect().top;
+      root.style.setProperty('--task-clip', 'inset(' + (bounds.top + headerSpace) + 'px ' +
+        (innerWidth - bounds.right) + 'px ' + Math.max(0, innerHeight - bottom) + 'px ' + bounds.left + 'px)');
+      root.classList.add('folding-task');
+      timelineScroll.style.viewTransitionName = 'task-thread';
+      workCard.style.viewTransitionName = 'task-process';
+      report.style.viewTransitionName = 'task-report';
+      let pending;
+      const transition = document.startViewTransition(() => {
+        workCard.style.viewTransitionName = '';
+        pending = send();
+        const frame = renderedTasks[index].archive.querySelector('.archive-frame');
+        frame.style.viewTransitionName = 'task-process';
+        // Resolve the destination before the browser captures the second frame.
+        timelineScroll.scrollTop = timelineScroll.scrollHeight;
+      });
+      try {
+        await transition.finished;
+      } finally {
+        archiving = false;
+        root.classList.remove('folding-task');
+        root.style.removeProperty('--task-clip');
+        timelineScroll.style.viewTransitionName = '';
+        workCard.style.viewTransitionName = '';
+        report.style.viewTransitionName = '';
+        const frame = renderedTasks[index]?.archive.querySelector('.archive-frame');
+        if (frame) frame.style.viewTransitionName = '';
+        scrollToLatest(true);
+      }
+      return pending;
+    }
+
     composer.addEventListener('submit', async (event) => {
       event.preventDefault();
-      if (sendBtn.disabled) return;
+      if (sendBtn.disabled || archiving) return;
       if (previewReason) return notify(previewReason);
       const value = messageInput.value.trim();
       if (!value) return;
       const attachments = selectedComposerFiles.map(file => ({ name: file.name, size: file.size, type: file.type || 'application/octet-stream', reference: file.reference }));
-      if (taskCompleted) { await startNextTask(value, attachments); return; }
+      if (taskCompleted) {
+        await sendAfterCompletion(value, attachments);
+        return;
+      }
       if (!taskStarted) {
         if (isStartConfirmation(value)) {
           appendPlanningUserMessage(value);
@@ -3850,6 +4056,7 @@
       const recentConversation = collectRecentConversation();
       const progressAction = applyExplicitProgressCommand(value);
       const explicitTaskChange = !progressAction && isExecutionTaskChange(value);
+      foldForMessage();
       const message = document.createElement('p');
       message.className = 'aside-copy user is-revealing';
       message.textContent = value;
@@ -3879,6 +4086,24 @@
     });
 
     const conversationStorageKey = 'alex-colleague-agent-conversations-v1';
+    const resetKey = 'alex-reset-weekly-report';
+    // Consume the request after the old page and its frames have finished saving.
+    if (window === window.top && isPreset && sessionStorage.getItem(resetKey)) {
+      writeStoredConversations(readStoredConversations().filter(record => record.id !== 'weekly-report'));
+      sessionStorage.removeItem(resetKey);
+    }
+    document.getElementById('resetExperience').addEventListener('click', () => {
+      const url = new URL(location.href);
+      url.searchParams.delete('preview');
+      if (isLocalFile) {
+        const params = routeParams();
+        params.delete('preview');
+        url.hash = params.toString();
+      }
+      history.replaceState(history.state, '', url);
+      sessionStorage.setItem(resetKey, '1');
+      location.reload();
+    });
 
     function readStoredConversations() {
       try {
@@ -3892,85 +4117,120 @@
       window.localStorage.setItem(conversationStorageKey, JSON.stringify(records));
     }
 
-    function renderTaskCycleHistory() {
-      document.querySelectorAll('.task-cycle-message, .completed-task-archive').forEach(node => node.remove());
-      initialUserMessage.querySelector('.user-bubble').textContent = completedTaskSnapshots[0]?.prompt || currentTaskPrompt;
-      completedTaskSnapshots.forEach((snapshot, index) => {
-        if (index > 0) {
-          const message = document.createElement('div');
-          message.className = 'user-message task-cycle-message';
-          const bubble = document.createElement('div');
-          bubble.className = 'user-bubble';
-          bubble.textContent = snapshot.prompt;
-          message.appendChild(bubble);
-          taskTimelineItem.before(message);
+    // Completed tasks are append-only. Preserve file actions, open details and focus.
+    const renderedTasks = [];
+    function createArchive(snapshot, index) {
+      const archive = document.createElement('article');
+      archive.className = 'timeline-item completed-task-archive';
+      const details = document.createElement('details');
+      details.id = 'task-history-' + index;
+      const heading = document.createElement('summary');
+      heading.textContent = `已完成任务 ${index + 1} · ${snapshot.title || '任务结果'}`;
+      details.appendChild(heading);
+      const plan = document.createElement('p');
+      plan.textContent = snapshot.planSummary || '';
+      details.appendChild(plan);
+      if (Array.isArray(snapshot.steps) && snapshot.steps.length) {
+        const steps = document.createElement('ul');
+        snapshot.steps.forEach((label, stepIndex) => {
+          const item = document.createElement('li');
+          item.textContent = String(label);
+          const preview = snapshot.previews?.[stepIndex];
+          if (preview && preview.previewType !== 'process') item.appendChild(GenUIPreview.renderStepPreview(preview));
+          steps.appendChild(item);
+        });
+        details.appendChild(steps);
+      }
+      for (const event of snapshot.history || []) {
+        const content = String(event.text || (Array.isArray(event.sections) ? event.sections.join('\n') : '')).trim();
+        if (!content) continue;
+        const line = document.createElement('p');
+        line.className = 'archive-message';
+        line.textContent = `${event.role === 'user' ? '你' : 'Alex'}：${content}`;
+        details.appendChild(line);
+      }
+      const frame = document.createElement('div');
+      frame.className = 'archive-frame';
+      frame.appendChild(details);
+      archive.appendChild(frame);
+      if (snapshot.deliverable) {
+        const active = completionCard.querySelector('.report-file');
+        const live = snapshot.deliverable === savedDeliverable && !active.querySelector('.file-card').hidden;
+        const report = live ? active : reportTemplate.cloneNode(true);
+        if (live) active.replaceWith(reportTemplate.cloneNode(true));
+        report.querySelectorAll('[id]').forEach(node => node.removeAttribute('id'));
+        const card = report.querySelector('.file-card');
+        const summary = document.createElement('p');
+        if (live) summary.textContent = completionSummary.textContent;
+        else {
+          renderDeliverable(snapshot.deliverable, card, summary);
+          bindReportActions(snapshot.deliverable, card);
         }
-        const archive = document.createElement('article');
-        archive.className = 'timeline-item completed-task-archive';
-        const details = document.createElement('details');
-        const heading = document.createElement('summary');
-        heading.textContent = `已完成任务 ${index + 1} · ${snapshot.title || '任务结果'}`;
-        details.appendChild(heading);
-        const plan = document.createElement('p');
-        plan.textContent = snapshot.planSummary || '';
-        details.appendChild(plan);
-        if (Array.isArray(snapshot.steps) && snapshot.steps.length) {
-          const steps = document.createElement('ul');
-          snapshot.steps.forEach((label, stepIndex) => {
-            const item = document.createElement('li');
-            item.textContent = String(label);
-            const preview = snapshot.previews?.[stepIndex];
-            if (preview && preview.previewType !== 'process') item.appendChild(GenUIPreview.renderStepPreview(preview));
-            steps.appendChild(item);
-          });
-          details.appendChild(steps);
+        if (!card.hidden) {
+          frame.appendChild(summary);
+          archive.appendChild(report);
         }
-        for (const event of snapshot.history || []) {
-          const content = String(event.text || (Array.isArray(event.sections) ? event.sections.join('\n') : '')).trim();
-          if (!content) continue;
-          const line = document.createElement('p');
-          line.className = 'archive-message';
-          line.textContent = `${event.role === 'user' ? '你' : 'Alex'}：${content}`;
-          details.appendChild(line);
-        }
-        archive.appendChild(details);
-        if (snapshot.deliverable?.wordDocument) {
-          const card = document.createElement('div');
-          FileArtifact.renderFilePreview(card, { ...snapshot.deliverable, displayOnly: true }, { label: '已完成 · 点击下载' });
-          card.setAttribute('role', 'button');
-          card.tabIndex = 0;
-          const download = async () => {
-            try {
-              const blob = await BrowserDocument.createWordBlob(snapshot.deliverable);
-              const url = URL.createObjectURL(blob);
-              const link = document.createElement('a');
-              link.href = url;
-              link.download = snapshot.deliverable.fileName;
-              link.click();
-              setTimeout(() => URL.revokeObjectURL(url), 1000);
-            } catch (error) { notify(`Word 文档下载失败：${error.message}`); }
-          };
-          card.addEventListener('click', download);
-          card.addEventListener('keydown', event => {
-            if (event.key === 'Enter' || event.key === ' ') { event.preventDefault(); void download(); }
-          });
-          archive.appendChild(card);
-        } else if (snapshot.deliverable?.artifactState === 'available') {
-          const card = document.createElement('div');
-          FileArtifact.renderFileArtifact(card, snapshot.deliverable, { label: '已完成' });
-          archive.appendChild(card);
-        }
-        taskTimelineItem.before(archive);
+      }
+      const collapse = document.createElement('button');
+      collapse.type = 'button';
+      collapse.className = 'work-card-toggle archive-collapse';
+      collapse.setAttribute('aria-label', '收起已完成任务 ' + (index + 1));
+      collapse.setAttribute('aria-controls', details.id);
+      collapse.appendChild(workCardToggle.querySelector('img').cloneNode());
+      collapse.addEventListener('click', () => {
+        const top = timelineScroll.getBoundingClientRect().top + headerSpace + 12;
+        const distance = top - frame.getBoundingClientRect().top;
+        const start = timelineScroll.scrollTop;
+        const height = details.offsetHeight;
+        const range = height - heading.offsetHeight;
+        details.open = false;
+        heading.focus({preventScroll:true});
+        if (distance <= 0 || range <= 0) return;
+        // Keep the heading in view as a long archive contracts from the bottom.
+        const revision = ++scrollRevision;
+        const follow = () => {
+          if (details.open || revision !== scrollRevision || !frame.isConnected) return;
+          const remaining = details.offsetHeight - heading.offsetHeight;
+          timelineScroll.scrollTop = start - distance * (1 - remaining / range);
+          if (remaining > 0) requestAnimationFrame(follow);
+        };
+        requestAnimationFrame(follow);
       });
-      if (completedTaskSnapshots.length) {
+      frame.appendChild(collapse);
+      taskTimelineItem.before(archive);
+      return {archive, turns:0};
+    }
+
+    function renderTaskCycleHistory() {
+      initialUserMessage.querySelector('.user-bubble').textContent = completedTaskSnapshots[0]?.prompt || currentTaskPrompt;
+      taskTimelineItem.classList.toggle('discussing-result', followUps.length > 0);
+      const snapshots = followUps.length ? [...completedTaskSnapshots, completedSnapshot()] : completedTaskSnapshots;
+      function ensurePrompt(index, text) {
+        if (!index || document.querySelector('[data-cycle-prompt="' + index + '"]')) return;
         const message = document.createElement('div');
+        message.dataset.cyclePrompt = index;
         message.className = 'user-message task-cycle-message';
         const bubble = document.createElement('div');
         bubble.className = 'user-bubble';
-        bubble.textContent = currentTaskPrompt;
+        bubble.textContent = text;
         message.appendChild(bubble);
         taskTimelineItem.before(message);
       }
+      snapshots.forEach((snapshot, index) => {
+        ensurePrompt(index, snapshot.prompt);
+        const rendered = renderedTasks[index] ||= createArchive(snapshot, index);
+        for (const turn of (snapshot.followUps || []).slice(rendered.turns)) {
+          rendered.turns++;
+          const row = document.createElement('div');
+          row.className = 'task-cycle-message ' + (turn.role === 'user' ? 'user-message' : 'follow-up-answer');
+          const bubble = document.createElement('div');
+          bubble.className = turn.role === 'user' ? 'user-bubble' : 'agent-brief';
+          bubble.textContent = turn.text;
+          row.appendChild(bubble);
+          taskTimelineItem.before(row);
+        }
+      });
+      if (!followUps.length) ensurePrompt(completedTaskSnapshots.length, currentTaskPrompt);
     }
 
     function recordConversationEvent(event) {
@@ -3990,13 +4250,14 @@
 
     function persistConversationState() {
       if (restoringConversation) return;
-      const conversationId = currentConversationId();
-      if (conversationId === 'weekly-report' && !completedTaskSnapshots.length) return;
+      // The outer page can be showing a different conversation in an iframe.
+      const conversationId = loadedConversationId;
+      if (conversationId === 'weekly-report' && !completedTaskSnapshots.length && !taskCompleted) return;
       const records = readStoredConversations();
       let record = records.find(item => item.id === conversationId);
       if (!record && conversationId === 'weekly-report') {
         record = { id: conversationId, title: '这个对话我们来解决周二的汇报问题', prompt: currentTaskPrompt,
-          projectId: 'product-innovation', agent: isHostedSite ? '临时 API' : 'Codex', ...presetSelection, createdAt: new Date().toISOString() };
+          projectId: 'product-innovation', agent: 'Codex', ...presetSelection, createdAt: new Date().toISOString() };
         records.push(record);
       }
       if (!record) return;
@@ -4013,6 +4274,7 @@
         history: conversationHistory,
         taskRunId: currentTaskRunId,
         completedTasks: completedTaskSnapshots,
+        followUps,
         pendingChange,
         confirmedRequirements,
         pendingDecision: permissionEvent.hidden ? null : {
@@ -4087,7 +4349,7 @@
       aside.appendChild(completionCard);
       renderDeliverable(savedDeliverable);
       bindReportActions(savedDeliverable);
-      messageInput.placeholder = '描述下一个任务，Alex 会先复述任务规划…';
+      messageInput.placeholder = '继续提问，或描述下一个任务…';
       setConversationWorking(currentConversationId(), false);
     }
 
@@ -4115,18 +4377,14 @@
         status.setAttribute('aria-label', 'Agent 正在工作');
         row.appendChild(status);
       }
-      row.addEventListener('click', () => navigateToConversation(record.id));
       item.appendChild(row);
       const deleteButton = document.createElement('button');
       deleteButton.className = 'sidebar-icon-action delete-conversation-action';
       deleteButton.type = 'button';
       deleteButton.setAttribute('aria-label', `删除对话：${record.title}`);
       deleteButton.innerHTML = '<img src="./assets/ui/delete-conversation.svg" data-active-src="./assets/ui/delete-active.svg" alt="" />';
-      deleteButton.addEventListener('click', event => {
-        event.stopPropagation();
-        showDeleteModal(item, '对话');
-      });
       item.appendChild(deleteButton);
+      bindConversationItem(item);
       return item;
     }
 
@@ -4154,6 +4412,9 @@
       const record = records.find(item => item.id === conversationId);
       if (!record) return;
 
+      // Older Pages sessions generated a real document. Keep their saved data separate from the preset preview.
+      if (isHostedSite && isPreset && !record.uiState?.deliverable?.displayOnly &&
+          (!record.uiState?.taskRunId || record.uiState.taskRunId === 'weekly-report')) return;
       document.querySelector('.workspace-header .header-title strong').textContent = record.title;
       const state = record.uiState?.version === 1 ? record.uiState : null;
       currentTaskPrompt = String(record.prompt || '');
@@ -4164,7 +4425,7 @@
       if (record.planSummary) {
         restoringConversation = true;
         let recoveredStep = -1;
-        if (!state) {
+        if (!state && !isHostedSite && !isWeeklyDemo()) {
           try {
             const response = await fetch(`${LOCAL_AGENT_BASE}/stage-results?conversationId=${encodeURIComponent(record.id)}`);
             if (response.ok) {
@@ -4182,7 +4443,7 @@
         taskRequirements.textContent = confirmedRequirements ? `已确认条件：${confirmedRequirements}` : '';
         taskRequirements.hidden = !confirmedRequirements;
         progress = Number.isInteger(state?.progress) ? state.progress : Math.max(1, recoveredStep + 1);
-        elapsedSeconds = Number.isFinite(state?.elapsedSeconds) ? state.elapsedSeconds : 202;
+        elapsedSeconds = Number.isFinite(state?.elapsedSeconds) ? state.elapsedSeconds : weeklyDemo.elapsedSeconds;
         if (record.taskCard?.steps?.length) applyTaskCardUpdate(record.taskCard);
         conversationHistory = Array.isArray(state?.history) ? state.history : [];
         const wasStarted = state?.taskStarted || (!state && (record.status === 'working' || recoveredStep >= 0));
@@ -4198,7 +4459,11 @@
           }
           if (state?.pendingChange) appendChangeProposal(state.pendingChange);
           if (state?.pendingDecision) showAgentDecision(state.pendingDecision);
-          if (state?.taskCompleted) restoreCompletedConversation(state.deliverable);
+          if (state?.taskCompleted) {
+            restoreCompletedConversation(state.deliverable);
+            followUps = Array.isArray(state.followUps) ? state.followUps : [];
+            if (followUps.length) renderTaskCycleHistory();
+          }
         } else {
           restoreConversationHistory(conversationHistory);
           setConversationWorking(record.id, false);
@@ -4252,8 +4517,10 @@
     let presetSelection;
     let previewReason = '';
     const chatPicker = createModelPicker({
-      base: LOCAL_AGENT_BASE, prompt: messageInput, hostDocument: window.top.document, upward: true,
-      initial: readStoredConversations().find(item => item.id === loadedConversationId),
+      preset: isPreset,
+      base: LOCAL_AGENT_BASE, prompt: messageInput, upward: true,
+      hostDocument: isLocalFile && !document.body.classList.contains('electron-window') ? document : window.top.document,
+      initial: isHostedSite && isPreset ? {} : readStoredConversations().find(item => item.id === loadedConversationId),
       onChange(selection) {
         previewReason = chatPicker.unavailableReason();
         if (previewReason) return notify(previewReason);

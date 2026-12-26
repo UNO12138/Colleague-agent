@@ -1,3 +1,28 @@
+/* The report has its own moving layer, independent of the collapsing process. */
+.folding-task { view-transition-name:none }
+.folding-task::view-transition { clip-path:var(--task-clip); pointer-events:none }
+::view-transition-old(task-thread) { animation:thread-out 400ms cubic-bezier(.35,0,.15,1) both }
+::view-transition-new(task-thread) { animation:process-in 260ms 260ms ease-out both }
+@keyframes thread-out {
+  from { clip-path:inset(0) }
+  to { clip-path:inset(0 0 85%); opacity:0 }
+}
+::view-transition-group(task-process), ::view-transition-group(task-report) {
+  animation-duration:540ms;
+  animation-timing-function:cubic-bezier(.35,0,.15,1);
+}
+::view-transition-group(task-process) { overflow:clip; border-radius:13px; z-index:1; background:#f7f6fd }
+::view-transition-old(task-process), ::view-transition-new(task-process) {
+  width:100%; height:auto;
+}
+::view-transition-old(task-process) { animation:process-out 230ms ease-in both }
+::view-transition-new(task-process) { animation:process-in 280ms 230ms ease-out both }
+::view-transition-group(task-report) { z-index:2 }
+::view-transition-old(task-report) { display:none }
+::view-transition-new(task-report) { animation:none; mix-blend-mode:normal }
+@keyframes process-out { to { opacity:0 } }
+@keyframes process-in { from { opacity:0 } }
+
 /* Conversation, live work and delivery share a reading column. */
 .timeline {
   --copy: #564e68;
@@ -91,6 +116,7 @@
 }
 .timeline .task-requirements { background: #fff9; }
 .timeline .step-list {
+  transition:translate .16s var(--ease);
   overscroll-behavior-y: contain;
   grid-template-columns: minmax(0, 1fr);
   scrollbar-width: thin;
@@ -163,9 +189,27 @@
 @container (max-width:465px) {
   .timeline .step-visual-grid { grid-template-columns:1fr }
 }
-.timeline .card-actions { flex-wrap: wrap; }
+.timeline .card-actions { flex-wrap:wrap; justify-content:flex-start; interpolate-size:allow-keywords }
 .timeline #advanceBtn { order: -1; }
 .timeline #generateStageBtn { margin-left: auto; }
+.card-actions :is(#advanceBtn,#generateStageBtn) {
+  overflow:clip; white-space:nowrap; min-width:0;
+}
+.card-actions:has(#previewDemoBtn[aria-pressed="true"]) { gap:0 }
+.card-actions:has(#previewDemoBtn[aria-pressed="true"]) :is(#advanceBtn,#generateStageBtn) {
+  width:0; padding-inline:0; border-inline-width:0; opacity:0; visibility:hidden; pointer-events:none;
+}
+@media (prefers-reduced-motion:no-preference) {
+  .timeline .card-actions { transition:gap .32s var(--ease) }
+  .card-actions :is(#advanceBtn,#generateStageBtn) {
+    transition:width .32s var(--ease),padding-inline .32s var(--ease),border-inline-width .32s,
+      opacity .18s .12s,visibility .32s,background-color .16s,transform .16s var(--ease);
+  }
+  .card-actions:has(#previewDemoBtn[aria-pressed="true"]) :is(#advanceBtn,#generateStageBtn) {
+    transition-delay:0s;
+  }
+  .timeline #previewDemoBtn { transition:width .32s var(--ease),background-color .2s,transform .16s var(--ease) }
+}
 .timeline .btn {
   background: #7c6de421;
   border-color: transparent;
@@ -192,11 +236,33 @@
   background: transparent;
   color: var(--copy);
 }
-.timeline .completed-task-archive {
-  color: var(--copy);
-  background: #fcfbffea;
-  border-color: var(--stroke);
+.archive-frame summary { list-style:none }
+.archive-frame summary::-webkit-details-marker { display:none }
+.archive-frame summary::before {
+  content:'▶'; display:inline-block; margin-right:8px; font-size:11px;
 }
+.archive-frame details[open] > summary::before { transform:rotate(90deg) }
+.archive-frame .archive-collapse {
+  margin:0 auto; height:0; overflow:clip; visibility:hidden; opacity:0;
+}
+.archive-frame details[open] ~ .archive-collapse {
+  margin-top:8px; height:22px; visibility:visible; opacity:1;
+}
+@media (prefers-reduced-motion:no-preference) {
+  .archive-frame .archive-collapse {
+    transition:height .42s var(--ease),margin-top .42s var(--ease),opacity .2s ease;
+  }
+  .archive-frame summary::before { transition:transform .3s var(--ease) }
+  .archive-frame details::details-content {
+    interpolate-size:allow-keywords;
+    height:0; opacity:0; overflow:clip;
+    transition:height .42s var(--ease),opacity .24s ease,content-visibility .42s allow-discrete;
+  }
+  .archive-frame details[open]::details-content { height:auto; opacity:1 }
+}
+.timeline :is(.completed-task-archive,.follow-up-answer) + .task-cycle-message { margin-top:38px }
+.timeline .follow-up-answer { white-space:pre-wrap; line-height:1.75 }
+.timeline .discussing-result > div > :is(.agent-brief,.execution-stage) { display:none }
 .timeline .aside-heading, .timeline .proactive-label { color: var(--action); }
 .timeline .aside-conversation > .aside-heading:first-child { display:none }
 .timeline .agent-thinking-status:not([hidden]) {
@@ -231,7 +297,7 @@
 .timeline .intent-card p,.timeline .task-update span { color:var(--copy); font-size:14px }
 .timeline .intent-actions { margin-left:-42px; margin-top:12px }
 .timeline .intent-actions .primary { color:#008c61; background:#00a37014; border-color:#00a37080 }
-.timeline .decision-record { margin:24px 0; gap:12px; padding:14px; font-size:14px; color:var(--copy); border:1px solid var(--stroke); border-radius:12px }
+.timeline .decision-record { margin:24px 0; gap:12px; padding:10px 14px; font-size:14px; color:var(--copy); border:1px solid var(--stroke); border-radius:12px }
 .timeline .decision-record::before { content:''; flex:none; width:32px; height:32px; background:url('./assets/alex/allowed.svg') center / contain no-repeat }
 .timeline .decision-record.denied::before { background-image:url('./assets/alex/denied.svg') }
 .timeline .file-card {
@@ -240,11 +306,11 @@
   box-shadow: inset 0 1px #fff, 0 3px 10px #296da80a;
   transition: transform .18s var(--ease), border-color .18s ease;
 }
-.timeline .completion-card .file-card { width:fit-content; max-width:100%; padding:18px 20px; gap:12px }
+.timeline .report-file .file-card { width:fit-content; max-width:100%; padding:18px 28px 18px 20px; gap:12px }
 .timeline .file-card[data-file-kind="word"] .artifact-file-icon { background: url('./assets/alex/word.png') center / contain no-repeat; box-shadow:none; border-radius:0 }
 .timeline .file-card[data-file-kind="word"] .artifact-file-icon::before,
 .timeline .file-card[data-file-kind="word"] .artifact-file-icon span { display:none }
-.timeline .completion-card .file-card-copy span { color:#009bca }
+.timeline .report-file .file-card-copy span { color:#009bca }
 .timeline .file-card[role="button"]:hover { transform: translateY(-1px); border-color: #4597cd; }
 .report-file { width:fit-content; max-width:100%; display:flow-root }
 .report-actions:not([hidden]) {

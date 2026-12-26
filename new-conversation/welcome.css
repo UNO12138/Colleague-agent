@@ -43,7 +43,7 @@ body.embedded { background: transparent; }
 .new-composer:focus-within { box-shadow: inset 0 1px 0 #fff, 0 9px 32px #7658ba0b; }
 .selectors { display: flex; align-items: center; gap: 12px; padding: 4px 4px 12px; color: var(--accent); }
 .prompt-surface {
-  background: #ffffffb8;
+  background: rgb(255 255 255 / 64.16%);
   border: 1px solid var(--stroke);
   border-radius: 14px;
   overflow: hidden;
@@ -53,8 +53,8 @@ body.embedded { background: transparent; }
 .prompt-surface .prompt {
   display: block;
   width: 100%;
-  min-height: 78px;
-  max-height: clamp(78px,30vh,180px);
+  min-height: 66px;
+  max-height: clamp(66px,30vh,180px);
   field-sizing: content;
   resize: none;
   border: none;

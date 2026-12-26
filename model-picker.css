@@ -33,23 +33,26 @@
 }
 [data-state="running"] { --state-color: #00a370; }
 .agent-state[data-state="stopped"]::before, #agentSelector[data-state="stopped"] .agent-dot { display:none; }
-[data-state="fault"] { --state-color: #ef7324; }
+[data-state="fault"],[data-state="demo"] { --state-color: #ef7324; }
 [data-state="pending"] { --state-color: #7c6de480; }
 .agent-state { display: inline-flex; align-items: center; gap: 6px; font-size: 12px; font-weight: 400; }
 .selector.project:not(.has-selection) { color: #796cc3; }
 .selector:hover, .selector[aria-expanded="true"] { background: #7c6de437; }
+.menu, .permission-secondary {
+  border-radius: 12px;
+  border: 1px solid var(--stroke);
+  /* Figma: white at 12% over violet at 8%, composited to one flat fill. */
+  background: rgb(207 201 245 / 19.04%);
+  -webkit-backdrop-filter: blur(12px);
+  backdrop-filter: blur(12px);
+  box-shadow: 2px 2px 32px #0000000a;
+}
 .menu {
   position: absolute;
   z-index: 3;
   top: calc(100% + 8px);
   width: min(240px,calc(100vw - 24px));
   padding: 12px;
-  border-radius: 12px;
-  border: 1px solid var(--stroke);
-  /* Figma: white at 12% over violet at 8%, composited to one flat fill. */
-  background: rgb(207 201 245 / 19.04%);
-  backdrop-filter: blur(12px);
-  box-shadow: 2px 2px 32px #0000000a;
   color: var(--accent);
   overflow-y: auto;
   scrollbar-width: none;

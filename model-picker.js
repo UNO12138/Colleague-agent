@@ -1,6 +1,6 @@
 // One picker per document, shared by the welcome form and conversation composer.
 window.createModelPicker = function ({base, prompt, hostDocument, projectMenu, projectSelector,
-    upward = false, assetBase = "./assets/", initial = {}, onChange = () => {}}) {
+    upward = false, assetBase = "./assets/", initial = {}, preset = false, onChange = () => {}}) {
   const mount = document.getElementById('modelPicker');
   mount.innerHTML = `
         <button class="selector has-selection" id="agentSelector" aria-controls="agentMenu" type="button" aria-expanded="false">
@@ -23,14 +23,15 @@ window.createModelPicker = function ({base, prompt, hostDocument, projectMenu, p
   const agentSelector = document.getElementById('agentSelector');
   const agentMenu = document.getElementById('agentMenu');
   const hosted = location.hostname.endsWith('github.io');
-  let selectedAgent = hosted ? '临时 API' : 'Codex';
+  const temporaryOnly = hosted && !preset;
+  let selectedAgent = temporaryOnly ? '临时 API' : 'Codex';
   const modelMenu = document.getElementById('modelMenu');
 
   const chooseModel = agentMenu.querySelector('.choose-model');
   const strength = document.getElementById('effortLevel');
   const effortIds = ['low','medium','high','xhigh','max'];
   const effortLabels = ['低','中','高','极高','最高'];
-  const stateLabels = {running:'已运行', stopped:'未启动', fault:'故障', pending:'检查中'};
+  const stateLabels = {running:'已运行', stopped:'未启动', fault:'故障', pending:'检查中', demo:'预设演示'};
   const states = new Map([['Codex','pending'], ['DeepSeek Harness','pending']]);
   const deepseekModels = [
     {id:'deepseek-flash', name:'DeepSeek Flash'},
@@ -62,7 +63,8 @@ window.createModelPicker = function ({base, prompt, hostDocument, projectMenu, p
   }
   const defaultModel = {id:'gpt-5.6-luna', name:'GPT-5.6 Luna', efforts:effortIds};
   let models = [defaultModel];
-  let model = hosted ? deepseekModels[0] : defaultModel;
+  let model = temporaryOnly ? deepseekModels[0] : defaultModel;
+  if (hosted && preset) states.set('Codex','demo');
   let levels = effortIds;
   if (!hosted && catalog.has(initial.agent)) selectedAgent = initial.agent;
   const savedId = initial.modelId || initial.codexModel;
@@ -104,7 +106,7 @@ window.createModelPicker = function ({base, prompt, hostDocument, projectMenu, p
     catalog.set('Codex', models);
     const groups = [];
     for (const [agent, entries] of catalog) {
-      if (hosted && agent !== '临时 API') continue;
+      if (temporaryOnly && agent !== '临时 API') continue;
       const group = document.createElement('section');
       group.dataset.group = agent;
       group.setAttribute('aria-label',agent);
